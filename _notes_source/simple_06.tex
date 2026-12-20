@@ -1,0 +1,43 @@
+\simplesection
+\simplekey{\textbf{How to read.} \ $f_i=f(x+ih)$: the value $i$ steps away. $f_1=f(x+h)$, $f_{-2}=f(x-2h)$. \ $\sum_i c_if_i$ means: every point of the formula, with its number in front
+($c_0f_0+c_1f_1+\dots$). \ $j!=1\cdot2\cdots j$. \ A wavy line names the part above it.\\
+\textbf{Slides and exams} write $f_k$, $e_k$ for our $f_i$, $e_i$.}
+
+\begin{simplebox}[Taylor: the start of every derivation]
+\[
+\squig[0.45cm][0pt][2.4cm]{f(x+ih)}{$=f_i$}=f(x)+\squig[0.45cm][0pt][3.4cm]{(ih)}{$i$: which point ($1$, $2$, $-1$, $-2$, \dots)}f'(x)+\frac{(ih)^2}{2!}f''(x)+\frac{(ih)^3}{3!}f'''(x)+\frac{(ih)^4}{4!}f^{(4)}(x)+\dots
+\]
+\given{To derive a formula: write this line for each point of the formula, multiply by its number $c_i$, add, so that the columns you do not want become $0$.
+The first column after the wanted one that is not $0$ is the truncation error.}
+\eg{$4f_1-f_2$: the $f''$ column is $4\cdot1-1\cdot4=0$, so $4f_1-f_2=3f_0+2hf'-\frac{4h^3}{6}f'''$, \ that is $f'=\frac{-3f_0+4f_1-f_2}{2h}+\frac{h^2}3f'''$.}
+\end{simplebox}
+
+\begin{simplebox}[Every difference formula, its total error, and the best $h$]
+\[
+f^{(p)}(x)=\frac{\sum_i c_i\,f_i}{\squig[0.4cm][-4mm][2cm]{d\,h^p}{the bottom}}+\squig[0.45cm][8mm][3.4cm]{C\,h^q\,f^{(m)}(c)}{truncation error $E_{\mathrm{trun}}$}
+\qquad p=1:\ f',\quad p=2:\ f''
+\]
+\[
+\Err\squigup[0.35cm][0pt][3.4cm]{\abs{E_{\mathrm{total}}}\le{}}{the right side is called $\Psi(h)$}
+\squig[0.45cm][-4mm][4.2cm]{\frac{\sum_i\abs{c_i}\,\varepsilon}{d\,h^p}}{rounding: the numbers in front, without minus, added, times $\varepsilon$}
++\squig[0.45cm][6mm][2.6cm]{\abs{C}\,h^q\max\abs{f^{(m)}}}{truncation, worst case}
+\qquad
+\squig[0.45cm][0pt][3.4cm]{h_{\text{best}}=\left(\frac{p\,\sum_i\abs{c_i}\;\varepsilon}{q\,d\,\abs{C}\,\max\abs{f^{(m)}}}\right)^{\frac1{p+q}}}{from $\Psi'(h)=0$}
+\]
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l|l|c|c|c|r}
+formula & numbers in front $c_i$ & $d$ & $p$ & $C\,h^q\,f^{(m)}$ & $h_{\text{best}}$\\\hline
+forward $f'$ & $c_0=-1,\ c_1=1$ & 1 & 1 & $-\frac12h\,f''$ & $\big(\frac{4\varepsilon}{M}\big)^{1/2}$\\
+backward $f'$ & $c_{-1}=-1,\ c_0=1$ & 1 & 1 & $+\frac12h\,f''$ & $\big(\frac{4\varepsilon}{M}\big)^{1/2}$\\
+central $f'$ & $c_{-1}=-1,\ c_1=1$ & 2 & 1 & $-\frac16h^2f'''$ & $\big(\frac{3\varepsilon}{M}\big)^{1/3}$\\
+3-point forward $f'$ & $c_0=-3,\ c_1=4,\ c_2=-1$ & 2 & 1 & $+\frac13h^2f'''$ & $\big(\frac{6\varepsilon}{M}\big)^{1/3}$\\
+3-point backward $f'$ & $c_0=3,\ c_{-1}=-4,\ c_{-2}=1$ & 2 & 1 & $+\frac13h^2f'''$ & $\big(\frac{6\varepsilon}{M}\big)^{1/3}$\\
+5-point $f'$ & $c_{-2}=1,\ c_{-1}=-8,\ c_1=8,\ c_2=-1$ & 12 & 1 & $+\frac1{30}h^4f^{(5)}$ & $\big(\frac{45\varepsilon}{4M}\big)^{1/5}$\\
+central $f''$ & $c_{-1}=1,\ c_0=-2,\ c_1=1$ & 1 & 2 & $-\frac1{12}h^2f^{(4)}$ & $\big(\frac{48\varepsilon}{M}\big)^{1/4}$\\
+4-point backward $f''$ & $c_0=2,\ c_{-1}=-5,\ c_{-2}=4,\ c_{-3}=-1$ & 1 & 2 & $+\frac{11}{12}h^2f^{(4)}$ & $\big(\frac{144\varepsilon}{11M}\big)^{1/4}$\\
+5-point $f''$ & $c_{\pm2}=-1,\ c_{\pm1}=16,\ c_0=-30$ & 12 & 2 & $+\frac1{90}h^4f^{(6)}$ & $\big(\frac{240\varepsilon}{M}\big)^{1/6}$
+\end{tabular}
+\end{center}
+\given{$M=\max\abs{f^{(m)}}$. \ If the question gives a total error $T$ instead: solve $\Psi(h)\le T$. \ If $M=0$ (low polynomial) and $p=1$: $h=\frac{\sum_i\abs{c_i}\,\varepsilon}{d\,T}$.}
+\eg{3-point forward, $\sin x$, $\varepsilon=8\times10^{-6}$, $M=1$: \ $h=\big(\frac{1\cdot8\cdot\varepsilon}{2\cdot2\cdot\frac13\cdot1}\big)^{1/3}=(6\varepsilon)^{1/3}=0.03634$.}
+\end{simplebox}

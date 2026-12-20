@@ -1,0 +1,80 @@
+\startsection
+\textbf{The problem.} An integral $\int_a^bf(x)\,dx$ is the \textbf{area under the curve} from $a$ to $b$. Many functions cannot be integrated by hand, or you only have a table.
+\textbf{Numerical integration:} cut the area into narrow strips, calculate each strip with an easy formula, add everything.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm,height=5cm,axis lines=left,xmin=0,xmax=2.25,ymin=0,ymax=4.4,xtick={0,0.5,1,1.5,2},ytick=\empty,title={\small trapezoidal: straight lines on top}]
+\addplot[fill=c-ex!25,draw=c-ex,thick] coordinates {(0,0)(0.5,0.25)(0.5,0)} \closedcycle;
+\addplot[fill=c-ex!25,draw=c-ex,thick] coordinates {(0.5,0)(0.5,0.25)(1,1)(1,0)} \closedcycle;
+\addplot[fill=c-ex!25,draw=c-ex,thick] coordinates {(1,0)(1,1)(1.5,2.25)(1.5,0)} \closedcycle;
+\addplot[fill=c-ex!25,draw=c-ex,thick] coordinates {(1.5,0)(1.5,2.25)(2,4)(2,0)} \closedcycle;
+\addplot[domain=0:2.05,samples=50,very thick,c-def]{x^2};
+\end{axis}
+\end{tikzpicture}\hspace{5mm}
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm,height=5cm,axis lines=left,xmin=0,xmax=2.25,ymin=0,ymax=4.4,xtick={0,0.5,1,1.5,2},ytick=\empty,title={\small Simpson: a parabola over every two strips}]
+\addplot[domain=0:1,samples=30,fill=c-meth!22,draw=c-meth,thick]{x^2} \closedcycle;
+\addplot[domain=1:2,samples=30,fill=c-meth!22,draw=c-meth,thick]{x^2} \closedcycle;
+\addplot[domain=1:2,samples=30,draw=none,fill=c-meth!22]{x^2} -- (axis cs:2,0) -- (axis cs:1,0);
+\draw[c-meth,thick] (axis cs:1,0)--(axis cs:1,1); \draw[c-meth,thick] (axis cs:2,0)--(axis cs:2,4);
+\addplot[domain=0:2.05,samples=50,very thick,c-def]{x^2};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{A tiny example, very slowly: $\int_0^2x^2dx$ with strips of width $0.5$}
+\textbf{Step 1. Table.} $h=0.5$, so the points are $0,\ 0.5,\ 1,\ 1.5,\ 2$.
+\begin{center}\small
+\begin{tabular}{l|ccccc}
+$x_i$ & 0 & 0.5 & 1 & 1.5 & 2\\\hline
+$f(x_i)=x_i^2$ & 0 & 0.25 & 1 & 2.25 & 4\\\hline
+trapezoidal: times & 1 & 2 & 2 & 2 & 1\\
+Simpson: times & 1 & 4 & 2 & 4 & 1
+\end{tabular}
+\end{center}
+\textbf{Step 2. Trapezoidal:} \ $\frac h2(\dots)=\frac{0.5}2\big(0+2(0.25)+2(1)+2(2.25)+4\big)=0.25\cdot11=\mathbf{2.75}$.\\
+\textbf{Step 3. Simpson:} \ $\frac h3(\dots)=\frac{0.5}3\big(0+4(0.25)+2(1)+4(2.25)+4\big)=\frac{0.5}3\cdot16=\mathbf{2.6667}$.\\
+The true area is $\frac{2^3}3=2.6667$. Simpson is exact here, because the curve \emph{is} a parabola. In general Simpson is much better with the same work.
+
+\subsection*{Every symbol in this topic}
+\begin{symtab}
+\sym{$a,\ b$}{Where the area starts and ends.}{$\int_0^2$: $a=0$, $b=2$}
+\sym{$h$}{Width of one strip.}{$0.5$}
+\sym{$x_i$, \ $f_i$}{The points between the strips, and $f$ there. ``Node'' and ``sample point'' are the same thing.}{$x_2=1$, \ $f_2=1$}
+\sym{subinterval}{One strip.}{4 subintervals, 5 points}
+\sym{composite}{``Put together'': the rule is used on many strips, not only on one.}{}
+\sym{$T(f,h)$, \ $S(f,h)$}{The result of the trapezoidal rule; the result of Simpson's rule.}{$T=2.75$, \ $S=2.6667$}
+\sym{odd / even points}{Count from $0$. $x_1,x_3,\dots$ are odd (times 4). $x_2,x_4,\dots$ are even (times 2). The two ends count once.}{odd: $0.5,\ 1.5$; \ even: $1$}
+\sym{$E_T$, \ $E_S$}{The error: true area minus result.}{$2.6667-2.75=-0.0833$}
+\sym{$f''$, \ $f^{(4)}$}{Second and fourth derivative. Trapezoidal needs $f''$, Simpson needs $f^{(4)}$.}{$f=x^4$: $f''=12x^2$, $f^{(4)}=24$}
+\sym{$K$ or $M_2$, $M_4$}{Biggest size of that derivative on $[a,b]$. One number.}{$12x^2$ on $[0,1]$: $K=12$}
+\sym{$\varepsilon$}{The largest error you are allowed to make.}{accuracy $10^{-3}$}
+\sym{$c$ or $\xi$}{An unknown place in $[a,b]$. You never calculate it; use the maximum $K$ instead.}{}
+\sym{weights}{The numbers $1,2,2,1$ or $1,4,2,4,1$ in front of the values.}{see the table above}
+\sym{degree of precision}{The highest power that the rule integrates without any error.}{Simpson: 3}
+\end{symtab}
+
+\subsection*{Careful: the letter $M$}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l|c|c|c|c}
+ & number of strips & number of points & $h$ & condition\\\hline
+trapezoidal & $M$ & $M+1$ & $\frac{b-a}M$ & --\\
+Simpson & $2M$ & $2M+1$ & $\frac{b-a}{2M}$ & strips must be \textbf{even}\\
+\end{tabular}
+\end{center}
+``Use 11 points'' means 10 strips. Simpson always takes strips in pairs (one parabola over two strips). That is why the number must be even.
+
+\subsection*{The typical exam question: ``find $M$ and $h$ so that the error is less than \dots''}
+The error formulas are $\abs{E_T}\le\frac{(b-a)h^2}{12}K$ and $\abs{E_S}\le\frac{(b-a)h^4}{180}K$. You want this to be smaller than the allowed error $\varepsilon$. So write $\le\varepsilon$ and solve for $h$.
+
+\textbf{Slow example:} $\int_0^1\mathrm e^xdx$ with the trapezoidal rule, error at most $0.01$.
+\begin{enumerate}
+\item Second derivative: $f''=\mathrm e^x$. Biggest on $[0,1]$: at the right end, $K=\mathrm e^1=2.71828$.
+\item Write the condition: $\frac{(1-0)h^2}{12}(2.71828)\le0.01$.
+\item Solve: $h^2\le\frac{0.01\cdot12}{2.71828}=0.044146$, so $h\le0.2101$.
+\item Number of strips: $\frac{1-0}{0.2101}=4.76$. Strips must be a whole number. \textbf{Round up}, because more strips means a smaller error: $M=5$.
+\item New $h=\frac{1-0}5=0.2$. Always use this new $h$.
+\item Calculate: $T=\frac{0.2}2\big(1+2.718282\big)+0.2\big(1.221403+1.491825+1.822119+2.225541\big)=\mathbf{1.72401}$.
+\end{enumerate}
+True value $\mathrm e-1=1.71828$, real error $0.0057$, smaller than $0.01$ \checkmark.

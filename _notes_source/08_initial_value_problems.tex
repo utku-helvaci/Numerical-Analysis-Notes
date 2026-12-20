@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage{math373notes}
+
+\begin{document}
+\maketopic{8}{Initial Value Problems for ODEs}
+{Euler's method \textbullet{} Heun's method \textbullet{} Runge--Kutta of order 4 and order 2 \textbullet{} error orders \textbullet{} past final exam questions}
+{\textbf{Built from:} the two LMS files for this topic, \textit{CHAPTER -8 IVP.pdf} (23 pages, ``Chapter 8'' below) and the \textit{Lesson 9} slides (9 pages), the whiteboard photos of 14 Dec (\textbf{Euler}) and 18 Dec
+(\textbf{Heun and Runge--Kutta 4}), and past exams (\textit{00\_Course\_Info/Past\_Exams}). \textbf{RK2 is excluded this year}: the slide file is called ``rk2exclude''. Section 5 stays only for older exam questions.
+Every number was recomputed.}
+
+\tableofcontents
+
+\input{start_08}
+\input{simple_08}
+
+%======================================================================
+\section{The initial value problem}
+\begin{defbox}[{IVP}]
+Approximate the solution $y(t)$ of the differential equation with a given starting value:
+\[
+\boxed{\ y'=f(t,y),\qquad y(t_0)=y_0\ }\qquad\text{in } [t_0,b]=[a,b].
+\]
+A numerical method produces approximations $y_i\approx y(t_i)$ at the mesh points $t_i=t_0+ih$, $i=0,1,\dots,M$, with
+\textbf{step size} $h=t_i-t_{i-1}=\frac{b-a}{M}$.
+\end{defbox}
+\begin{thmbox}[{existence and uniqueness}]
+If $f$ is continuous on $R=\{a\le t\le b,\ -\infty<y<\infty\}$ and Lipschitz in $y$
+($\abs{f(t,y_1)-f(t,y_2)}\le L\abs{y_1-y_2}$, e.g.\ $\abs{\partial f/\partial y}\le L$), the IVP has a unique solution on $[a,b]$.
+\end{thmbox}
+\begin{plainbox}
+This theorem answers: ``is there really one, and only one, curve?'' Yes, if $f$ has no jumps and does not change infinitely fast when $y$ changes. That second condition is called \textbf{Lipschitz} (a name);
+$L$ is just some fixed number. The symbol $\frac{\partial f}{\partial y}$ means: differentiate $f$ by $y$ and treat $t$ like a fixed number. None of the past exams we have asks you to check this. You can skip it.
+\end{plainbox}
+\begin{defbox}[{local and global error}]
+The \textbf{local} (one-step) truncation error is the error made in a single step starting from the exact value; the
+\textbf{global} error $\abs{y(t_i)-y_i}$ is the accumulated error at the end. A method is of \textbf{order $N$} if the global
+error is $O(h^N)$ (local error $O(h^{N+1})$): halving $h$ divides the final error by about $2^N$.
+\end{defbox}
+\begin{plainbox}
+In every step you make a small new mistake (local). At the end all small mistakes have added up (global). The order tells you what you win with a smaller step: with half the step,
+Euler's final error becomes 2 times smaller, Heun's 4 times, RK4's 16 times.
+\end{plainbox}
+
+%======================================================================
+\section{Euler's method}
+\textbf{Derivation.} Taylor: $y(t_{i+1})=y(t_i)+hy'(t_i)+\frac{h^2}{2}y''(c_i)$. Drop the last term and use $y'=f(t,y)$.
+Geometrically: follow the tangent line at $(t_i,y_i)$ for one step.
+\begin{methodbox}[{Euler}]
+\[
+\boxed{\ y_{i+1}=y_i+h\,f(t_i,y_i),\qquad t_{i+1}=t_i+h\ }\qquad i=0,1,\dots,M-1 .
+\]
+Local error $\frac{h^2}{2}y''(c)=O(h^2)$; global error $O(h)$ (order 1).\\
+\textbf{Layout used in class:} draw the number line $t_0,t_1,\dots$; write $y_0=y(t_0)$; then one block per step:
+``$y_1=y(t_1)=\,?$'', formula, numbers, result. Finish with $\abs{y_{\text{exact}}-y_{\text{approx.}}}$ if the exact solution is given.
+\end{methodbox}
+
+\begin{examplebox}[{class 14 Dec: $y'=1+\frac yt$, $y(1)=1$, $1\le t\le2.5$, $h=0.5$; (b) compare with $y_{\text{exact}}(t)=t(1+\ln t)$}]
+$f(t,y)=1+\frac yt$, \ $t_0=1,\ t_1=1.5,\ t_2=2,\ t_3=2.5$, \ $y_0=y(1)=1$.
+\begin{align*}
+y_1&\approx y(1.5):\quad y_0+hf(t_0,y_0)=1+0.5\,f(1,1)=1+0.5\big(1+\tfrac11\big)=2\\
+y_2&\approx y(2):\quad y_1+hf(t_1,y_1)=2+0.5\,f(1.5,2)=2+0.5\big(1+\tfrac{2}{1.5}\big)=3.16666667\\
+y_3&\approx y(2.5):\quad y_2+hf(t_2,y_2)=3.16666667+0.5\big(1+\tfrac{3.16666667}{2}\big)=\mathbf{4.45833333}
+\end{align*}
+\textbf{(b)} $y(2.5)=2.5(1+\ln2.5)=4.79072683$, \ error $\abs{4.79072683-4.45833333}=0.33239\approx3.3\times10^{-1}$.
+\begin{center}\small
+\begin{tabular}{c|c|c|c|c}
+$t_i$ & Euler $y_i$ & slope $f(t_i,y_i)$ & exact $y(t_i)$ & error\\\hline
+1 & 1 & 2 & 1 & 0\\
+1.5 & 2 & 2.33333333 & 2.10819766 & 0.10820\\
+2 & 3.16666667 & 2.58333333 & 3.38629436 & 0.21963\\
+2.5 & 4.45833333 & -- & 4.79072683 & 0.33239
+\end{tabular}
+\end{center}
+(Where the exact solution comes from: $\big(\frac yt\big)'=\frac1t\Rightarrow y=t(\ln t+C)$, and $y(1)=1$ gives $C=1$.)
+\end{examplebox}
+
+\begin{examplebox}[{class 14 Dec: (a) $y'=4e^{0.8t}-0.5y$, $y(0)=2$ in $[0,4]$, $h=1$, approximate $y(2)$; (b) compare with the exact solution}]
+$t_0=0,\ t_1=1,\ t_2=2$, so $y(2)=y(t_2)$ needs \textbf{two} steps (no need to go on to $t=4$). \ $y_0=y(0)=2$.
+\begin{align*}
+y_1&\approx y(1):\quad y_0+hf(t_0,y_0)=2+1\cdot f(0,2)=2+\big(4e^{0}-0.5(2)\big)=5\\
+y_2&\approx y(2):\quad y_1+hf(t_1,y_1)=5+1\cdot f(1,5)=5+\big(4e^{0.8(1)}-0.5(5)\big)=\mathbf{11.40216371}
+\end{align*}
+\textbf{(b)} $y_{\text{exact}}(t)=\frac{4}{1.3}\big(e^{0.8t}-e^{-0.5t}\big)+2e^{-0.5t}$ gives $y(2)=14.84392191$;
+\ error $\abs{14.84392191-11.40216371}=\mathbf{3.44175820}$ (about 23\%).\\
+{\small (The board and Chapter 8, p.\,5, have $y_2=11.40220371$ and error $3.44171819$: a slip in the 5th decimal, since $4e^{0.8}=8.90216371$. Chapter 8 continues to $t=4$. The correct values there are
+$y_3=25.51321155$ and $y_4=56.84931130$; exact $33.67717177$ and $75.33896261$.)}
+\end{examplebox}
+
+\begin{notebox}[{Why are these errors so large?}]
+Both solutions curve upwards ($y''>0$), so the tangent-line steps fall \emph{below} the curve, and $h=1$ or $0.5$ is a big step.
+Euler's error is $O(h)$, so halving $h$ roughly halves it. First example, error at $t=2.5$: $0.332$ ($h=0.5$), $0.177$ ($h=0.25$),
+$0.091$ ($h=0.125$). With the same $h=0.5$, Heun (Section 3) gives $4.725347$ (error $0.065$) and RK4 (Section 4) gives $4.789851$
+(error $0.0009$).
+\end{notebox}
+
+\begin{examplebox}[{Lesson 9 exercise, solved in Chapter 8 (p.\,3): $y'=\frac ty$, $y(0)=1$, $0\le t\le3$, $h=0.5$; error at every step}]
+$y_{i+1}=y_i+0.5\,\frac{t_i}{y_i}$; \ exact $y=\sqrt{t^2+1}$.
+\begin{center}\small
+\begin{tabular}{c|ccccccc}
+$t_i$ & 0 & 0.5 & 1 & 1.5 & 2 & 2.5 & 3\\\hline
+$y_i$ & 1 & 1 & 1.25 & 1.65 & 2.104545 & 2.579707 & \textbf{3.064259}\\
+exact & 1 & 1.118034 & 1.414214 & 1.802776 & 2.236068 & 2.692582 & 3.162278\\
+error & 0 & 0.1180 & 0.1642 & 0.1528 & 0.1315 & 0.1129 & 0.0980
+\end{tabular}
+\end{center}
+\end{examplebox}
+
+%======================================================================
+\section{Heun's method}
+\textbf{Derivation.} Integrate $y'=f(t,y)$ over $[t_0,t_1]$: $y(t_1)=y(t_0)+\int_{t_0}^{t_1}f(t,y(t))\,dt$. Use the \textbf{trapezoidal rule}
+(Topic 7) for the integral:
+\[
+y(t_1)\approx y(t_0)+\frac h2\big[f(t_0,y(t_0))+f(t_1,y(t_1))\big].
+\]
+The unknown $y(t_1)$ also appears on the right, so replace it there by an Euler step, $y(t_1)\approx y_0+hf(t_0,y_0)$.
+\begin{methodbox}[{Heun (predictor--corrector)}]
+\[
+\boxed{\ p_{i+1}=y_i+h\,f(t_i,y_i),\qquad
+y_{i+1}=y_i+\frac h2\Big[f(t_i,y_i)+f(t_{i+1},p_{i+1})\Big]\ }
+\]
+Local error $O(h^3)$; global error $O(h^2)$ (order 2).\\
+\textbf{Work per step:} (1) $f(t_i,y_i)$, (2) the predictor $p_{i+1}$, (3) $f(t_{i+1},p_{i+1})$ with the \emph{new} time, (4) the corrector $y_{i+1}$. \ (The board writes $k$ for our $i$.)
+\end{methodbox}
+\begin{examplebox}[{class 18 Dec: $y'=\frac{t-y}{2}$, $y(0)=1$, $0\le t\le3$, $h=1$; compare $y(3)$ with the exact $y(t)=t-2+3e^{-t/2}$}]
+$f(t,y)=\frac{t-y}2$, \ $t_0=0,\ t_1=1,\ t_2=2,\ t_3=3$: three steps. \ $y_0=1$.
+\begin{align*}
+p_1&=1+1\big(\tfrac{0-1}{2}\big)=0.5, &
+y_1&=1+\tfrac12\big[-\tfrac12+\tfrac{1-0.5}{2}\big]=\mathbf{0.875}\\
+p_2&=0.875+\tfrac{1-0.875}{2}=0.9375, &
+y_2&=0.875+\tfrac12\big[\tfrac{1-0.875}{2}+\tfrac{2-0.9375}{2}\big]=\mathbf{1.171875}\\
+p_3&=1.171875+\tfrac{2-1.171875}{2}=1.585938, &
+y_3&=1.171875+\tfrac12\big[\tfrac{2-1.171875}{2}+\tfrac{3-1.585938}{2}\big]=\mathbf{1.732422}
+\end{align*}
+With all decimals: $p_3=1.5859375$, \ $y_3=1.73242188$. \ Exact: $y(3)=3-2+3e^{-3/2}=1.66939048$; \ error $\abs{1.66939048-1.73242188}=\mathbf{6.3\times10^{-2}}$. (Euler with the same $h$ gives $y_3=1.375$, error $0.294$.)
+\end{examplebox}
+\begin{examplebox}[{class 18 Dec: $y'=y-t$, $y(0)=1.5$, $0\le t\le0.5$, $h=0.25$: (a) approximate $y(0.25)$ with Heun; (b) compare with the exact $y(t)=t+1+0.5e^t$}]
+$f(t,y)=y-t$, \ $t_0=0,\ t_1=0.25,\ t_2=0.5$. \ We need $y(0.25)=y(t_1)$: \textbf{one} step. \ $y_0=1.5$.
+\begin{align*}
+p_1&=y_0+hf(t_0,y_0)=1.5+0.25\,(1.5-0)=1.875\\
+y_1&=y_0+\tfrac h2\big[f(t_0,y_0)+f(t_1,p_1)\big]=1.5+\tfrac{0.25}2\big[(1.5-0)+(1.875-0.25)\big]=\mathbf{1.890625}
+\end{align*}
+\textbf{(b)} $y(0.25)=0.25+1+0.5e^{0.25}=1.89201271$, \ error $\abs{1.89201271-1.890625}=\mathbf{1.39\times10^{-3}}$ (the board cuts it off as $1.38\times10^{-3}$).\\
+\textbf{If they ask for $y(0.5)$}, do a second step from $t_1=0.25$, $y_1=1.890625$: \ $f(t_1,y_1)=1.640625$, \ $p_2=2.300781$, \ $f(0.5,p_2)=1.800781$, \ $y_2=1.890625+0.125(3.441406)=\mathbf{2.320801}$.
+Exact $2.324361$, error $0.0036$.
+\end{examplebox}
+
+%======================================================================
+\section{Runge--Kutta method of order 4 (RK4)}
+RK4 has the accuracy of the Taylor series of order $N=4$ but only needs values of $f$. It is the most accurate method of this topic.
+\begin{plainbox}[What RK4 does in one step]
+The four $k$'s are four \textbf{slopes}. You ask four times ``how steep is it there?'':
+\begin{enumerate}
+\item $k_1$: the slope where you stand.
+\item $k_2$: walk \emph{half} a step with slope $k_1$ and ask there.
+\item $k_3$: go back to the start. Walk half a step again, now with slope $k_2$, and ask there.
+\item $k_4$: go back to the start. Walk the \emph{whole} step with slope $k_3$ and ask there.
+\end{enumerate}
+Take the average. The two middle slopes count double, so you divide by $1+2+2+1=6$. Then go back to the start one last time and really walk the step, with this average slope. That gives $y_{i+1}$.
+\end{plainbox}
+\begin{methodbox}[{RK4, as written in class on 18 Dec and in Chapter 8}]
+\[
+\boxed{\ y_{i+1}=y_i+h\Big(\frac{k_1}6+\frac{k_2}3+\frac{k_3}3+\frac{k_4}6\Big)=y_i+\frac h6\big(k_1+2k_2+2k_3+k_4\big)\ }
+\]
+\[
+\begin{aligned}
+k_1&=f(t_i,\,y_i), & k_2&=f\big(t_i+\tfrac h2,\ y_i+\tfrac h2k_1\big),\\
+k_3&=f\big(t_i+\tfrac h2,\ y_i+\tfrac h2k_2\big), & k_4&=f\big(t_i+h,\ y_i+h\,k_3\big).
+\end{aligned}
+\]
+Global error $O(h^4)$ (order 4). \ (The board writes $n$ for our $i$. The numbers in $k_1,\dots,k_4$ are names, not a counter.)
+\end{methodbox}
+\begin{notebox}[{The other version: $h$ inside the $k$'s. Never mix the two}]
+\textbf{Both versions are official this year.} The green box is the version of the board, Chapter 8 and \textit{Exercises 4}. The \textbf{Lesson 9 slides} on the LMS and the solved sheet \textit{Exercises for the final} (Q4)
+multiply every slope by $h$ at once: $k_1=h\,f(t_i,y_i)$, $k_2=h\,f(t_i+\frac h2,y_i+\frac{k_1}2)$, $k_3=h\,f(t_i+\frac h2,y_i+\frac{k_2}2)$, $k_4=h\,f(t_i+h,y_i+k_3)$.
+Then there is no $h$ in front: $y_{i+1}=y_i+\frac16(k_1+2k_2+2k_3+k_4)$.\\
+Both give the \emph{same} $y_{i+1}$; only the $k$'s look different. \textbf{In the exam:} if the question prints a formula, use that one. If not, take the green box.
+$h$ is \emph{either} in front of the bracket \emph{or} inside every $k$, never both.
+\end{notebox}
+
+\Needspace{30\baselineskip}
+\begin{examplebox}[{class 18 Dec: $y'=y-t^2+1$, $y(0)=0.5$, $0\le t\le2$, $h=0.2$: (a) approximate $y(0.4)$ with RK4; (b) compare with the exact $y(t)=(t+1)^2-\frac12e^t$}]
+$f(t,y)=y-t^2+1$, \ $t_0=0,\ t_1=0.2,\ t_2=0.4$: \textbf{two} steps. \ $y_0=0.5$.\\[2pt]
+\textbf{Step 1} ($i=0$; the board writes $n=0$). Start: $t_0=0$, $y_0=0.5$.
+\begin{align*}
+k_1&=f(0,\ 0.5)=0.5-0^2+1=1.5\\
+k_2&=f\big(0+\tfrac{0.2}2,\ 0.5+\tfrac{0.2}2(1.5)\big)=f(0.1,\ 0.65)=0.65-0.1^2+1=1.64\\
+k_3&=f\big(0+\tfrac{0.2}2,\ 0.5+\tfrac{0.2}2(1.64)\big)=f(0.1,\ 0.664)=0.664-0.1^2+1=1.654\\
+k_4&=f\big(0+0.2,\ 0.5+0.2(1.654)\big)=f(0.2,\ 0.8308)=0.8308-0.2^2+1=1.7908\\
+y_1&=0.5+\tfrac{0.2}6\big(1.5+2(1.64)+2(1.654)+1.7908\big)=\mathbf{0.82929333}\approx y(0.2)
+\end{align*}
+\textbf{Step 2} ($i=1$). The same four lines, now from $t_1=0.2$, $y_1=0.82929333$.
+\begin{align*}
+k_1&=f(0.2,\ 0.82929333)=1.78929333\\
+k_2&=f\big(0.2+\tfrac{0.2}2,\ 0.82929333+\tfrac{0.2}2(1.78929333)\big)=f(0.3,\ 1.00822267)=1.91822267\\
+k_3&=f\big(0.2+\tfrac{0.2}2,\ 0.82929333+\tfrac{0.2}2(1.91822267)\big)=f(0.3,\ 1.02111560)=1.93111560\\
+k_4&=f\big(0.2+0.2,\ 0.82929333+0.2(1.93111560)\big)=f(0.4,\ 1.21551645)=2.05551645\\
+y_2&=0.82929333+\tfrac{0.2}6\big(1.78929333+2(1.91822267)+2(1.93111560)+2.05551645\big)\\
+&=0.82929333+\tfrac{0.2}6\,(11.54348632)=\mathbf{1.21407621}\approx y(0.4)
+\end{align*}
+\textbf{(b)} $y(0.4)=(0.4+1)^2-\frac12e^{0.4}=1.21408765$, \ error $\abs{1.21408765-1.21407621}=\mathbf{1.14\times10^{-5}}$.\\
+With the same $h$, Euler's error at $t=0.4$ is $0.062$ and Heun's is $0.0072$.
+\end{examplebox}
+\begin{notebox}[{Check your board notes}]
+The board has $y_2\cong1.21408765$. That is the \emph{exact} value, written in the wrong place. The RK4 answer is $y_2=\mathbf{1.21407621}$. You can see it from the error: if both numbers were
+$1.21408765$, the error would be $0$, not $1.14\times10^{-5}$. Chapter 8 (p.\,20) also has $1.21407621$.
+\end{notebox}
+
+\begin{examplebox}[{class 18 Dec: $y'=t+y$, $y(0)=1$, $0\le t\le2$, $h=0.1$: (a) approximate $y(0.1)$ with RK4; (b) compare with the exact $y(t)=2e^t-t-1$}]
+$f(t,y)=t+y$, \ $t_0=0,\ t_1=0.1$: one step. \ $y_0=1$.
+\begin{align*}
+k_1&=f(0,\ 1)=0+1=1\\
+k_2&=f\big(0+\tfrac{0.1}2,\ 1+\tfrac{0.1}2(1)\big)=f(0.05,\ 1.05)=1.1\\
+k_3&=f\big(0+\tfrac{0.1}2,\ 1+\tfrac{0.1}2(1.1)\big)=f(0.05,\ 1.055)=1.105\\
+k_4&=f\big(0+0.1,\ 1+0.1(1.105)\big)=f(0.1,\ 1.1105)=1.2105\\
+y_1&=1+\tfrac{0.1}6\big(1+2(1.1)+2(1.105)+1.2105\big)=\mathbf{1.110341667}\approx y(0.1)
+\end{align*}
+\textbf{(b)} $y(0.1)=2e^{0.1}-0.1-1=1.110341836$, \ error $\mathbf{1.69\times10^{-7}}$.\\[2pt]
+\textbf{The same problem in Chapter 8} (p.\,21, ``RK4 Practice Questions'', Question 1) asks for $y(0.2)$. Then do a second step from $t_1=0.1$, $y_1=1.110341667$: \
+$k_1=1.210341667$, \ $k_2=1.320858750$, \ $k_3=1.326384604$, \ $k_4=1.442980127$, \ $y_2=\mathbf{1.242805142}$. Exact $1.242805516$, error $\mathbf{3.75\times10^{-7}}$.
+\end{examplebox}
+
+\Needspace{26\baselineskip}
+\begin{examplebox}[{Chapter 8 (p.\,23), RK4 Practice Question 3: $y'=-2ty$, $y(0)=1$, $h=0.25$: (a) approximate $y(0.5)$ with RK4; (b) compare with the exact $y(t)=e^{-t^2}$ and calculate the percentage relative error}]
+$f(t,y)=-2ty$, \ $t_0=0,\ t_1=0.25,\ t_2=0.5$: two steps. \ $y_0=1$. \ Half a step is $\frac h2=0.125$.\\[2pt]
+\textbf{Step 1.} Start: $t_0=0$, $y_0=1$.
+\begin{align*}
+k_1&=f(0,\ 1)=-2(0)(1)=0\\
+k_2&=f\big(0.125,\ 1+0.125(0)\big)=f(0.125,\ 1)=-2(0.125)(1)=-0.25\\
+k_3&=f\big(0.125,\ 1+0.125(-0.25)\big)=f(0.125,\ 0.96875)=-0.2421875\\
+k_4&=f\big(0.25,\ 1+0.25(-0.2421875)\big)=f(0.25,\ 0.939453125)=-0.4697265625\\
+y_1&=1+\tfrac{0.25}6\big(0+2(-0.25)+2(-0.2421875)-0.4697265625\big)=\mathbf{0.939412435}\approx y(0.25)
+\end{align*}
+\textbf{Step 2.} The same from $t_1=0.25$, $y_1=0.939412435$: \ $k_1=-0.469706217$, \ $k_2=-0.660524368$, \ $k_3=-0.642635167$, \ $k_4=-0.778753643$, \ $y_2=\mathbf{0.778796646}\approx y(0.5)$.\\[2pt]
+\textbf{(b)} $y(0.5)=e^{-0.25}=0.778800783$.
+\begin{align*}
+\text{percentage relative error}&=\frac{\abs{y_{\text{exact}}-y_{\text{approx.}}}}{\abs{y_{\text{exact}}}}\cdot100\%\\
+&=\frac{\abs{0.778800783-0.778796646}}{0.778800783}\cdot100\%=\mathbf{0.000531\%}
+\end{align*}
+\end{examplebox}
+\begin{plainbox}[What is a percentage relative error?]
+The normal (``absolute'') error only says how far away you are. The \textbf{relative} error compares this with the size of the true value: an error of $1$ is big if the true value is $2$, and tiny if it is $1000$.
+So: error \emph{divided by} the true value. ``Percentage'': times $100$.\\
+Example: true value $2$, your value $1.9$. Absolute error $0.1$. Relative error $\frac{0.1}2=0.05$. Percentage relative error $5\%$.
+\end{plainbox}
+
+\begin{examplebox}[{Lesson 9 slides and Chapter 8 (p.\,18): $y'=\frac{t-y}{2}$ on $[0,3]$, $y(0)=1$, $h=1$; find $y_1$, $y_2$, $y_3$}]
+\textbf{Step 1} ($t_0=0$, $y_0=1$; because $h=1$, both versions have the same $k$'s here):
+\[
+\begin{aligned}
+k_1&=f(0,1)=-0.5, & k_2&=f(0.5,\,1-0.25)=f(0.5,0.75)=-0.125,\\
+k_3&=f(0.5,\,0.9375)=-0.21875, & k_4&=f(1,\,1-0.21875)=f(1,0.78125)=0.109375,
+\end{aligned}
+\]
+$y_1=1+\frac16\big[-0.5+2(-0.125)+2(-0.21875)+0.109375\big]=\mathbf{0.8203125}$.
+\begin{center}\small
+\begin{tabular}{c|cccc|c|c|c}
+step & $k_1$ & $k_2$ & $k_3$ & $k_4$ & $y_{i+1}$ & exact & error\\\hline
+1 & $-0.5$ & $-0.125$ & $-0.21875$ & 0.109375 & 0.82031250 & 0.81959198 & $7.2\times10^{-4}$\\
+2 & 0.08984375 & 0.31738281 & 0.26049805 & 0.45959473 & \textbf{1.10451253} & 1.10363832 & $8.7\times10^{-4}$\\
+3 & 0.44774373 & 0.58580780 & 0.55129178 & 0.67209784 & \textbf{1.67018599} & 1.66939048 & $8.0\times10^{-4}$
+\end{tabular}
+\end{center}
+With the same $h=1$: Euler's error at $t=3$ is $0.294$, Heun's $0.063$, RK4's $0.0008$.\\
+{\small (The handwriting on the Lesson 9 slides gets $y_2=1.10450933$ and $y_3=1.670184047$, because the $k$'s were rounded to 5 decimals. Keep 8. Chapter 8 has the values of this table.)}
+\end{examplebox}
+
+%======================================================================
+\section{Runge--Kutta methods of order 2 (RK2): excluded this year}
+\begin{tipbox}[You can skip this section]
+The LMS slide file for this topic is called ``rk2exclude'', Chapter 8 has no RK2 part, and RK2 is on none of the board photos. The section stays here because RK2 was in last year's handout and in a 2008 exam.\\
+One formula of this family is still in this year's files: the \textbf{midpoint method}, in an exercise where the formula is given. It is solved in Section 7 (Final, Fall 2015--16).
+\end{tipbox}
+\begin{plainbox}[What is RK2 good for?]
+RK2 means: use \textbf{two} slopes per step. Heun is one way to do it (start and end of the step). But you can also look in the middle (midpoint method) or at $\frac34$ of the step (Ralston).
+All of them have the same quality. The question tells you which one, or gives you $a_2$. Then you read the formula from the table below.
+\end{plainbox}
+\begin{methodbox}[{the RK2 family}]
+\[
+y_{i+1}=y_i+h(a_1k_1+a_2k_2),\qquad k_1=f(t_i,y_i),\quad k_2=f(t_i+p_1h,\;y_i+q_{11}k_1h),
+\]
+\[
+a_1+a_2=1,\qquad a_2p_1=\tfrac12,\qquad a_2q_{11}=\tfrac12 .
+\]
+Three equations, four unknowns: choose $a_2$, then $a_1=1-a_2$ and $p_1=q_{11}=\frac1{2a_2}$. \ As in RK4, $k_1,k_2$ are slopes: no $h$ inside.
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{l|c|l|l}
+name & $a_2$ & formula & $k_2$\\\hline
+Heun & $\frac12$ & $y_{i+1}=y_i+\frac h2(k_1+k_2)$ & $f(t_i+h,\;y_i+k_1h)$\\
+midpoint & $1$ & $y_{i+1}=y_i+h\,k_2$ & $f(t_i+\frac h2,\;y_i+\frac12k_1h)$\\
+Ralston & $\frac23$ & $y_{i+1}=y_i+h\big(\frac13k_1+\frac23k_2\big)$ & $f(t_i+\frac34h,\;y_i+\frac34k_1h)$
+\end{tabular}
+\end{center}
+All three have global error $O(h^2)$. (Last year's handout spells it ``Rolston''.)
+\end{methodbox}
+\begin{examplebox}[{exam question in last year's handout: $y'=1+t-y^2$, $y(0)=1$, $h=0.2$; find $y(0.4)$ with Ralston's formula}]
+\textbf{Step 1:} $k_1=f(0,1)=0$, \ $k_2=f\big(0.15,\;1+\frac34(0)(0.2)\big)=1+0.15-1=0.15$,\\
+$y_1=1+0.2\big(\frac13(0)+\frac23(0.15)\big)=\mathbf{1.02}\approx y(0.2)$.\\
+\textbf{Step 2:} $k_1=f(0.2,1.02)=1.2-1.0404=0.1596$, \ $k_2=f\big(0.35,\;1.02+\frac34(0.1596)(0.2)\big)=f(0.35,1.04394)=0.260189$,\\
+$y_2=1.02+0.2\big(\frac13(0.1596)+\frac23(0.260189)\big)=\mathbf{1.065332}\approx y(0.4)$. \ (Accurate value: $1.062039$.)
+\end{examplebox}
+
+%======================================================================
+\section{Comparing the methods: how the error shrinks with $h$}
+$y'=\frac{t-y}2$, $y(0)=1$; value and error at $t=1$ (exact $0.8195920$):
+\begin{center}\small
+\begin{tabular}{c|cc|cc|cc}
+$h$ & Euler & error & Heun & error & RK4 & error\\\hline
+1 & 0.500000 & $3.2\times10^{-1}$ & 0.875000 & $5.5\times10^{-2}$ & 0.82031250 & $7.2\times10^{-4}$\\
+0.5 & 0.687500 & $1.3\times10^{-1}$ & 0.831055 & $1.2\times10^{-2}$ & 0.81962848 & $3.7\times10^{-5}$\\
+0.25 & 0.758545 & $6.1\times10^{-2}$ & 0.822196 & $2.6\times10^{-3}$ & 0.81959403 & $2.1\times10^{-6}$\\
+0.125 & 0.790158 & $2.9\times10^{-2}$ & 0.820213 & $6.2\times10^{-4}$ & 0.81959210 & $1.2\times10^{-7}$
+\end{tabular}
+\end{center}
+Halving $h$: Euler's error $\div2$ (order 1), Heun's $\div4$ (order 2), RK4's $\div16$ (order 4).
+\begin{notebox}[{Taylor series method (textbook only)}]
+Mathews also has the Taylor method of order $N$: $y_{i+1}=y_i+hy'_i+\frac{h^2}{2!}y''_i+\dots+\frac{h^N}{N!}y^{(N)}_i$, with $y''=f_t+f_yf,\dots$ worked out
+by hand. It is in neither the course outline nor the LMS files; Euler is the case $N=1$.
+\end{notebox}
+
+%======================================================================
+\section{Past final exam questions, solved}
+Every final we have contains one 25--30 point question of this type. \textbf{Heun's method was asked in all three finals of 2021}, Euler in 2015--16, RK2 in 2008.
+RK4 is not in these finals, but it is in both exercise sheets for the final (Section 8), and Chapter 8 ends with its own ``RK4 Practice Questions''. So practise \textbf{Heun and RK4} most.
+\begin{tipbox}[Do these three first]
+This year's Lesson 9 slides end with three exam questions, one from each of the last three topics:
+\begin{enumerate}
+\item \textbf{Heun}, $y'=ty^{-3}-\frac{yt^{-1}}2$, $y(1)=2$, $h=0.1$, find $y(1.2)$. The slide calls it ``exam question 2018--2019 spring''. The \emph{same} question came again in Spring 2020--21. It is the first one below.
+\item \textbf{Trapezoidal rule}, $\int_0^1(16x^3+40x)\,dx$ with error $\le0.5$: Topic 7 notes, Section 4 ($M=4$, $T=24.25$; the slide has $24.2575$).
+\item \textbf{Derive} $f'(x)\approx\frac{3f_0-4f_{-1}+f_{-2}}{2h}$ and find the best $h$ for $2x^3-3x$ at $x=2$: Topic 6 notes, Sections 2.2 and 4 ($h=0.0368$, $f'(2)\approx20.9946$; the slide has $20.9972$).
+\end{enumerate}
+\end{tipbox}
+
+\begin{examplebox}[{Final, Spring 2020--21, Q2: $y'=ty^{-3}-\frac{y\,t^{-1}}2$, $y(1)=2$, Heun on $[1,1.4]$ with $h=0.1$; find $y(1.2)$}]
+$f(t,y)=\dfrac{t}{y^3}-\dfrac{y}{2t}$, \ $t_0=1$, $t_1=1.1$, $t_2=1.2$, so two steps.\\
+\textbf{Step 1:} $f(1,2)=\frac18-1=-0.875$; \ $p_1=2+0.1(-0.875)=1.9125$; \ $f(1.1,1.9125)=-0.712069$;\\
+$y_1=2+\frac{0.1}2(-0.875-0.712069)=\mathbf{1.920647}$.\\
+\textbf{Step 2:} $f(1.1,1.920647)=-0.717764$; \ $p_2=1.920647-0.071776=1.848870$; \ $f(1.2,1.848870)=-0.580490$;\\
+$y_2=1.920647+\frac{0.1}2(-0.717764-0.580490)=\mathbf{1.855734}\approx y(1.2)$.\\
+{\small The model solution has $p_2=1.8494$ and $y_2=1.8559$: small rounding slips. The exact solution is $y=\sqrt[4]{t^2+15/t^2}$ (put $z=y^4$), so $y(1.2)=1.855627$.}
+\end{examplebox}
+
+\begin{examplebox}[{Final, Summer 2020--21, Q4: $y'=3y+3t$, $y(0)=1$, Heun on $[0,2]$ with $h=0.2$; find $y(0.4)$ and compare with the exact value}]
+\textbf{Step 1:} $f(0,1)=3$; \ $p_1=1+0.2(3)=1.6$; \ $f(0.2,1.6)=4.8+0.6=5.4$; \ $y_1=1+0.1(3+5.4)=\mathbf{1.84}$.\\
+\textbf{Step 2:} $f(0.2,1.84)=6.12$; \ $p_2=1.84+0.2(6.12)=3.064$; \ $f(0.4,3.064)=10.392$; \ $y_2=1.84+0.1(6.12+10.392)=\mathbf{3.4912}$.\\
+Exact $y(t)=\frac43e^{3t}-t-\frac13$: \ $y(0.4)=3.693489$, \ error $\mathbf{0.2023}$.
+\end{examplebox}
+
+\begin{examplebox}[{Final, Fall 2021, Q4: the same equation, Heun with $h=0.05$; find $y(0.1)$ and compare}]
+\textbf{Step 1:} $p_1=1+0.05(3)=1.15$; \ $y_1=1+0.025\big[3+(0.15+3.45)\big]=\mathbf{1.165}$.\\
+\textbf{Step 2:} $f(0.05,1.165)=3.645$; \ $p_2=1.34725$; \ $f(0.1,1.34725)=4.34175$; \ $y_2=1.165+0.025(7.98675)=\mathbf{1.364669}$.\\
+Exact $y(0.1)=1.366478$, error $0.0018$. (The model solution prints $1.36446$; the same numbers add up to $1.36467$.)
+\end{examplebox}
+
+\begin{examplebox}[{Final, Fall 2015--16, Q4: $y'=2ty^2$, $y(0)=1$, Euler on $[0,0.3]$ with $h=0.1$; compare with $y=\frac1{1-t^2}$}]
+$y_1=1+0.1\cdot2(0)(1)^2=1$; \ $y_2=1+0.1\cdot2(0.1)(1)^2=1.02$; \ $y_3=1.02+0.1\cdot2(0.2)(1.02)^2=\mathbf{1.061616}$.\\
+Exact $y(0.3)=\frac1{0.91}=1.098901$, error $0.0373$.\\
+\textbf{The version on this year's slides and in Chapter 8 (p.\,12):} also use $y(t+h)=y(t)+hf\big(t+\frac h2,\,y+\frac h2f(t,y)\big)$ (the midpoint method): $1.01$, $1.041224$, $\mathbf{1.097713}$,
+error $0.0012$, about 30 times smaller.
+\end{examplebox}
+
+\begin{examplebox}[{Final make-up, Fall 2008, Q3: $y'=3y+3t$, $y(0)=1$, RK2 with $a_1=0$ and $h=0.05$; find $y(0.1)$}]
+$a_1=0\Rightarrow a_2=1$, $p_1=q_{11}=\frac12$: the midpoint method.\\
+\textbf{Step 1:} $k_1=f(0,1)=3$, $k_2=f(0.025,\,1.075)=3.3$, $y_1=1+0.05(3.3)=\mathbf{1.165}$.\\
+\textbf{Step 2:} $k_1=f(0.05,1.165)=3.645$, $k_2=f(0.075,\,1.256125)=3.993375$, $y_2=1.165+0.05(3.993375)=\mathbf{1.364669}$. \ Exact $1.366478$.\\
+{\small The paper says $y(0.05)=0.4480423$ is given. That cannot be right: $y(0)=1$ and $y'>0$, so $y(0.05)>1$. Use $1.165$.}
+\end{examplebox}
+
+\section{Exercises for the final, with answers}
+\begin{enumerate}
+\item \textbf{Exercises for the final, Q4:} $\frac{dy}{dt}=t-y$, $y(0)=1$, RK4 with $h=0.2$; find $y(0.4)$. \ The four $k$'s (class version):\\
+step 1: $-1,\ -0.8,\ -0.82,\ -0.636$, $y_1=\mathbf{0.837467}$;\\
+step 2: $-0.637467,\ -0.473720,\ -0.490095,\ -0.339448$, $y_2=\mathbf{0.740649}$.\\
+This sheet prints the version with $h$ inside every $k$. There the $k$'s are multiplied by $h=0.2$: $-0.2,\ -0.16,\ -0.164,\ -0.1272$, then $-0.127493,\ -0.094744,\ -0.098019,\ -0.067890$. The $y$'s are the same.\\
+Exact: $y=t-1+2e^{-t}$ gives $y(0.4)=0.740640$.
+\item \textbf{Exercises 4, Ex.\,4--7:} $y'=e^{-2t}-2y$, $y(0)=\frac1{10}$ on $[0,1]$ with 3 subintervals ($h=\frac13$), exact $y=\frac1{10}e^{-2t}+te^{-2t}$.
+\begin{center}\small
+\begin{tabular}{c|cc|cc|cc|c}
+$t_i$ & Euler & error & Heun & error & RK4 & error & exact\\\hline
+$\frac13$ & 0.366667 & 0.144 & 0.196681 & 0.026 & 0.221711 & 0.0008 & 0.222481\\
+$\frac23$ & 0.293361 & 0.091 & 0.181723 & 0.020 & 0.201469 & 0.0006 & 0.202091\\
+1 & 0.185653 & 0.037 & 0.138157 & 0.011 & 0.148519 & 0.0003 & 0.148869
+\end{tabular}
+\end{center}
+\item \textbf{Exercises 4, Ex.\,8:} $y'=3y+3t$, $y(0)=1$, RK4 with $h=0.2$ on $[0,0.4]$. This sheet prints the class version (no $h$ in the $k$'s):\\
+step 1: $3,\ 4.2,\ 4.56,\ 6.336$, $y_1=\mathbf{1.8952}$; \ step 2: $6.2856,\ 8.47128,\ 9.126984,\ 12.361790$, $y_2=\mathbf{3.689997}$.\\
+Exact $y(0.4)=3.693489$, error $0.0035$ (Heun with the same $h$: $0.2023$).
+\end{enumerate}
+
+\subsection*{More practice from this year's Chapter 8, with answers}
+Chapter 8 shows every step of these. Try them first, then compare.
+\begin{enumerate}
+\item \textbf{Euler (p.\,6):} $y'=y-t^2+1$, $y(0)=0.5$, $h=0.5$, find $y(2)$. Four steps: $1.25$, \ $2.25$, \ $3.375$, \ $\mathbf{4.4375}$. Exact $(t+1)^2-\frac12e^t$: $5.305472$, error $0.868$.
+\item \textbf{Euler, the number of steps is given (p.\,7):} $y'=2t-y$, $y(0)=-1$, $N=10$ steps, find $y(1)$. There is no $h$ in the question, so calculate it: $h=\frac{1-0}{10}=0.1$. Then $y_{i+1}=y_i+0.1(2t_i-y_i)$:
+$-0.9$, \ $-0.79$, \ $-0.671$, \ $-0.5439$, \ $-0.40951$, \ $-0.268559$, \ $-0.121703$, \ $0.030467$, \ $0.187420$, \ $\mathbf{0.348678}$. Exact $e^{-t}+2t-2$: $0.367879$, error $0.0192$.
+\item \textbf{Heun (p.\,14):} $y'=\frac{2-2ty}{t^2+1}$, $y(0)=1$, $h=0.1$. \ $f(0,1)=2$, $p_1=1.2$, $f(0.1,1.2)=\frac{1.76}{1.01}=1.742574$, $y_1=\mathbf{1.187129}$; \ $p_2=1.361641$, $y_2=\mathbf{1.344353}$.
+After ten steps $y(1)\approx\mathbf{1.498431}$. Exact $\frac{1+2t}{1+t^2}$: $1.5$.
+\item \textbf{Heun (p.\,15):} $y'=\frac{y^2}{1+t}$, $y(1)=-\frac1{\ln2}=-1.442695$, $h=0.1$. \ $p_1=-1.338627$, $y_1=\mathbf{-1.347996}$; \ $p_2=-1.261468$, $y_2=\mathbf{-1.268566}$.
+After ten steps $y(2)\approx\mathbf{-0.910547}$. Exact $-\frac1{\ln(1+t)}$: $-0.910239$.
+\item \textbf{Heun (p.\,16):} $y'=\frac{y^2+y}t$, $y(1)=-2$, $h=0.2$. \ $f(1,-2)=2$, $p_1=-1.6$, $f(1.2,-1.6)=0.8$, $y_1=\mathbf{-1.72}$; \ $f(1.2,-1.72)=1.032$, $p_2=-1.5136$, $f(1.4,p_2)=0.555275$,
+$y_2=\mathbf{-1.561273}$. After ten steps $y(3)\approx\mathbf{-1.202119}$. Exact $\frac{2t}{1-2t}$: $-1.2$.
+\end{enumerate}
+
+\begin{tipbox}
+\begin{itemize}
+\item Write $f(t,y)$ first, then draw the number line $t_0,t_1,\dots$ and count the steps: $y(0.4)$ with $h=0.2$ needs two, whatever the interval is.
+\item Heun: the second slope uses $t_{i+1}$ \emph{and} $p_{i+1}$. Using $t_i$ again is the most common mistake.
+\item RK4: $k_2$ and $k_3$ use $t_i+\frac h2$; $k_4$ uses $t_i+h$ and the full $h\,k_3$. Every $k$ starts again from $y_i$, not from the place where the last $k$ ended.
+\item Keep 6--8 decimals and finish with $\abs{y_{\text{exact}}-y_{\text{approx.}}}$ if the exact solution is given. ``Percentage relative error'': divide this by $\abs{y_{\text{exact}}}$, times $100$.
+\item The question gives the number of steps $N$ and no $h$? Then $h=\frac{b-a}N$.
+\item Write the general formula once, then ``$i=0$'', ``$i=1$'' with the numbers substituted, as in the model solutions.
+\end{itemize}
+\end{tipbox}
+
+%======================================================================
+\section{MATLAB}
+\begin{matlabcode}[{Euler, Heun and RK4 in one loop}]
+f = @(t, y) (t - y)/2;
+a = 0; b = 1; h = 0.5; t = a:h:b; M = numel(t) - 1;
+yE = zeros(1, M+1); yH = yE; yR = yE;  yE(1) = 1; yH(1) = 1; yR(1) = 1;
+for i = 1:M
+    yE(i+1) = yE(i) + h*f(t(i), yE(i));                          % Euler
+    p = yH(i) + h*f(t(i), yH(i));                                % Heun
+    yH(i+1) = yH(i) + h/2*(f(t(i), yH(i)) + f(t(i+1), p));
+    k1 = f(t(i), yR(i));            k2 = f(t(i)+h/2, yR(i)+h/2*k1); % RK4
+    k3 = f(t(i)+h/2, yR(i)+h/2*k2); k4 = f(t(i)+h, yR(i)+h*k3);
+    yR(i+1) = yR(i) + h/6*(k1 + 2*k2 + 2*k3 + k4);
+end
+[t' yE' yH' yR']
+[ts, ys] = ode45(f, [a b], 1);  ys(end)                          % built-in reference
+\end{matlabcode}
+
+\section{Calculator steps}
+\input{calc_08}
+
+\section{Formula sheet}
+\begin{formulabox}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lll@{}}
+method & step & order\\\hline
+Euler & $y_{i+1}=y_i+hf(t_i,y_i)$ & 1\\
+Heun & $p_{i+1}=y_i+hf(t_i,y_i)$, \ $y_{i+1}=y_i+\frac h2[f(t_i,y_i)+f(t_{i+1},p_{i+1})]$ & 2\\
+RK4 & $y_{i+1}=y_i+\frac h6(k_1+2k_2+2k_3+k_4)$, \ $k_1=f(t_i,y_i)$, \ $k_2=f(t_i+\frac h2,y_i+\frac h2k_1)$, & 4\\
+ & \quad$k_3=f(t_i+\frac h2,y_i+\frac h2k_2)$, \ $k_4=f(t_i+h,y_i+hk_3)$ & \\
+RK2 (excluded) & $y_{i+1}=y_i+h(a_1k_1+a_2k_2)$, \ $k_1=f(t_i,y_i)$, \ $k_2=f(t_i+p_1h,y_i+q_{11}k_1h)$, & 2\\
+ & \quad$a_1=1-a_2$, \ $p_1=q_{11}=\frac1{2a_2}$: \ Heun $a_2=\frac12$, midpoint $1$, Ralston $\frac23$ & \\
+errors & absolute $\abs{y_{\text{exact}}-y_{\text{approx.}}}$, \ percentage relative $\frac{\abs{y_{\text{exact}}-y_{\text{approx.}}}}{\abs{y_{\text{exact}}}}\cdot100\%$ & 
+\end{tabular}
+\end{formulabox}
+
+\section*{Where to read more}
+\begin{itemize}
+\item \textit{LMS\_Materials/CHAPTER -8 IVP.pdf}: Euler (pp.\,2--8), Heun (pp.\,9--16), RK4 (pp.\,17--20), RK4 Practice Questions with solutions (pp.\,21--23). Every example is solved step by step: the best file to read.
+\item \textit{LMS\_Materials/Num DIFFERENTIAL EQUATIONS(lesson9rk2exclude).pdf}: the lecture slides with the lecturer's handwriting: Euler (pp.\,1--3), Heun (pp.\,3--5), RK4 with $h$ inside the $k$'s (pp.\,6--7),
+three exam questions (pp.\,8--9).
+\item \textit{Class\_Photos/}: 14 Dec (definition of the I.V.P., Euler's method, the two class examples) and 18 Dec (Heun's method with two examples, RK4 with two examples). The 18 Dec photos are the files called
+\textit{WhatsApp Image 2026-12-20 \dots}: they were sent on 20 Dec, but the projector clock shows 18 Dec.
+\item \textit{Earlier\_Years/Differential equations handout (2024-25).pdf}: the same as this year's Lesson 9 slides (pp.\,1--7), plus RK2 (pp.\,8--10), which is excluded this year.
+\textit{Differential equations slides (2022).pdf} has the same content as slides.
+\item \textit{00\_Course\_Info/Past\_Exams/} and \textit{Exercises\_and\_Lab\_Practice/} (in the main folder): the questions solved in Sections 7 and 8.
+\item Textbook: Mathews, chapter on the numerical solution of ODEs.
+\end{itemize}
+\end{document}

@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+\usepackage{math373notes}
+
+\begin{document}
+\maketopic{5}{Curve Fitting (Least Squares)}
+{Error measures \textbullet{} least-squares line and parabola \textbullet{} power fit \textbullet{} data linearization (all forms used in class and in past exams)}
+{\textbf{Built from:} LMS \textit{6-CURVE FITTING.pdf} (slides), \textit{CHAPTER 5 Curve fitting.pdf} (with past exam questions),
+\textit{DATA LINEARIZATION METHOD.pdf/.docx}, \textit{EXAMPLEcurve fitting.docx}, \textit{Exercise 1 solution.jpg}, and the whiteboard photos of
+16, 20 and 23 Nov (\textit{Class\_Photos}). Every fit was recomputed with unrounded sums. \textbf{Two board/posted solutions contain
+arithmetic slips; the corrected results are given in Sections 6.4 and 6.5.}}
+
+\tableofcontents
+
+\input{start_05}
+\input{simple_05}
+
+%======================================================================
+\section{Curve fitting vs.\ interpolation; measuring the error}
+Interpolation forces the curve \emph{through} every point. Measured data contain errors, so instead we choose a simple model
+(line, parabola, $Ce^{Ax}$, \dots) that passes \emph{near} the points (``regression''). For a candidate $y=f(x)$ the residuals are
+$e_i=f(x_i)-y_i$, $i=1,\dots,N$.
+\begin{defbox}[{error measures}]
+\[
+\underbrace{E_\infty(f)=\max_{1\le i\le N}\abs{e_i}}_{\text{maximum error}},\qquad
+\underbrace{E_1(f)=\frac1N\sum_{i=1}^N\abs{e_i}}_{\text{average error}},\qquad
+\underbrace{E_2(f)=\Big(\frac1N\sum_{i=1}^N\abs{e_i}^2\Big)^{1/2}}_{\text{RMS error}}.
+\]
+The least-squares fit is the one that minimizes $E_2$ (equivalently $\sum e_i^2$); it is the easiest to compute.
+\end{defbox}
+\begin{examplebox}[{slides/\textit{EXAMPLEcurve fitting.docx}: errors of $f(x)=8.6-1.6x$ for $(-1,10),(0,9),(1,7),(2,5),(3,4),(4,3),(5,0),(6,-1)$}]
+$\abs{e_i}=0.2,\ 0.4,\ 0,\ 0.4,\ 0.2,\ 0.8,\ 0.6,\ 0$ \ ($\sum\abs{e_i}=2.6$, $\sum e_i^2=1.4$, $N=8$):
+\[
+E_\infty=0.8,\qquad E_1=\tfrac{2.6}{8}=0.325,\qquad E_2=\sqrt{\tfrac{1.4}{8}}=0.41833 .
+\]
+\end{examplebox}
+
+%======================================================================
+\section{The least-squares line $y=Ax+B$}
+\begin{thmbox}[{normal equations}]
+The line minimizing $E(A,B)=\sum_{i=1}^N(Ax_i+B-y_i)^2$ solves
+\[
+\Big(\sum x_i^2\Big)A+\Big(\sum x_i\Big)B=\sum x_iy_i,\qquad
+\Big(\sum x_i\Big)A+N\,B=\sum y_i .
+\]
+\textit{Proof:} set $\frac{\partial E}{\partial A}=2\sum(Ax_i+B-y_i)x_i=0$ and $\frac{\partial E}{\partial B}=2\sum(Ax_i+B-y_i)=0$.
+\end{thmbox}
+\begin{plainbox}
+You only need the two equations. The table gives you five numbers ($\sum x$, $\sum y$, $\sum x^2$, $\sum xy$, $N$). Put them in, solve for $A$ and $B$, done.\\
+\textbf{What the proof says:} $E(A,B)$ is the sum of the squared errors. At the smallest point of a valley the ground is flat, so the slope is $0$ in every direction. $\frac{\partial E}{\partial A}$ is the derivative
+by $A$ while $B$ is treated like a fixed number. Both derivatives $=0$ gives the two equations.
+\end{plainbox}
+\begin{methodbox}[{procedure (exam layout)}]
+\begin{enumerate}
+\item Table with columns $x_i,\ y_i,\ x_i^2,\ x_iy_i$ and a row of sums.
+\item Solve the $2\times2$ normal equations for $A,B$.
+\item For errors: add columns $f(x_i)$, $e_i$ (or $\abs{e_i}$), $e_i^2$ and compute $E_\infty$, $E_1$, $E_2$ as asked.
+\end{enumerate}
+\end{methodbox}
+
+\begin{examplebox}[{class 16 Nov: (a) least-squares line for $(-1,10),(0,9),(1,7),(2,5),(3,4),(4,3),(5,0),(6,-1)$; (b) estimate $y(7)$; (c) $E_2(f)$}]
+Sums ($N=8$): $\sum x_i=20$, $\sum y_i=37$, $\sum x_i^2=92$, $\sum x_iy_i=25$.
+\[
+92A+20B=25,\quad 20A+8B=37\ \Rightarrow\ A=-\tfrac{45}{28}=-1.607143,\quad B=\tfrac{121}{14}=8.642857 .
+\]
+\textbf{(a)} $y=-1.607143x+8.642857$. \qquad \textbf{(b)} $\hat y(7)=-1.607143(7)+8.642857\approx\mathbf{-2.607}$.
+\begin{center}\small
+\begin{tabular}{r|rrrrrrrr|r}
+$x_i$ & $-1$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & \\\hline
+$y_i$ & 10 & 9 & 7 & 5 & 4 & 3 & 0 & $-1$ & \\
+$f(x_i)$ & 10.25 & 8.643 & 7.036 & 5.429 & 3.821 & 2.214 & 0.607 & $-1.000$ & \\
+$\abs{e_i}$ & 0.25 & 0.357 & 0.036 & 0.429 & 0.179 & 0.786 & 0.607 & 0 & $\sum=2.643$\\
+$e_i^2$ & 0.0625 & 0.1276 & 0.0013 & 0.1837 & 0.0319 & 0.6173 & 0.3686 & 0 & $\sum=1.3929$
+\end{tabular}
+\end{center}
+\textbf{(c)} $E_2=\sqrt{1.392857/8}=\mathbf{0.417}$. \ (Also $E_\infty=0.786$, $E_1=0.330$; compare with $0.8$, $0.325$, $0.418$ for $8.6-1.6x$.)
+\end{examplebox}
+
+\begin{examplebox}[{slides/class: line for $(-6,7),(-2,5),(0,3),(2,2),(6,0)$ and $E_2(f)$}]
+$\sum x=0$, $\sum y=17$, $\sum x^2=80$, $\sum xy=-48$, $N=5$: \ $80A=-48$, $5B=17\Rightarrow\mathbf{y=-0.6x+3.4}$.\\
+$f(x_i)=7,\ 4.6,\ 3.4,\ 2.2,\ -0.2$; \ $\abs{e_i}=0,\ 0.4,\ 0.4,\ 0.2,\ 0.2$; \ $E_2=\sqrt{0.4/5}=\mathbf{0.283}$ \ ($E_\infty=0.4$).
+\end{examplebox}
+
+%======================================================================
+\section{Least-squares parabola $y=Ax^2+Bx+C$}
+Use this if the question says ``parabola'' or ``second degree''. It is the same idea with three unknowns, so you need three equations and more columns in the table: $x^2$, $x^3$, $x^4$, $xy$, $x^2y$.
+Minimizing $\sum(Ax_i^2+Bx_i+C-y_i)^2$ gives a $3\times3$ system:
+\[
+\begin{aligned}
+\Big(\sum x_i^4\Big)A+\Big(\sum x_i^3\Big)B+\Big(\sum x_i^2\Big)C&=\sum x_i^2y_i,\\
+\Big(\sum x_i^3\Big)A+\Big(\sum x_i^2\Big)B+\Big(\sum x_i\Big)C&=\sum x_iy_i,\\
+\Big(\sum x_i^2\Big)A+\Big(\sum x_i\Big)B+NC&=\sum y_i .
+\end{aligned}
+\]
+\begin{examplebox}[{slides: parabola through $(-3,3),(0,1),(2,1),(4,3)$; estimate $y(1)$ and $E_1(f)$}]
+Sums: $\sum x=3$, $\sum x^2=29$, $\sum x^3=45$, $\sum x^4=353$, $\sum y=8$, $\sum xy=5$, $\sum x^2y=79$:
+\[
+353A+45B+29C=79,\qquad 45A+29B+3C=5,\qquad 29A+3B+4C=8 .
+\]
+Solve it with the calculator (\textsf{Equation} $\to$ \textsf{3 Unknowns}) or with Cramer's rule (Section 0): $\Delta=13112$, $\Delta_1=2340$, $\Delta_2=-2524$, $\Delta_3=11152$ (the slide lists all four divided by 4: $3278$, $585$, \dots;
+the ratios are the same):
+\[
+A=\tfrac{2340}{13112}=0.178462,\quad B=\tfrac{-2524}{13112}=-0.192495,\quad C=\tfrac{11152}{13112}=0.850519,
+\]
+\[
+\mathbf{y=0.178462x^2-0.192495x+0.850519}.
+\]
+$\hat y(1)=0.836486$. \ Residuals $\abs{e_i}=0.03417,\ 0.14948,\ 0.17938,\ 0.06406$ $\Rightarrow E_1=\frac{0.42709}{4}=\mathbf{0.10677}$.
+\end{examplebox}
+
+%======================================================================
+\section{Power fit $y=Ax^M$ ($M$ known)}
+\begin{thmbox}
+Here the power $M$ is \emph{given} (for example $y=Ax^2$), so there is only one unknown and no system to solve. $E(A)=\sum(Ax_i^M-y_i)^2$ is smallest for
+\[
+A=\frac{\sum_{i=1}^N x_i^My_i}{\sum_{i=1}^N x_i^{2M}} .
+\]
+\end{thmbox}
+\begin{examplebox}[{class 20 Nov: fit $y=Ax^2$ and $y=Ax^3$ to $x_i=2,2.3,2.6,2.9,3.2$, $y_i=5.1,7.5,10.6,14.4,19$; which is better?}]
+Sums: $\sum x^4=265.2674$, $\sum x^2y=447.395$, $\sum x^6=2189.516810$, $\sum x^3y=1292.1517$.
+\[
+y_1=Ax^2:\ A=\tfrac{447.395}{265.2674}=1.686581;\qquad y_2=Ax^3:\ A=\tfrac{1292.1517}{2189.516810}=0.590154 .
+\]
+\begin{center}\small
+\begin{tabular}{c|c|cc|cc}
+$x_i$ & $y_i$ & $y_1(x_i)$ & $\abs{e_{i1}}$ & $y_2(x_i)$ & $\abs{e_{i2}}$\\\hline
+2.0 & 5.1 & 6.74632 & 1.64632 & 4.72123 & 0.37877\\
+2.3 & 7.5 & 8.92201 & 1.42201 & 7.18040 & 0.31960\\
+2.6 & 10.6 & 11.40129 & 0.80129 & 10.37254 & 0.22746\\
+2.9 & 14.4 & 14.18415 & 0.21585 & 14.39326 & 0.00674\\
+3.2 & 19.0 & 17.27059 & 1.72941 & 19.33816 & 0.33816
+\end{tabular}
+\end{center}
+$E_2(y_1)=\sqrt{8.412021/5}=1.29708$, \ $E_2(y_2)=\sqrt{0.411744/5}=0.28696$ $\Rightarrow$ best fit $\mathbf{y=0.590154x^3}$.
+\end{examplebox}
+\begin{notebox}[{another check (CHAPTER 5)}]
+For $(1,2),(2,9),(3,17)$: $A_2=\frac{191}{98}=1.94898$ ($E_2=0.763$) and $A_3=\frac{533}{794}=0.67129$ ($E_2=2.324$), so here the quadratic wins.
+\end{notebox}
+
+%======================================================================
+\section{Data linearization}
+A nonlinear model with two unknown constants is changed into a straight line $Y=AX+B$ by a change of variables; then the
+least-squares line is fitted to the transformed data $(X_i,Y_i)$ and the constants are transformed back.
+\begin{methodbox}[{data linearization, step by step}]
+\begin{enumerate}
+\item \textbf{Linearize:} rearrange/take logs until the model reads $Y=AX+B$; write down $X$, $Y$ and how $A,B$ relate to the original constants.
+(If a constant is fixed by a condition such as $f(0)=2$, find it first.)
+\item \textbf{Table:} $x_i,\ y_i,\ X_i,\ Y_i,\ X_i^2,\ X_iY_i$ and sums.
+\item \textbf{Normal equations:} $(\sum X_i^2)A+(\sum X_i)B=\sum X_iY_i$, \ $(\sum X_i)A+NB=\sum Y_i$.
+\item \textbf{Back-transform} (e.g.\ $C=e^B$), write $f(x)$.
+\item \textbf{Errors on the original scale:} $e_i=f(x_i)-y_i$ with the \emph{original} $y_i$.
+\end{enumerate}
+\end{methodbox}
+\begin{formulabox}[{change of variables (slides p.\,10 / CHAPTER 5 p.\,12)}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+model $y=f(x)$ & linearized form & change of variables\\\hline
+$y=\frac Ax+B$ & $y=A\frac1x+B$ & $X=\frac1x$, $Y=y$\\
+$y=\frac{D}{x+C}$ & $\frac1y=\frac1Dx+\frac CD$ & $X=x$, $Y=\frac1y$, $A=\frac1D$, $B=\frac CD$\\
+$y=\frac{1}{Ax+B}$ & $\frac1y=Ax+B$ & $X=x$, $Y=\frac1y$\\
+$y=\frac{x}{Ax+B}$ & $\frac1y=B\frac1x+A$ & $X=\frac1x$, $Y=\frac1y$\\
+$y=A\ln x+B$ & $y=A\ln x+B$ & $X=\ln x$, $Y=y$\\
+$y=Ce^{Ax}$ & $\ln y=Ax+\ln C$ & $X=x$, $Y=\ln y$, $C=e^B$\\
+$y=Cx^A$ & $\ln y=A\ln x+\ln C$ & $X=\ln x$, $Y=\ln y$, $C=e^B$\\
+$y=(Ax+B)^{-2}$ & $y^{-1/2}=Ax+B$ & $X=x$, $Y=\frac{1}{\sqrt y}$\\
+$y=Cxe^{-Dx}$ & $\ln\frac yx=-Dx+\ln C$ & $X=x$, $Y=\ln\frac yx$, $A=-D$, $C=e^B$\\
+$y=\frac{L}{1+Ce^{Ax}}$ ($L$ known) & $\ln\big(\frac Ly-1\big)=Ax+\ln C$ & $X=x$, $Y=\ln(\frac Ly-1)$, $C=e^B$
+\end{tabular}
+\end{formulabox}
+
+\begin{examplebox}[{class 20 Nov: (a) fit $y=Ce^{Ax}$ to $x=0,1,2,3,4$, $y=1.5,2.5,3.5,5,7.5$; (b) $\hat y(5)$; (c) $E_2(f)$}]
+$\ln y=\ln(Ce^{Ax})=\ln C+Ax\Rightarrow Y=AX+B$ with $Y=\ln y$, $X=x$, $B=\ln C$ ($C=e^B$).
+\begin{center}\small
+\begin{tabular}{c|c|c|c|c}
+$X_i$ & $y_i$ & $Y_i=\ln y_i$ & $X_i^2$ & $X_iY_i$\\\hline
+0 & 1.5 & 0.405465 & 0 & 0\\
+1 & 2.5 & 0.916291 & 1 & 0.916291\\
+2 & 3.5 & 1.252763 & 4 & 2.505526\\
+3 & 5.0 & 1.609438 & 9 & 4.828314\\
+4 & 7.5 & 2.014903 & 16 & 8.059612\\\hline
+10 & & 6.198860 & 30 & 16.309742
+\end{tabular}
+\end{center}
+$30A+10B=16.309742$, $10A+5B=6.198860\Rightarrow A=0.391202$, $B=0.457367$, $C=e^{B}=1.5799$:\quad
+\textbf{(a)} $\mathbf{y=1.5799\,e^{0.391202x}}$.\\
+\textbf{(b)} $\hat y(5)=1.5799e^{0.391202(5)}\approx\mathbf{11.1716}$.\quad
+\textbf{(c)} $\abs{e_i}=0.0799,\ 0.1637,\ 0.0452,\ 0.1088,\ 0.0547$; \ $E_2=\sqrt{0.050067/5}\approx\mathbf{0.1001}$.
+\end{examplebox}
+
+%======================================================================
+\section{Worked linearizations (class examples and past exam questions)}
+\subsection{$y=\dfrac{20}{1+Cx^A}$ (class 20 Nov) for $(1,5),(2,4),(3,2)$}
+$1+Cx^A=\frac{20}y\Rightarrow Cx^A=\frac{20}y-1\Rightarrow \ln C+A\ln x=\ln\big(\frac{20}y-1\big)$:\
+$X=\ln x$, $Y=\ln(\frac{20}y-1)$, $B=\ln C$.\\
+$X_i=0,\ 0.693147,\ 1.098612$; \ $Y_i=\ln3,\ \ln4,\ \ln9=1.098612,\ 1.386294,\ 2.197225$;
+$\sum X=1.791759$, $\sum Y=4.682131$, $\sum X^2=1.687402$, $\sum XY=3.374804$.
+\[
+1.687402A+1.791759B=3.374804,\quad 1.791759A+3B=4.682131
+\]
+\[
+\Rightarrow\ A=0.937010,\quad B=1.001078,\quad C=e^B=2.721214 .
+\]
+$\mathbf{f(x)=\dfrac{20}{1+2.721214\,x^{0.937010}}}$; \ $f(x_i)=5.374590,\ 3.220655,\ 2.320775$; \ $E_2=\sqrt{0.850594/3}=\mathbf{0.532}$.
+
+\subsection{$y=L+Cxe^{-Dx}$ with $f(0)=2$ (class 20 Nov; past exam)}
+Data $x=1.1,1.5,1.8,2.0$, $y=3.09847,3.00408,2.89261,2.81201$.
+\textbf{Step 1:} $f(0)=L+0=2\Rightarrow L=2$. Then $y-2=Cxe^{-Dx}\Rightarrow\frac{y-2}x=Ce^{-Dx}\Rightarrow
+\ln\big(\frac{y-2}{x}\big)=\ln C-Dx$ \ (use $\ln e^{-Dx}=-Dx$): $Y=\ln\frac{y-2}x$, $X=x$, $A=-D$, $B=\ln C$.
+\begin{center}\small
+\begin{tabular}{c|c|c|c|c}
+$X_i$ & $y_i$ & $Y_i$ & $X_i^2$ & $X_iY_i$\\\hline
+1.1 & 3.09847 & $-0.001391877$ & 1.21 & $-0.001531065$\\
+1.5 & 3.00408 & $-0.401393409$ & 2.25 & $-0.602090113$\\
+1.8 & 2.89261 & $-0.701392189$ & 3.24 & $-1.262505939$\\
+2.0 & 2.81201 & $-0.901389804$ & 4.00 & $-1.802779608$\\\hline
+6.4 & & $-2.005567279$ & 10.70 & $-3.668906726$
+\end{tabular}
+\end{center}
+$10.7A+6.4B=-3.668906726$, $6.4A+4B=-2.005567279\Rightarrow A=-0.999998$, $B=1.098605$ $\Rightarrow D=0.999998$, $C=e^B=2.999978$:
+\[
+\mathbf{f(x)=2+2.999978\,x\,e^{-0.999998x}}\ (\approx 2+3xe^{-x}),\qquad E_2\approx1.06\times10^{-6}.
+\]
+
+\subsection{$y=\dfrac ax+bx^2$ (class 23 Nov; past exam) for $(2,0.693),(3,1.099),(4,1.386)$}
+Multiply by $x$: $xy=a+bx^3$, so $Y=xy$, $X=x^3$, slope $b$, intercept $a$.
+$X_i=8,27,64$; $Y_i=1.386,3.297,5.544$; $\sum X=99$, $\sum Y=10.227$, $\sum X^2=4889$, $\sum XY=454.923$.
+\[
+4889b+99a=454.923,\quad 99b+3a=10.227\ \Rightarrow\ b=\tfrac{117.432}{1622}=0.072399507,\quad a=1.019816276 .
+\]
+$\mathbf{y=\dfrac{1.019816276}{x}+0.072399507x^2}$.\quad (a) $\hat y(2.5)=\frac{1.019816276}{2.5}+0.072399507(2.5)^2=\mathbf{0.860423}$.\\
+(b) $f(x_i)=0.799506,\ 0.991534,\ 1.413346$, $\abs{e_i}=0.106506,\ 0.107466,\ 0.027346$, $E_2=\sqrt{0.023640/3}=\mathbf{0.08877}$.
+
+\subsection{$y=Cxe^{-Dx}$ (class 23 Nov; past exam) \textcolor{c-tip}{-- corrected}}
+$\frac yx=Ce^{-Dx}\Rightarrow\ln\frac yx=\ln C-Dx$: $Y=\ln\frac yx$, $X=x$, $A=-D$, $B=\ln C$.\\
+Class data $(0.2,0.16374),(0.3,0.22224),(0.4,0.268128)$: $Y_i=-0.200038,\ -0.300025,\ -0.400000$,
+\[
+\sum X=0.9,\quad \sum Y=-0.900062,\quad \sum X^2=0.29,\quad \sum XY=-0.290015 .
+\]
+$0.29A+0.9B=-0.290015$, $0.9A+3B=-0.900062\Rightarrow A=-0.999813$, $B=-0.000077$ $\Rightarrow D=0.9998$, $C=0.9999$:
+$\mathbf{y\approx0.9999\,x\,e^{-0.9998x}}$ (the data are $y=xe^{-x}$ rounded).
+\begin{notebox}[{Check your board notes}]
+On the board the $x=0.4$ row used $X_iY_i=-0.25$ (it must be $0.4\times(-0.4)=-0.16$) and $\sum Y_i$ was written $-0.600062$ instead of
+$-0.900062$. With those sums one gets $A=-3.9998$, $C=2.7181$, i.e.\ $y=2.718xe^{-3.998x}$, which does \emph{not} fit the data
+(e.g.\ at $x=0.4$ it gives $0.22$ instead of $0.268$). The four-point past-exam version (adding $(0.5,0.303265)$) gives
+$D=0.999866$, $C=0.999937$, $E_2=1.5\times10^{-6}$.
+\end{notebox}
+
+\subsection{$y=a_1x^{1/2}+a_2x^{-2}$ (LMS ``Exercise 1''; past exam) \textcolor{c-tip}{-- corrected}}
+Multiply by $x^2$: $x^2y=a_1x^{5/2}+a_2$, so $Y=x^2y$, $X=x^{5/2}$, $A=a_1$, $B=a_2$.
+\begin{center}\small
+\begin{tabular}{c|c|c|c|c|c}
+$x_i$ & $y_i$ & $X_i=x_i^{5/2}$ & $Y_i=x_i^2y_i$ & $X_i^2$ & $X_iY_i$\\\hline
+1.0 & $-1$ & 1.000000 & $-1.000000$ & 1.000000 & $-1.000000$\\
+1.5 & 1.1116 & 2.755676 & 2.501100 & 7.593750 & 6.892221\\
+2.0 & 2.07084 & 5.656854 & 8.283360 & 32.000000 & 46.857760\\
+2.2 & 2.3466 & 7.178880 & 11.357544 & 51.536320 & 81.534447\\
+3.0 & 3.1308 & 15.588457 & 28.177200 & 243.000000 & 439.239078\\\hline
+& & \textbf{32.179868} & 49.319204 & 335.130070 & 573.523507
+\end{tabular}
+\end{center}
+$335.130070a_1+32.179868a_2=573.523507$, $32.179868a_1+5a_2=49.319204\Rightarrow a_1=2.000499$, $a_2=-3.011315$:
+\[
+\mathbf{y=2.000499\sqrt x-\frac{3.011315}{x^2}},\qquad E_2=\sqrt{0.000149459/5}=\mathbf{0.00547}.
+\]
+\begin{notebox}[{About the posted solution photo}]
+\textit{Exercise 1 solution.jpg} adds the $X_i$ column as $31.17986761$ instead of $32.179868$; that single slip gives
+$a_1=1.8904267$, $a_2=-1.9248099$ and $E_2=0.4641$. With the correct sum the fit is almost exact ($E_2=0.0055$), as expected for
+data generated from $y=2\sqrt x-3/x^2$.
+\end{notebox}
+
+\subsection{$y=Cxe^{Ax}+B$ with $f(0)=1$ (LMS ``Exercise 2''; past exam)}
+Points $(-1,0),(1,6),(2,9)$.
+$f(0)=B=1$. Then $\frac{y-1}{x}=Ce^{Ax}\Rightarrow\ln\frac{y-1}x=\ln C+Ax$; the ratios are $1,5,4$ (all positive).
+$X_i=-1,1,2$; $Y_i=0,\ \ln5,\ \ln4$; $\sum X=2$, $\sum X^2=6$, $\sum Y=\ln20$, $\sum XY=\ln80$.
+\[
+6A+2K=\ln80,\quad 2A+3K=\ln20\ \Rightarrow\ A=\tfrac{3\ln80-2\ln20}{14}=0.511044,
+\]
+\[
+K=0.657881,\qquad C=e^K=1.930698 .
+\]
+$\mathbf{f(x)=1+1.930698\,x\,e^{0.511044x}}$; \ $f(x_i)=-0.158166,\ 4.218532,\ 11.730783$; \ $E_2=\sqrt{10.655821/3}=\mathbf{1.8847}$
+(a poor fit: three points cannot pin down this model well).
+
+\subsection{$y=Ce^{-Ax}$: vibration amplitude (past exam), $x=0,2,4,6$, $y=5,3.7,2.7,2.0$}
+$\ln y=\ln C-Ax$: $Y=\ln y$, $X=x$, slope $M=-A$, $B=\ln C$. Sums: $\sum X=12$, $\sum X^2=56$, $\sum Y=4.604170$, $\sum XY=10.748556$.
+$56M+12B=10.748556$, $12M+4B=4.604170\Rightarrow M=-0.153198$, $B=1.610635$:
+\ $\mathbf{y=5.005991\,e^{-0.153198x}}$, \ $E_2=\mathbf{0.010372}$.
+
+%======================================================================
+\begin{tipbox}
+\begin{itemize}
+\item Write the linearization explicitly: ``$Y=\dots,\ X=\dots,\ A=\dots,\ B=\dots$'' and how to recover the original constants.
+\item Keep 6--9 significant digits in the sums. Most wrong answers come from a wrong column sum, not from the method
+(see Sections 6.4 and 6.5).
+\item Sanity check: substitute one data point into the final $f(x)$; it should be close to $y_i$.
+\item $E_2$ (RMSE) is always computed with the original data and the final curve, not with $X,Y$.
+\item Logs need positive arguments: check $y_i>0$, $\frac{y_i-L}{x_i}>0$, etc.\ before linearizing.
+\end{itemize}
+\end{tipbox}
+
+%======================================================================
+\section{MATLAB}
+\begin{matlabcode}[{least squares in MATLAB}]
+x = [-1 0 1 2 3 4 5 6];  y = [10 9 7 5 4 3 0 -1];
+p = polyfit(x, y, 1)                 % [A B]  -> -1.6071  8.6429
+E2 = sqrt(mean((polyval(p, x) - y).^2))
+p2 = polyfit([-3 0 2 4], [3 1 1 3], 2)  % least-squares parabola
+
+% data linearization for y = C*exp(A*x)
+x = 0:4;  y = [1.5 2.5 3.5 5 7.5];
+q = polyfit(x, log(y), 1);  A = q(1);  C = exp(q(2));   % A = 0.3912, C = 1.5799
+E2 = sqrt(mean((C*exp(A*x) - y).^2))
+\end{matlabcode}
+
+\subsection{The lab files (folder \textit{MATLAB})}
+\texttt{Leastsquare(X,Y)} prints $A$ and $B$ of the line. \texttt{Leastsquarepol(X,Y,M)} prints the least-squares polynomial
+of degree $M$ ($M=2$: parabola).
+\texttt{X} and \texttt{Y} are row vectors. For data linearization, pass the \emph{transformed} data, e.g.\ \texttt{Leastsquare(x,log(y))} for $Ce^{Ax}$, then $C=e^B$.
+Tested on the class data: $A=-1.6071$, $B=8.6429$, and the parabola $0.178462x^2-0.192495x+0.850519$.
+
+\section{Past MATH373 exam questions, solved}
+Every final we have on file from 2015 to 2021 except Fall 2021 has one 25--30 point question of this type, always a \textbf{linearized fit plus $E_2(f)$}.
+\begin{examplebox}[{Final, Summer 2020--21, Q1: $y=\dfrac{30}{1+Dx^A}$ for $(2,1),(3,2),(4,3),(5,5),(6,6)$, and $E_2(f)$}]
+$\frac{30}y-1=Dx^A\Rightarrow\ln\big(\frac{30}y-1\big)=A\ln x+\ln D$: \ $X=\ln x$, $Y=\ln\big(\frac{30}y-1\big)$, $B=\ln D$.
+\begin{center}\small
+\begin{tabular}{c|c|c|c|c|c|c|c}
+$x_i$ & $y_i$ & $X_i$ & $Y_i$ & $X_i^2$ & $X_iY_i$ & $f(x_i)$ & $e_i^2$\\\hline
+2 & 1 & 0.693147 & 3.367296 & 0.480453 & 2.334032 & 0.983754 & 0.000264\\
+3 & 2 & 1.098612 & 2.639057 & 1.206949 & 2.899301 & 1.999937 & 0.000000\\
+4 & 3 & 1.386294 & 2.197225 & 1.921812 & 3.046000 & 3.242693 & 0.058900\\
+5 & 5 & 1.609438 & 1.609438 & 2.590290 & 2.590290 & 4.632700 & 0.134909\\
+6 & 6 & 1.791759 & 1.386294 & 3.210402 & 2.483906 & 6.101605 & 0.010324\\\hline
+$\sum$ & & 6.579251 & 11.199310 & 9.409906 & 13.353529 & & 0.204397
+\end{tabular}
+\end{center}
+$9.409906A+6.579251B=13.353529$, \ $6.579251A+5B=11.199310\Rightarrow A=-1.837751$, $B=4.658067$, $D=e^B=105.4321$.
+\[
+\mathbf{y=\frac{30}{1+105.4321\,x^{-1.837751}}},\qquad E_2(f)=\sqrt{\tfrac15(0.204397)}=\mathbf{0.2022}.
+\]
+\end{examplebox}
+\begin{examplebox}[{Final, Spring 2020--21, Q3: $y=Cxe^{-Dx}$ for $(0.2,0.72),(0.3,1.38),(0.4,2.24),(0.5,4.26)$, and $E_2(f)$}]
+$\ln\frac yx=\ln C-Dx$: \ $X=x$, $Y=\ln\frac yx=1.280934,\ 1.526056,\ 1.722767,\ 2.142416$, \ $A=-D$, $B=\ln C$.\\
+$0.54A+1.4B=2.474318$, \ $1.4A+4B=6.672173\Rightarrow A=2.781158$, $B=0.694638$ $\Rightarrow\mathbf{D=-2.7812}$, $\mathbf{C=2.0030}$:
+\[
+\mathbf{y=2.0030\,x\,e^{2.7812x}},\qquad E_2(f)=\sqrt{\tfrac14(0.095410)}=\mathbf{0.1544}.
+\]
+($f(x_i)=0.698676,\ 1.384048,\ 2.437104,\ 4.023168$.) \ 
+$D$ comes out negative because the data grow; that is fine. (Same result as the model solution. It gives 5 points for the linear form, so always write it.)
+\end{examplebox}
+\begin{examplebox}[{Final, Fall 2015--16, Q1: $y=Ce^{Ax}$ for $(-1,13.45),(0,3.01),(1,0.67),(2,0.15)$, and $E_2(f)$}]
+$Y=\ln y=2.598979,\ 1.101940,\ -0.400478,\ -1.897120$; \ $\sum x=2$, $\sum x^2=6$, $\sum Y=1.403322$, $\sum xY=-6.793697$.\\
+$6A+2B=-6.793697$, \ $2A+4B=1.403322\Rightarrow A=-1.499071$, $B=1.100366$, $C=e^B=3.005266$: \ $\mathbf{y=3.005266\,e^{-1.499071x}}$.\\
+$f(x_i)=13.456169,\ 3.005266,\ 0.671188,\ 0.149902$; \ $E_2(f)=\mathbf{0.00393}$ (an excellent fit).
+\end{examplebox}
+\begin{examplebox}[{Midterm 2 make-up, Fall 2008, Q1: (a) $y=Cxe^{Ax}$, (b) $y=(Ax+B)^{-3}$ for $(1,0.6),(2,1.9),(3,4.3),(4,7.6)$; (c) which is better?}]
+\textbf{(a)} $Y=\ln\frac yx=-0.510826,\,-0.051293,\,0.360003,\,0.641854$; \ $30A+10B=3.034012$, $10A+4B=0.439738$:
+$A=0.386933$, $B=-0.857399$, $C=0.424264$. \ $f(x_i)=0.6247,\,1.8397,\,4.0634,\,7.9775$, \ $E_2=\mathbf{0.2251}$.\\
+\textbf{(b)} $Y=y^{-1/3}=1.185631,\,0.807388,\,0.614956,\,0.508622$; \ $30A+10B=6.679763$, $10A+4B=3.116597$:
+$A=-0.222346$, $B=1.335014$. \ $f(x_i)=0.7259,\,1.4170,\,3.3552,\,11.2999$, \ $E_2=\mathbf{1.9256}$.\\
+\textbf{(c)} The smaller $E_2$ wins: curve \textbf{(a)}.
+\end{examplebox}
+\begin{examplebox}[{Exercises for the final, Q2: $y=\dfrac{x}{Ax+B}$ for $(-1,1.2),(0.2,0.1),(0.5,0.3),(1,0.25)$, two ways}]
+\textbf{Way 1:} $\frac xy=Ax+B$, $Y=\frac xy=-0.833333,\,2,\,1.666667,\,4$: \ $2.29A+0.7B=6.066667$, $0.7A+4B=6.833333$ $\Rightarrow A=2.247213$, $B=1.315071$, \
+$E_2=\mathbf{0.0811}$.\\
+\textbf{Way 2:} $\frac1y=B\frac1x+A$, $X=\frac1x=-1,5,2,1$, $Y=\frac1y$: \ $31B+7A=59.833333$, $7B+4A=18.166667\Rightarrow B=1.495556$, $A=1.924444$, \
+$E_2=\mathbf{0.5683}$.\\
+Both linearizations are legitimate, but they give \emph{different} curves, because each one minimises the error of its own $Y$. Here way 1 is much better.
+{\small (The handout adds $\sum XY$ in way 2 as $59.666$ instead of $59.833$, so it gets $B=1.487$, $A=1.9384$, $E_2=0.5101$.)}
+\end{examplebox}
+\begin{enumerate}
+\item \textbf{Exercises 4, Ex.\,8 (second one):} $y=(Ax+B)^{-2}$ with the 2015--16 data, $Y=\frac1{\sqrt y}$: $\sum Y=4.652745$, $\sum xY=6.113001$, so
+$A=0.757326$, $B=0.784523$. At $x=-1$, $Ax+B=0.0272$ is almost zero, so $f(-1)=1352$ instead of $13.45$ and $E_2=\mathbf{669.2}$.
+The linear fit in $(x,Y)$ looks acceptable, yet the curve is useless: always compute $f(x_i)$.
+\item \textbf{Lab practice:} hours $6,10,2,4,6,7,0,1,8,5,3$ and grades $82,88,56,64,77,92,23,41,80,59,47$, degrees 1--4 with \texttt{Leastsquarepol(X,Y,M)}:
+\begin{center}\small
+\begin{tabular}{c|l|c}
+$M$ & polynomial & $E_2$\\\hline
+1 & $6.491313x+33.768340$ & 8.125\\
+2 & $-0.516642x^2+11.454265x+26.276037$ & 6.705\\
+3 & $-0.028770x^3-0.078959x^2+9.752576x+27.362034$ & 6.669\\
+4 & $-0.041931x^4+0.801128x^3-5.172731x^2+19.740309x+24.569974$ & 6.233
+\end{tabular}
+\end{center}
+\end{enumerate}
+
+\section{Extra practice: older EMU papers (Math252)}
+\begin{enumerate}
+\item \textbf{Final, Fall 2018--19, Q3:} $y=\frac{x}{A+Bx}$ for $(1,0.653),(2,0.554),(2.5,0.753)$, and $E_\infty(f)$.
+$\frac1y=A\frac1x+B$: $X=\frac1x$, $Y=\frac1y$. $\sum X=1.9$, $\sum Y=4.664469$, $\sum X^2=1.41$, $\sum XY=2.965129$ $\Rightarrow A=0.053059$, $B=1.521219$.
+$\mathbf{f(x)=\frac{x}{0.053059+1.521219x}}$; \ $f(x_i)=0.635212,\ 0.646100,\ 0.648322$; \ $E_\infty=\max\{0.0178,\,0.0921,\,0.1047\}=\mathbf{0.1047}$.
+\item \textbf{Exercises 5, Ex.\,9:} $P(t)=\frac{5000}{1+Ce^{At}}$ for $t=0,1,2,3$, $y=500,1000,1800,2800$. $Y=\ln\big(\frac{5000}y-1\big)$, $X=t$:
+$A=-0.812609$, $B=2.198344$, $C=e^B=9.010078$; \ $P(t_i)=499.50$, $1000.45$, $1802.58$, $2797.93$; \ $E_\infty=\mathbf{2.58}$.
+\item \textbf{Exercises 5, Ex.\,10:} $y=Bx^{-2}e^{Ax}$ for $x=1,2,3,4$ and the same $y$. $\ln(x^2y)=Ax+\ln B$: $Y=\ln(x^2y)$, $X=x$:
+$A=1.488478$, $\ln B=5.006651$, $B=149.404$, so $\mathbf{y=149.404\,x^{-2}e^{1.488478x}}$ (a poor fit: it gives $661.9$ at $x=1$).
+\end{enumerate}
+
+\section{Calculator steps}
+\input{calc_05}
+
+\section{Formula sheet}
+\begin{formulabox}
+\begin{tabular}{@{}ll@{}}
+Errors & $E_\infty=\max\abs{e_i}$, \ $E_1=\frac1N\sum\abs{e_i}$, \ $E_2=\sqrt{\frac1N\sum e_i^2}$, \ $e_i=f(x_i)-y_i$\\[3pt]
+Line $Ax+B$ & $(\sum x^2)A+(\sum x)B=\sum xy$, \ $(\sum x)A+NB=\sum y$\\[3pt]
+Parabola & $3\times3$: rows $(\sum x^4,\sum x^3,\sum x^2\,|\,\sum x^2y)$, $(\sum x^3,\sum x^2,\sum x\,|\,\sum xy)$, $(\sum x^2,\sum x,N\,|\,\sum y)$\\[3pt]
+Power $Ax^M$ & $A=\sum x^My\big/\sum x^{2M}$\\[3pt]
+$Ce^{Ax}$ & $Y=\ln y$, $X=x$, $C=e^B$\\[3pt]
+$Cx^A$ & $Y=\ln y$, $X=\ln x$, $C=e^B$\\[3pt]
+$Cxe^{-Dx}$ & $Y=\ln(y/x)$, $X=x$, $D=-A$, $C=e^B$
+\end{tabular}
+\end{formulabox}
+
+\section*{Where to read more (files in this folder)}
+\begin{itemize}
+\item \textit{MATLAB/}: the lab's own M-files (from the Math252 course archive).
+\item \textit{00\_Course\_Info/Past\_Exams/} and \textit{Exercises\_and\_Lab\_Practice/} (in the main folder): the papers behind the past exam section.
+\item \textit{00\_Course\_Info/Math252\_Practice/} (in the main folder): the older papers used in the extra practice section.
+\item \textit{LMS\_Materials/6-CURVE FITTING.pdf}: errors (pp.\,1--2), least-squares line (pp.\,3--5), power fit (pp.\,6--7), linearization
+(pp.\,8--12, table on p.\,10), Exercises 1--2 (p.\,12), least-squares parabola (pp.\,13--15).
+\item \textit{LMS\_Materials/CHAPTER 5 Curve fitting.pdf}: the same with every step, plus six past exam questions (pp.\,14--23).
+\item \textit{LMS\_Materials/DATA LINEARIZATION METHOD.pdf/.docx}, \textit{EXAMPLEcurve fitting.docx}: short worked examples.
+\item \textit{Earlier\_Years/}: board of 22 Apr 2024 with the change-of-variables table (eight of the curves in the table of Section 5, each with its linearized form) and the answer $y=1.5799e^{0.3912023x}$ of the
+$Ce^{Ax}$ example.
+\item \textit{Class\_Photos/}: 16 Nov (line, errors), 20 Nov (power fit, $Ce^{Ax}$, $\frac{20}{1+Cx^A}$, $L+Cxe^{-Dx}$),
+23 Nov ($\frac ax+bx^2$, $Cxe^{-Dx}$).
+\end{itemize}
+\end{document}

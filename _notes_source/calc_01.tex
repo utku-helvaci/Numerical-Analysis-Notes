@@ -1,0 +1,96 @@
+\calclegend
+
+\textbf{Do this once per question:} press the $f(x)$ key, choose \textsf{[Define f(x)]}, type your function, \textsf{EXE}. Do the same with \textsf{[Define g(x)]} when a step
+needs a second function. From then on $\fkey{f}(2)$ gives the value at 2.
+
+\begin{calcbox}[{Newton (one equation)}]
+Define $\fkey{f}(x)=$ your $f$, \ $\fkey{g}(x)=$ its derivative $f'$. \ Example: $\sqrt[3]{65}$, so $f=x^3-65$, $g=3x^2$, $x_0=4$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.4cm}rr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{round 1} & \textbf{round 2}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{x_{0}}$ & \sto{x} & starting value & $4$ & \\
+\rowcolor{c-calc!9}2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{x})$ & \sto{A} & $f(x_i)$ & $-1$ & $0.005217$\\
+\rowcolor{c-calc!9}3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{g}(\mem{x})$ & \sto{B} & $f'(x_i)$ & $48$ & $48.501302$\\
+\rowcolor{c-calc!9}4 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{A}}{\mem{B}}$ & \sto{C} & the error $\abs{x_{i+1}-x_i}$ (ignore the sign) & $-0.020833$ & $1.0757\times10^{-4}$\\
+\rowcolor{c-calc!9}5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{x}-\mem{C}$ & \sto{x} & \textbf{new} $x$ & $4.020833$ & $4.020726$\\
+\end{tabular}\end{center}
+\textbf{Repeat lines 2--5} until line 4 is smaller than $\varepsilon$ (residual error: look at line 2 instead).
+\end{calcbox}
+
+\begin{calcbox}[{Fixed point $x=g(x)$}]
+Define $\fkey{g}(x)=$ your $g$. \ Example: $g=0.3\,\mathrm e^{-x}$, $x_0=0.5$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{3.1cm}rrr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{round 1} & \textbf{round 2} & \textbf{round 3}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{x_{0}}$ & \sto{x} & starting value & $0.5$ &  & \\
+\rowcolor{c-calc!9}2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{g}(\mem{x})$ & \sto{A} & $x_{i+1}$ & $0.181959$ & $0.250091$ & $0.233619$\\
+\rowcolor{c-calc!9}3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{A}-\mem{x}$ & \sto{B} & the error (ignore the sign) & $-0.318041$ & $0.068131$ & $-0.016472$\\
+\rowcolor{c-calc!9}4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{A}$ & \sto{x} & move on: new $x$ & $0.181959$ & $0.250091$ & $0.233619$\\
+\end{tabular}\end{center}
+\textbf{Repeat lines 2--4} until line 3 is smaller than $\varepsilon$.\\
+\textbf{Fastest way:} type $\qn{x_0}$ \textsf{EXE}, then $\fkey{g}(\mathsf{Ans})$ \textsf{EXE}. Now just keep pressing \textsf{EXE}: every press is the next $x_i$.
+\end{calcbox}
+
+\begin{calcbox}[{Fixed point, Way 2}]
+Define $\fkey{f}(x)=$ your $f$, \ $\fkey{g}(x)=f'$. \ Example: $x^2-2x-1$ on $[2,3]$, $x_0=2.5$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{3.1cm}rrr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{round 1} & \textbf{round 2} & \textbf{round 3}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{g}(\qn{a})$ & \sto{A} & $f'$ at the left end & $2$ &  & \\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{g}(\qn{b})$ & \sto{B} & $f'$ at the right end & $4$ &  & \\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{x_{0}}$ & \sto{x} & starting value & $2.5$ &  & \\
+\rowcolor{c-calc!9}4 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{x}-\frac{\fkey{f}(\mem{x})}{\mem{A}}$ & \sto{x} & new $x$ & $2.4375$ & $2.420898$ & $2.41616$\\
+\end{tabular}\end{center}
+After line 2: the one that is bigger without its sign is $M$. \textbf{Store it in }\sto{A} \textbf{with its sign} (here $4$). Then $x-\frac{f}{A}$ is right for $f'>0$ and for $f'<0$.
+\end{calcbox}
+
+\begin{calcbox}[{Bisection}]
+Define $\fkey{f}(x)$. Write down the \textbf{sign} of $\fkey{f}(\mem{A})$ once. \ Example: $x^3+x^2-3x-3$ on $[1,2]$: $\fkey{f}(1)=-4$, sign ``$-$''.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{3.1cm}rrr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{round 1} & \textbf{round 2} & \textbf{round 3}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a}$ & \sto{A} & left end & $1$ &  & \\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{b}$ & \sto{B} & right end & $2$ &  & \\
+\rowcolor{c-calc!9}3 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{A}+\mem{B}}{2}$ & \sto{x} & middle & $1.5$ & $1.75$ & $1.625$\\
+\rowcolor{c-calc!9}4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{x})$ & -- & look only at the sign & $-1.875$ & $0.171875$ & $-0.943359$\\
+\rowcolor{c-calc!9}5 & \rule[-1.3ex]{0pt}{4.0ex}$\mem{x}$ & \sto{A} or \sto{B} & see the rule & $\mem{x}\to\mem{A}$ & $\mem{x}\to\mem{B}$ & $\mem{x}\to\mem{A}$\\
+\end{tabular}\end{center}
+\textbf{Rule for line 5:} same sign as $\fkey{f}(\mem{A})$: store $x$ in \sto{A}. \ Other sign: store $x$ in \sto{B}.\\ \textbf{Repeat lines 3--5} until $\mem{B}-\mem{A}$ is smaller than $\varepsilon$.
+\end{calcbox}
+
+\begin{calcbox}[{How many bisections do I need?}]
+Type \ $\displaystyle\frac{\ln(\qn b-\qn a)-\ln(\qn\delta)}{\ln 2}$ \ and round \textbf{up}. \ Example: $[2,7]$, $\delta=5\times10^{-9}$ gives $29.897$, so $30$ bisections.
+\end{calcbox}
+
+\begin{calcbox}[{False position}]
+Define $\fkey{f}(x)$. \ Example: $x\mathrm e^{-x}+x^3+1$ on $[-1,0]$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.4cm}rr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{round 1} & \textbf{round 2}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a}$ & \sto{A} & left end & $-1$ & \\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{b}$ & \sto{B} & right end & $0$ & \\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{A})$ & \sto{C} &  & $-2.718282$ & \\
+4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{B})$ & \sto{D} &  & $1$ & \\
+\rowcolor{c-calc!9}5 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{B}-\frac{\mem{D}\,\left(\mem{B}-\mem{A}\right)}{\mem{D}-\mem{C}}$ & \sto{x} & new $x$ & $-0.268941$ & $-0.406249$\\
+\rowcolor{c-calc!9}6 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{x})$ & \sto{E} & look at the sign & $0.628617$ & $0.323101$\\
+\rowcolor{c-calc!9}7 & \rule[-1.3ex]{0pt}{4.0ex}see the rule & & & $\mem{x}\to\mem{B}$ & $\mem{x}\to\mem{B}$\\
+\end{tabular}\end{center}
+\textbf{Rule for line 7.} Same sign as \sto{C}: store $x$ in \sto{A} and $E$ in \sto{C}. \ Other sign: store $x$ in \sto{B} and $E$ in \sto{D}.\\ \textbf{Repeat lines 5--7.}
+\end{calcbox}
+
+\begin{calcbox}[{Secant}]
+Define $\fkey{f}(x)$. The formula in line 5 is the same as for false position, but there is \textbf{no sign rule}: you always shift. \ Example: $x\mathrm e^x-2$, $x_0=0.85$, $x_1=0.9$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.4cm}rr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{round 1} & \textbf{round 2}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{x_{0}}$ & \sto{A} & first start value & $0.85$ & \\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{x_{1}}$ & \sto{B} & second start value & $0.9$ & \\
+\rowcolor{c-calc!9}3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{A})$ & \sto{C} &  & $-0.0113$ & $0.213643$\\
+\rowcolor{c-calc!9}4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{B})$ & \sto{D} &  & $0.213643$ & $-4.0723\times10^{-4}$\\
+\rowcolor{c-calc!9}5 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{B}-\frac{\mem{D}\,\left(\mem{B}-\mem{A}\right)}{\mem{D}-\mem{C}}$ & \sto{x} & new $x$ & $0.852512$ & $0.852602$\\
+\rowcolor{c-calc!9}6 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{x}-\mem{B}$ & \sto{E} & the error (ignore the sign) & $-0.047488$ & $9.0347\times10^{-5}$\\
+\rowcolor{c-calc!9}7 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{B}$ & \sto{A} & shift & $0.9$ & $0.852512$\\
+\rowcolor{c-calc!9}8 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{x}$ & \sto{B} & shift & $0.852512$ & $0.852602$\\
+\end{tabular}\end{center}
+\textbf{Repeat lines 3--8} until line 6 is smaller than $\varepsilon$.
+\end{calcbox}

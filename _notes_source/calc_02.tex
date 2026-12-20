@@ -1,0 +1,50 @@
+\calclegend
+
+The calculator's $\mem{x}$ and $\mem{y}$ are your $x_i$ and $y_i$. Type $f_1$, $f_2$ and the derivatives with the $\mem{x}$ and $\mem{y}$ keys, then you never retype numbers:
+scroll up to the old line and run it again.
+
+\begin{calcbox}[{Newton for two equations (your formula, with $z=ad-bc$)}]
+Example: $f_1=x^3+y-1$, \ $f_2=y^3-x+1$, start $(0.75,\,0.25)$ (Midterm, Fall 2021--22).
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.4cm}rr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{round 1} & \textbf{round 2}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{x_{0}}$ & \sto{x} & start & $0.75$ & \\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{y_{0}}$ & \sto{y} & start & $0.25$ & \\
+\rowcolor{c-calc!9}3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\partial_x f_1}$ & \sto{A} & $f_1$, derivative by $x$ & $1.6875$ & $2.991105$\\
+\rowcolor{c-calc!9}4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\partial_y f_1}$ & \sto{B} & $f_1$, derivative by $y$ & $1$ & $1$\\
+\rowcolor{c-calc!9}5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\partial_x f_2}$ & \sto{C} & $f_2$, derivative by $x$ & $-1$ & $-1$\\
+\rowcolor{c-calc!9}6 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\partial_y f_2}$ & \sto{D} & $f_2$, derivative by $y$ & $0.1875$ & $0.075608$\\
+\rowcolor{c-calc!9}7 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f_1}(\mem{x},\mem{y})$ & \sto{E} & value of $f_1$ & $-0.328125$ & $0.154309$\\
+\rowcolor{c-calc!9}8 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f_2}(\mem{x},\mem{y})$ & \sto{F} & value of $f_2$ & $0.265625$ & $0.005485$\\
+\rowcolor{c-calc!9}9 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{A}\,\mem{D}-\mem{B}\,\mem{C}$ & \sto{z} & determinant & $1.316406$ & $1.226152$\\
+\rowcolor{c-calc!9}10 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{x}+\frac{\mem{B}\,\mem{F}-\mem{D}\,\mem{E}}{\mem{z}}$ & \sto{x} & \textbf{new} $x$ & $0.998516$ & $0.993474$\\
+\rowcolor{c-calc!9}11 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{y}+\frac{\mem{C}\,\mem{E}-\mem{A}\,\mem{F}}{\mem{z}}$ & \sto{y} & \textbf{new} $y$ & $0.158754$ & $0.019526$\\
+\end{tabular}\end{center}
+\textbf{Repeat lines 3--11.} Fill $A$ to $F$ \emph{before} you change $\mem{x}$; after that, line 10 cannot spoil line 11, because line 11 only uses stored letters.\\
+\textbf{Error:} run lines 7 and 8 again with the new $\mem{x},\mem{y}$. The bigger one (ignore signs) is $\norm{\mathbf F}_\infty$. If $\mem{z}=0$, the method fails at this point.
+\end{calcbox}
+
+\begin{calcbox}[{Fixed point for two equations ($\alpha,\beta,\gamma,\delta$)}]
+Example: $f_1=x^2+y^2-3$, \ $f_2=xy-1$, start $(0.5,\,1.5)$. \ Lines 1--12 are done \textbf{once}; they replace solving the two small systems.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.4cm}rr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{round 1} & \textbf{round 2}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{x_{0}}$ & \sto{x} & start & $0.5$ & \\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{y_{0}}$ & \sto{y} & start & $1.5$ & \\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\partial_x f_1}$ & \sto{A} & $f_1$, derivative by $x$ & $1$ & \\
+4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\partial_y f_1}$ & \sto{B} & $f_1$, derivative by $y$ & $3$ & \\
+5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\partial_x f_2}$ & \sto{C} & $f_2$, derivative by $x$ & $1.5$ & \\
+6 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\partial_y f_2}$ & \sto{D} & $f_2$, derivative by $y$ & $0.5$ & \\
+7 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{A}\,\mem{D}-\mem{B}\,\mem{C}$ & \sto{z} & determinant & $-4$ & \\
+8 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{-\mem{D}}{\mem{z}}$ & \sto{E} & $\alpha$ (parked in $E$) & $0.125$ & \\
+9 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{-\mem{A}}{\mem{z}}$ & \sto{D} & $\delta$ & $0.25$ & \\
+10 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{E}$ & \sto{A} & $\alpha$ & $0.125$ & \\
+11 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{B}}{\mem{z}}$ & \sto{B} & $\beta$ & $-0.75$ & \\
+12 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{C}}{\mem{z}}$ & \sto{C} & $\gamma$ & $-0.375$ & \\
+\rowcolor{c-calc!9}13 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f_1}(\mem{x},\mem{y})$ & \sto{E} & value of $f_1$ & $-0.5$ & $0.03125$\\
+\rowcolor{c-calc!9}14 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f_2}(\mem{x},\mem{y})$ & \sto{F} & value of $f_2$ & $-0.25$ & $0.015625$\\
+\rowcolor{c-calc!9}15 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{x}+\mem{A}\,\mem{E}+\mem{B}\,\mem{F}$ & \sto{x} & \textbf{new} $x$ & $0.625$ & $0.617188$\\
+\rowcolor{c-calc!9}16 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{y}+\mem{C}\,\mem{E}+\mem{D}\,\mem{F}$ & \sto{y} & \textbf{new} $y$ & $1.625$ & $1.617188$\\
+\end{tabular}\end{center}
+\textbf{Repeat only lines 13--16.} Now $\mem{A}=\alpha$, $\mem{B}=\beta$, $\mem{C}=\gamma$, $\mem{D}=\delta$. Write them down: the exam wants to see them.
+\end{calcbox}

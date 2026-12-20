@@ -1,0 +1,46 @@
+\simplesection
+\simplekey{\textbf{How to read.} \ $\sum_{i=1}^{n-1}f(x_i)=f(x_1)+f(x_2)+\dots+f(x_{n-1})$: all the inside points. \ $\lceil\ \rceil$: round up. \ A wavy line names the part above it.\\
+\textbf{Slides and exams} write $k$ for our $i$, and $M$ for the strips: trapezoidal $M=n$, \ Simpson $2M=n$.}
+
+\begin{simplebox}[Composite trapezoidal rule]
+\given{$n=$ number of strips $=$ points $-1$ \qquad $h=\frac{b-a}{n}$ \qquad $x_i=a+ih$, \ so $x_0=a$, $x_n=b$}
+\[
+\int_a^bf(x)\,dx\approx\frac h2\Big[f(x_0)+\squig[0.45cm][0pt][3.4cm]{2\sum_{i=1}^{n-1}f(x_i)}{every inside point counts twice}+f(x_n)\Big]
+\]
+\[
+\Err\abs{E_T}\le\frac{(b-a)\,h^2}{12}\;\squig[0.45cm][0pt][3.4cm]{\max_{x\in[a,b]}\abs{f''(x)}}{$K$ (or $M_2$)}
+\]
+\eg{$\int_1^6\big(2+\sin(2\sqrt x)\big)dx$, 11 points: $n=10$, $h=0.5$: \ $0.25(3.926655)+0.5(14.424382)=8.193855$.}
+\end{simplebox}
+
+\begin{simplebox}[Composite Simpson $\frac13$ rule]
+\given{$n$ must be \textbf{even} \qquad $h=\frac{b-a}{n}$ \qquad $x_i=a+ih$}
+\[
+\int_a^bf(x)\,dx\approx\frac h3\Big[f(x_0)+\squig[0.45cm][0pt][2.6cm]{4\sum_{\substack{i=1\\i\text{ odd}}}^{n-1}f(x_i)}{$x_1,x_3,x_5,\dots$\\times 4}
++\squig[0.45cm][3mm][2.6cm]{2\sum_{\substack{i=2\\i\text{ even}}}^{n-2}f(x_i)}{$x_2,x_4,\dots$\\times 2}+f(x_n)\Big]
+\]
+\[
+\Err\abs{E_S}\le\frac{(b-a)\,h^4}{180}\;\squig[0.45cm][0pt][3.4cm]{\max_{x\in[a,b]}\abs{f^{(4)}(x)}}{$K$ (or $M_4$)}
+\]
+\eg{$\int_0^2(x^4+2x)\,dx$ with 5 points: $n=4$, $h=0.5$: \ $\frac{0.5}3\big[0+4(1.0625+8.0625)+2(3)+20\big]=10.416667$.}
+\end{simplebox}
+
+\begin{simplebox}[How many strips for a given error $\varepsilon$?]
+\[
+\text{trapezoidal:}\ \ n=\left\lceil\sqrt{\frac{(b-a)^3\,K}{12\,\varepsilon}}\ \right\rceil
+\qquad
+\text{Simpson:}\ \ n=\squig[0.45cm][0pt][3.4cm]{\left\lceil\left(\frac{(b-a)^5\,K}{180\,\varepsilon}\right)^{1/4}\right\rceil}{round up to the next \textbf{even} number}
+\qquad\text{then}\ \ \squig[0.45cm][0pt][2.8cm]{h=\frac{b-a}{n}}{always this new $h$}
+\]
+\given{This is the error formula above, set $\le\varepsilon$, with $h=\frac{b-a}n$ put in. The exam usually wants that route: first $h\le\dots$, then $n=\frac{b-a}h$ rounded up.}
+\eg{trapezoidal $\int_2^7\frac{dx}x$, $\varepsilon=5\times10^{-9}$, $K=\frac14$: $n=\lceil22821.8\rceil=22822$. \ Simpson $\int_2^3\frac{dx}{5-x}$, $\varepsilon=3\times10^{-6}$, $K=0.75$: $6.10\to n=8$ (slides: $M=4$), $h=0.125$.}
+\end{simplebox}
+
+\begin{simplebox}[One strip, two strips, three strips (the basic rules)]
+\begin{align*}
+\text{trapezoid:}\quad&\int_{x_0}^{x_1}\!f\,dx=\frac h2(f_0+f_1)\ \squig[0.4cm][0pt][3cm]{-\frac{h^3}{12}f''(c)}{the error of one strip}\\
+\text{Simpson }\tfrac13:\quad&\int_{x_0}^{x_2}\!f\,dx=\frac h3(f_0+4f_1+f_2)-\frac{h^5}{90}f^{(4)}(c)\\
+\text{Simpson }\tfrac38:\quad&\int_{x_0}^{x_3}\!f\,dx=\frac{3h}8(f_0+3f_1+3f_2+f_3)-\frac{3h^5}{80}f^{(4)}(c)
+\end{align*}
+\eg{table $f=1,7,4,3$ at $x=0,0.1,0.2,0.3$: Simpson $\frac38$ gives $\frac{0.3}8(1+21+12+3)=1.3875$.}
+\end{simplebox}

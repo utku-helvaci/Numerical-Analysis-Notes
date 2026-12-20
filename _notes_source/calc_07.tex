@@ -1,0 +1,70 @@
+\calclegend
+
+Define $\fkey{f}(x)$ first. $\sum$ is in \textsf{CATALOG} $\to$ \textsf{Func Analysis} $\to$ \textsf{Summation}. Inside $\sum$ the key $\mem{x}$ is only a counter $1,2,3,\dots$, so the point is
+$\mem{A}+\mem{x}\mem{D}$. Angle unit: \textbf{Radian}.
+
+\begin{calcbox}[{Composite trapezoidal}]
+Example: class 4 Dec, $\int_1^6(2+\sin(2\sqrt x))\,dx$, 11 points, so $M=10$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.9cm}r@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{example}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a}$ & \sto{A} & left end & $1$\\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{b}$ & \sto{B} & right end & $6$\\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{M}$ & \sto{C} & number of subintervals & $10$\\
+4 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{B}-\mem{A}}{\mem{C}}$ & \sto{D} & step $h$ & $0.5$\\
+5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{A})+\fkey{f}(\mem{B})$ & \sto{E} & the two ends & $3.926655$\\
+6 & \rule[-3.6ex]{0pt}{8.6ex}$\displaystyle \sum_{\mem{x}=1}^{\mem{C}-1}\fkey{f}(\mem{A}+\mem{x}\,\mem{D})$ & \sto{F} & all inside points & $14.424382$\\
+7 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{D}}{2}\,\mem{E}+\mem{D}\,\mem{F}$ & \sto{y} & $\mathbf{T(f,h)}$ & $8.193855$\\
+\end{tabular}\end{center}
+If the question gives $N$ \emph{points}: $M=N-1$.
+\end{calcbox}
+
+\begin{calcbox}[{Composite Simpson $\frac13$}]
+Example: Final, Summer 2020--21, $\int_2^4\frac{dx}{1-2x}$ with $2M=8$, so $M=4$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.9cm}r@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{example}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a}$ & \sto{A} & left end & $2$\\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{b}$ & \sto{B} & right end & $4$\\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{M}$ & \sto{C} & $M$ (there are $2M$ subintervals) & $4$\\
+4 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{B}-\mem{A}}{2\,\mem{C}}$ & \sto{D} & step $h$ & $0.25$\\
+5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{A})+\fkey{f}(\mem{B})$ & \sto{E} & the two ends & $-0.47619$\\
+6 & \rule[-3.6ex]{0pt}{8.6ex}$\displaystyle \sum_{\mem{x}=1}^{\mem{C}}\fkey{f}(\mem{A}+\left(2\,\mem{x}-1\right)\,\mem{D})$ & \sto{F} & odd points (times 4) & $-0.843601$\\
+7 & \rule[-3.6ex]{0pt}{8.6ex}$\displaystyle \sum_{\mem{x}=1}^{\mem{C}-1}\fkey{f}(\mem{A}+2\,\mem{x}\,\mem{D})$ & \sto{y} & even points (times 2) & $-0.616667$\\
+8 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{D}}{3}\,\left(\mem{E}+4\,\mem{F}+2\,\mem{y}\right)$ & \sto{z} & $\mathbf{S(f,h)}$ & $-0.423661$\\
+\end{tabular}\end{center}
+$N$ \emph{points}: $M=(N-1)\div2$. \ If $M=1$, skip line 7 and use $0$.\\
+\textbf{If $\sum$ does not accept $\fkey{f}(\ )$:} type the function itself with $(\mem{A}+\mem{x}\mem{D})$ in place of $x$. Or add the values by hand.\\
+\textbf{On paper} the exam wants the table of $x_i$ and $f(x_i)$: \textsf{HOME} $\to$ \textsf{Table} makes it (start $a$, end $b$, step $h$). The Table app changes $\mem{x}$.
+\end{calcbox}
+
+\begin{calcbox}[{Find $M$ and $h$ for a given error}]
+Example: Final, Spring 2020--21, $\int_2^3\frac{dx}{5-x}$, Simpson, $\varepsilon=3\times10^{-6}$, $K=\max\abs{f^{(4)}}=0.75$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.9cm}r@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{example}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a}$ & \sto{A} & left end & $2$\\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{b}$ & \sto{B} & right end & $3$\\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\varepsilon}$ & \sto{E} & allowed error & $3\times10^{-6}$\\
+4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{K}$ & \sto{F} & maximum of $\abs{f''}$ or $\abs{f^{(4)}}$ & $0.75$\\
+5 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \left(\frac{180\,\mem{E}}{\left(\mem{B}-\mem{A}\right)\,\mem{F}}\right)^{1/4}$ & \sto{D} & Simpson: largest $h$ & $0.163807$\\
+6 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{B}-\mem{A}}{2\,\mem{D}}$ & \sto{C} & \textbf{round up}: that is $M$ & $3.052368$\\
+\end{tabular}\end{center}
+Here $3.05\to M=4$, so $2M=8$ and the real step is $h=(b-a)\div(2M)=0.125$. Use this new $h$, not line 5.\\
+\textbf{Trapezoidal:} replace line 5 by $\displaystyle\sqrt{\frac{12\,\mem{E}}{\left(\mem{B}-\mem{A}\right)\,\mem{F}}}$ and line 6 by $\displaystyle\frac{\mem{B}-\mem{A}}{\mem{D}}$ (round up: that is $M$), then $h=(b-a)\div M$.\\
+\textbf{Check any integral:} \textsf{CATALOG} $\to$ \textsf{Func Analysis} $\to$ \textsf{Integration} gives the exact value to compare with.
+\end{calcbox}
+
+\begin{calcbox}[{How big can the error be? ($h$ is given)}]
+Example: $\int_0^1\mathrm e^x\,dx$, trapezoidal with $h=0.2$, $K=\max\mathrm e^x=\mathrm e$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.9cm}r@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{example}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a}$ & \sto{A} & left end & $0$\\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{b}$ & \sto{B} & right end & $1$\\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{h}$ & \sto{D} & step you used & $0.2$\\
+4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{K}$ & \sto{F} & maximum of $\abs{f''}$ or $\abs{f^{(4)}}$ & $2.718282$\\
+5 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\left(\mem{B}-\mem{A}\right)\,\mem{D}^{2}\,\mem{F}}{12}$ & \sto{y} & trapezoidal: \textbf{error bound} & $0.009061$\\
+\end{tabular}\end{center}
+\textbf{Simpson:} line 5 is $\displaystyle\frac{(\mem{B}-\mem{A})\,\mem{D}^4\,\mem{F}}{180}$ and $K$ is the maximum of $\abs{f^{(4)}}$.
+\end{calcbox}

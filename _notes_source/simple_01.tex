@@ -1,0 +1,68 @@
+\simplesection
+\simplekey{\textbf{How to read.} \ $i$ counts the rounds: $x_0$ is your start, $x_{i+1}$ is the guess after $x_i$. \ A wavy line names the part above it.
+\ $\varepsilon$ is the allowed error; ``$d$ decimal places'' means $\varepsilon=0.5\times10^{-d}$.\\
+\textbf{Slides} write $x_n$, $x_{n+1}$; exams and the lab tables write $k$. It is the same counter as our $i$.}
+
+\begin{simplebox}[First: the interval {$[a,b]$} with the root, and when to stop]
+\[
+\squig[0.45cm][0pt][4.2cm]{f(a)\cdot f(b)<0}{one end below the axis, one above (calculator Table: look for the sign change)}
+\ \Longrightarrow\ \text{a root is in }[a,b]
+\]
+\[
+\Stop\squig[0.45cm][0pt][3.4cm]{\abs{x_{i+1}-x_i}<\varepsilon}{successive error}
+\quad\text{or}\quad
+\squig[0.45cm][0pt][3.4cm]{\abs{f(x_{i+1})}<\varepsilon}{residual error}
+\]
+\eg{$f=x^2-2$: \ $f(1)\,f(2)=(-1)(2)<0$, so the root is in $[1,2]$. The question says which stopping test to use.}
+\end{simplebox}
+
+\begin{simplebox}[Bisection]
+\given{start with $[a_0,b_0]=[a,b]$}
+\[
+c_i=\frac{a_i+b_i}{2},\qquad
+[a_{i+1},\,b_{i+1}]=\begin{cases}[a_i,\ c_i] & \text{if }\ \squig[0.45cm][0pt][3.6cm]{f(a_i)\,f(c_i)<0}{the sign changes in the left half}\\[1.2em] [c_i,\ b_i] & \text{otherwise}\end{cases}
+\]
+\[
+\Err\abs{r-c_i}\le\squig[0.45cm][0pt][3.6cm]{\frac{b-a}{2^{\,i+1}}}{the first interval, halved $i+1$ times}
+\qquad\qquad
+\squig[0.45cm][0pt][3.8cm]{N\ge\frac{\ln\big(\frac{b-a}{\varepsilon}\big)}{\ln2}}{how many middles you need (round up)}
+\]
+\eg{$x^3+x^2-3x-3$ on $[1,2]$: $c_0=1.5$, $c_1=1.75$, $c_2=1.625$. \ $[2,7]$ with $\varepsilon=5\times10^{-9}$: $N\ge29.897$, so $30$.}
+\end{simplebox}
+
+\begin{simplebox}[False position]
+\[
+c_i=b_i-\squig[0.45cm][0pt][5.2cm]{\frac{f(b_i)\,(b_i-a_i)}{f(b_i)-f(a_i)}}{where the line through $(a_i,f(a_i))$ and $(b_i,f(b_i))$ crosses the axis}
+\qquad\text{then keep the half with the sign change, as in bisection}
+\]
+\[
+\Stop\squig[0.45cm][0pt][5.4cm]{\abs{f(c_i)}<\varepsilon}{not $\abs{b-a}$: one end never moves}
+\]
+\eg{$x\mathrm e^{-x}+x^3+1$ on $[-1,0]$: $c_0=-0.268941$, $c_1=-0.406249$.}
+\end{simplebox}
+
+\begin{simplebox}[Fixed point, Way 1 and Way 2]
+\[
+x_{i+1}=g(x_i)\qquad\text{only if}\quad\squig[0.45cm][0pt][4.6cm]{\max_{x\in[a,b]}\abs{g'(x)}<1}{check $g'$ at $a$ and at $b$; if it is not $<1$, rewrite the equation}
+\]
+\[
+\text{Way 2:}\quad x_{i+1}=x_i\;\squig[0.45cm][0pt][2.8cm]{\mp}{$-$ if $f'>0$\\ $+$ if $f'<0$}\;\frac{f(x_i)}{\squig[0.45cm][0pt][3.2cm]{\max\{\abs{f'(a)},\abs{f'(b)}\}}{$M$}}
+\]
+\eg{$g=\ln(1+2x)$, $x_0=1.5$: $1.38629$, $1.32776$, $1.29624$. \ Way 2, $x^2-2x-1$ on $[2,3]$, $x_0=2.5$, $M=4$: $2.4375$, $2.420898$, $2.416160$.}
+\end{simplebox}
+
+\begin{simplebox}[Newton]
+\[
+x_{i+1}=x_i-\squig[0.45cm][0pt][3.4cm]{\frac{f(x_i)}{f'(x_i)}}{the step along the tangent}
+\qquad\text{start }\ \squig[0.45cm][0pt][4.4cm]{x_0\in\{a,b\}\text{ with }f(x_0)\,f''(x_0)>0}{the end where $f$ and $f''$ have the same sign}
+\]
+\eg{$\sqrt[3]{65}$: $f=x^3-65$, $x_0=4$: $x_1=4.020833$, $x_2=4.020726$.}
+\end{simplebox}
+
+\begin{simplebox}[Secant]
+\given{two starts $x_0$, $x_1$; then $i=1,2,\dots$}
+\[
+x_{i+1}=x_i-f(x_i)\,\squig[0.45cm][0pt][5.4cm]{\frac{x_i-x_{i-1}}{f(x_i)-f(x_{i-1})}}{$1\div$ slope of the line through the last two points (replaces $1\div f'$)}
+\]
+\eg{$x\mathrm e^x-2$, $x_0=0.85$, $x_1=0.9$: $x_2=0.852512$, $x_3=0.852602$.}
+\end{simplebox}

@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage{math373notes}
+\fancyhead[R]{\small\color{c-note} Simple formulas}
+\setcounter{tocdepth}{1}
+% inside this sheet every topic is a numbered section, so the topic files' own heading is dropped
+\renewcommand{\simplesection}{}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{tcolorbox}[enhanced,colback=c-head,colframe=c-head,coltext=white,arc=2mm,boxrule=0pt,left=5mm,right=5mm,top=4mm,bottom=4mm]
+  {\small MATH373 \,$\cdot$\, Numerical Analysis for Engineers \,$\cdot$\, EMU \,$\cdot$\, 2026--27 Fall}\par\smallskip
+  {\LARGE\bfseries Simple formulas for every method}\par\smallskip
+  {\normalsize Each method as one formula. A wavy line names a part; \textsf{Err:} is the error. Counters are $i$ and $j$.}
+\end{tcolorbox}
+\tableofcontents
+
+\section{Topic 1: one equation, $f(x)=0$}
+\input{simple_01}
+\section{Topic 2: two equations}
+\input{simple_02}
+\section{Topic 3: linear systems}
+\input{simple_03}
+\section{Topic 4: interpolation}
+\input{simple_04}
+\section{Topic 5: curve fitting}
+\input{simple_05}
+\section{Topic 6: differentiation}
+\input{simple_06}
+\section{Topic 7: integration}
+\input{simple_07}
+\section{Topic 8: differential equations}
+\input{simple_08}
+\end{document}

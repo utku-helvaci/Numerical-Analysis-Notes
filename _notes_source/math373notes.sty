@@ -1,0 +1,176 @@
+% Shared style for the MATH373 topic lecture notes.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{math373notes}[2026/12/08 MATH373 lecture notes style]
+
+\RequirePackage[a4paper,margin=2cm,headheight=15pt,includehead,includefoot]{geometry}
+\RequirePackage{amsmath,amssymb,mathtools,bm}
+\RequirePackage[dvipsnames,table]{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{varwidth}
+\RequirePackage{enumitem,booktabs,array,multicol,float,caption}
+\RequirePackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,decorations.pathmorphing}
+\RequirePackage[expansion=false]{microtype}
+\RequirePackage{fancyhdr}
+\RequirePackage{listings}
+\RequirePackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue,citecolor=NavyBlue]{hyperref}
+
+% ---------- colours ----------
+\definecolor{c-def}{HTML}{1F5FA8}
+\definecolor{c-thm}{HTML}{6A3D9A}
+\definecolor{c-meth}{HTML}{1B7F4C}
+\definecolor{c-ex}{HTML}{B35C00}
+\definecolor{c-tip}{HTML}{C0392B}
+\definecolor{c-note}{HTML}{5D6D7E}
+\definecolor{c-code}{HTML}{2C3E50}
+\definecolor{c-calc}{HTML}{00798C}
+\definecolor{c-head}{HTML}{14365D}
+
+% ---------- page layout ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+% The text bullet comes from a bitmap-only (TS1) font on this TeX install; use the vector math bullet instead.
+\renewcommand{\textbullet}{\ensuremath{\bullet}}
+\setlist[itemize,1]{label=$\bullet$}
+\renewcommand{\arraystretch}{1.18}
+
+\newcommand{\topicnumber}{}
+\newcommand{\topicname}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{c-note} MATH373 -- Numerical Analysis for Engineers}
+\fancyhead[R]{\small\color{c-note} Topic \topicnumber: \topicname}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% section styling (no extra package needed)
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.0ex plus -1ex minus -.2ex}{1.4ex plus .2ex}{\normalfont\Large\bfseries\color{c-head}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -1ex minus -.2ex}{1.0ex plus .2ex}{\normalfont\large\bfseries\color{c-head}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-1.8ex plus -1ex minus -.2ex}{0.6ex plus .2ex}{\normalfont\normalsize\bfseries\color{c-head}}}
+\makeatother
+% keep headings together with what follows them
+\RequirePackage{needspace}
+\let\mthreeoldsection\section
+\let\mthreeoldsubsection\subsection
+\renewcommand{\section}{\Needspace{9\baselineskip}\mthreeoldsection}
+\renewcommand{\subsection}{\Needspace{6\baselineskip}\mthreeoldsubsection}
+
+% ---------- title block ----------
+% \maketopic{number}{title}{one-line summary}{sources paragraph}
+\newcommand{\maketopic}[4]{%
+  \renewcommand{\topicnumber}{#1}\renewcommand{\topicname}{#2}%
+  \thispagestyle{plain}%
+  \begin{tcolorbox}[enhanced,colback=c-head,colframe=c-head,coltext=white,arc=2mm,boxrule=0pt,left=5mm,right=5mm,top=4mm,bottom=4mm]
+    {\small MATH373 \,$\cdot$\, Numerical Analysis for Engineers \,$\cdot$\, EMU \,$\cdot$\, 2026--27 Fall}\par\smallskip
+    {\LARGE\bfseries Topic #1: #2}\par\smallskip
+    {\normalsize #3}
+  \end{tcolorbox}
+  \begin{tcolorbox}[enhanced,colback=c-note!6,colframe=c-note!40,arc=1.5mm,boxrule=0.5pt,left=3mm,right=3mm,top=2mm,bottom=2mm,fontupper=\small]
+    #4
+  \end{tcolorbox}
+}
+
+% ---------- boxes ----------
+\tcbset{
+  m373/.style={enhanced,breakable,arc=1.5mm,boxrule=0.6pt,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+    fonttitle=\bfseries\small\raggedright,attach boxed title to top left={xshift=3mm,yshift=-\tcboxedtitleheight/2,yshifttext=-\tcboxedtitleheight/2+1.2mm},
+    boxed title style={arc=1mm,boxrule=0pt},varwidth boxed title*=-8mm,before skip=7pt,after skip=7pt}
+}
+\newtcolorbox{defbox}[1][]{m373,colback=c-def!5,colframe=c-def,coltitle=white,
+  boxed title style={colback=c-def},title={Definition\ifx&#1&\else: #1\fi}}
+\newtcolorbox{thmbox}[1][]{m373,colback=c-thm!5,colframe=c-thm,coltitle=white,
+  boxed title style={colback=c-thm},title={Theorem\ifx&#1&\else: #1\fi}}
+\newtcolorbox{methodbox}[1][]{m373,colback=c-meth!5,colframe=c-meth,coltitle=white,
+  boxed title style={colback=c-meth},title={Method\ifx&#1&\else: #1\fi}}
+\newtcolorbox{examplebox}[1][]{m373,colback=c-ex!4,colframe=c-ex,coltitle=white,
+  boxed title style={colback=c-ex},title={Example\ifx&#1&\else: #1\fi}}
+\newtcolorbox{tipbox}[1][Exam tip]{m373,colback=c-tip!5,colframe=c-tip,coltitle=white,
+  boxed title style={colback=c-tip},title={#1}}
+\newtcolorbox{notebox}[1][Note]{m373,colback=c-note!6,colframe=c-note,coltitle=white,
+  boxed title style={colback=c-note},title={#1}}
+\newtcolorbox{formulabox}[1][Formula sheet]{m373,colback=white,colframe=c-head,coltitle=white,fontupper=\small,
+  boxed title style={colback=c-head},title={#1}}
+
+% ---------- code ----------
+\lstdefinestyle{matlab}{language=Matlab,basicstyle=\ttfamily\small,keywordstyle=\color{c-def}\bfseries,
+  commentstyle=\color{c-meth}\itshape,stringstyle=\color{c-ex},showstringspaces=false,columns=fullflexible,
+  keepspaces=true,breaklines=true,frame=none,xleftmargin=2pt,upquote=false}
+\lstset{style=matlab}
+\newtcblisting{matlabcode}[1][MATLAB]{m373,colback=c-code!4,colframe=c-code,coltitle=white,
+  boxed title style={colback=c-code},title={#1},listing only,listing options={style=matlab}}
+
+% ---------- helpers ----------
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Etrun}{E_{\mathrm{trun}}}
+\newcommand{\Eround}{E_{\mathrm{round}}}
+\newcommand{\Etotal}{E_{\mathrm{total}}}
+\newcommand{\src}[1]{{\small\color{c-note}\textit{[Source: #1]}}}
+\newcommand{\ans}[1]{\fbox{$\displaystyle #1$}}
+\newcommand{\keyidea}[1]{\textcolor{c-tip}{\textbf{#1}}}
+
+% ---------- calculator steps (files calc_01.tex ... calc_08.tex) ----------
+\newtcolorbox{calcbox}[1][]{m373,breakable=false,colback=c-calc!3,colframe=c-calc,coltitle=white,
+  boxed title style={colback=c-calc},title={Calculator: #1}}
+\newcommand{\mem}[1]{\mathord{\textcolor{c-calc}{\mathsf{#1}}}}          % a calculator memory inside a formula
+\newcommand{\sto}[1]{\begingroup\setlength{\fboxsep}{1.6pt}\fcolorbox{c-calc}{white}{\textcolor{c-calc}{\textsf{\bfseries\vphantom{Ay}\,#1\,}}}\endgroup} % "store in" key
+\newcommand{\qn}[1]{\textcolor{c-ex}{#1}}                                  % number typed from the question
+\newcommand{\fkey}[1]{\mathsf{#1}}                                         % f( and g( of the calculator
+\newcommand{\calclegend}{%
+\begin{tcolorbox}[enhanced,colback=c-note!6,colframe=c-note!40,arc=1.5mm,boxrule=0.5pt,left=3mm,right=3mm,top=2mm,bottom=2mm,fontupper=\small]
+\textbf{How to read the tables.} \ Memories are $\mem{A}\,\mem{B}\,\mem{C}\,\mem{D}\,\mem{E}\,\mem{F}\,\mem{x}\,\mem{y}\,\mem{z}$. \ \qn{\textbf{Orange}} = a number from your question: type the number. \
+\textbf{Store in} \sto{A} = press \textsf{EXE}, then \textsf{VARIABLE}, choose \textsf{A=}, then \textsf{Store}. \ \textbf{Shaded lines are the ones you repeat.} \
+The columns on the right are the numbers you should see in the example. Try it once at home.
+\end{tcolorbox}}
+
+% ---------- explanations from zero (files start_01.tex ... start_08.tex, find_M.tex) ----------
+\definecolor{c-plain}{HTML}{8C6A00}
+\newtcolorbox{plainbox}[1][In plain words]{m373,colback=c-plain!5,colframe=c-plain,coltitle=white,
+  boxed title style={colback=c-plain},title={#1}}
+\newcommand{\startsection}{\setcounter{section}{-1}\section{Start here: the idea from zero}}
+% symbol table: \sym{symbol}{meaning}{small example}
+\RequirePackage{longtable}
+\newenvironment{symtab}{\begingroup\small\renewcommand{\arraystretch}{1.35}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+  \textbf{you see} & \textbf{it means} & \textbf{small example}\\\hline\endhead}{\end{longtable}\endgroup}
+\newcommand{\sym}[3]{#1 & #2 & #3\\}
+
+
+% ---------- simple formulas (files simple_01.tex ... simple_08.tex) ----------
+% One formula in one piece. A wavy line under a part, with an arrow from a short label, says what that part is.
+\definecolor{c-simple}{HTML}{A8186F}
+\RequirePackage{xparse}
+\newtcolorbox{simplebox}[1][]{m373,breakable=false,colback=white,colframe=c-simple,coltitle=white,
+  boxed title style={colback=c-simple},title={#1}}
+% \squig[arrow length][label x-shift][label width]{math}{label}
+\NewDocumentCommand{\squig}{O{0.45cm} O{0pt} O{3cm} m m}{\tikz[baseline=(sq.base)]{%
+  \node[inner sep=0.6pt,outer sep=0pt](sq){$\displaystyle #4$};
+  \draw[c-simple,semithick,decorate,decoration={snake,amplitude=0.38mm,segment length=1.6mm}]
+     ([yshift=-1.0mm]sq.south west)--([yshift=-1.0mm]sq.south east);
+  \node[overlay,anchor=north,inner sep=1pt,align=center,text width=#3,font=\footnotesize\sffamily,text=c-simple,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+     (lab) at ([xshift=#2,yshift=-1.9mm-#1]sq.south) {#5};
+  \draw[c-simple,{Stealth[length=1.5mm]}-] ([yshift=-1.9mm]sq.south)--(lab.north);
+  \path (sq.south |- lab.south);}}
+% \squigup: the same with the label above (for parts of a numerator)
+\NewDocumentCommand{\squigup}{O{0.4cm} O{0pt} O{3cm} m m}{\tikz[baseline=(sq.base)]{%
+  \node[inner sep=0.6pt,outer sep=0pt](sq){$\displaystyle #4$};
+  \draw[c-simple,semithick,decorate,decoration={snake,amplitude=0.38mm,segment length=1.6mm}]
+     ([yshift=1.0mm]sq.north west)--([yshift=1.0mm]sq.north east);
+  \node[overlay,anchor=south,inner sep=1pt,align=center,text width=#3,font=\footnotesize\sffamily,text=c-simple,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+     (lab) at ([xshift=#2,yshift=1.9mm+#1]sq.north) {#5};
+  \draw[c-simple,{Stealth[length=1.5mm]}-] ([yshift=1.9mm]sq.north)--(lab.south);
+  \path (sq.north |- lab.north);}}
+\newcommand{\nm}[2]{\overset{\textcolor{c-simple}{\scriptstyle #1}}{#2}}   % a small name written above a part
+\newcommand{\Err}{\text{\textcolor{c-simple}{\sffamily\bfseries Err:}}\quad}
+\newcommand{\Stop}{\text{\textcolor{c-simple}{\sffamily\bfseries Stop:}}\quad}
+\newcommand{\given}[1]{{\color{c-simple}\sffamily #1}\par}                 % the first line: what n, h, ... are
+\newcommand{\eg}[1]{{\small\color{c-note}e.g.\ #1}\par}                     % one example with its answer
+\newcommand{\simplesection}{\Needspace{14\baselineskip}\phantomsection\section*{Simple formulas}%
+  \addcontentsline{toc}{section}{\protect\numberline{}Simple formulas}}
+\newcommand{\simplekey}[1]{%
+\begin{tcolorbox}[enhanced,colback=c-simple!4,colframe=c-simple!35,arc=1.5mm,boxrule=0.5pt,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,fontupper=\small]
+#1
+\end{tcolorbox}}

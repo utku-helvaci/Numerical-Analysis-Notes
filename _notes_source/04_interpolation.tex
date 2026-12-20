@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+\usepackage{math373notes}
+
+\begin{document}
+\maketopic{4}{Interpolation and Polynomial Approximation}
+{Lagrange polynomials \textbullet{} error term and error bounds \textbullet{} Newton polynomials and divided differences \textbullet{} MATLAB lab}
+{\textbf{Built from:} LMS \textit{5-INTERPOLATION AND POLYNOMIAL APPROXIMATION.pdf} (slides with the worked $\sin x$, $x^3-4x$ examples and
+exercises), \textit{CHAPTER4 Interpolation.pdf} (37-page fully solved version), the 9 Nov lecture boards and the 23 Nov lab boards (\textit{Class\_Photos}),
+and past EMU papers (\textit{00\_Course\_Info}).
+All polynomials and bounds were recomputed.}
+
+\tableofcontents
+
+\input{start_04}
+\input{simple_04}
+
+%======================================================================
+\section{What interpolation is}
+Given $n+1$ data points $(x_0,y_0),\dots,(x_n,y_n)$ with \textbf{distinct} nodes $x_i$, find a function (here a polynomial) $P$ with
+\[
+P(x_i)=y_i,\qquad i=0,1,\dots,n,
+\]
+and use it to estimate $f(x)$ between the nodes (\textbf{interpolation}) or, less reliably, outside $[x_0,x_n]$ (\textbf{extrapolation}).
+Interpolation is the basis of numerical differentiation, numerical integration and ODE solvers (Topics 6--8).
+\begin{thmbox}[{existence and uniqueness}]
+For $n+1$ distinct nodes there is exactly one polynomial of degree $\le n$ through the points. Lagrange and Newton are two ways of
+writing \emph{the same} polynomial. (Without the degree restriction the interpolating function is not unique.)
+\end{thmbox}
+\begin{plainbox}
+``Distinct nodes'': no $x$-value appears twice. ``Degree $\le n$'': with 3 points the highest power is at most $x^2$. It can be lower: if your three points happen to lie on a line, the $x^2$ term
+becomes $0$. \ \textbf{Extrapolation} (using the curve outside the points) is risky, because nothing holds the curve there.
+\end{plainbox}
+
+%======================================================================
+\section{Lagrange interpolation}
+\textbf{Linear case.} The line through $(x_0,y_0)$, $(x_1,y_1)$ is $y=y_0+(y_1-y_0)\frac{x-x_0}{x_1-x_0}$; Lagrange writes it as
+\[
+P_1(x)=y_0\,\frac{x-x_1}{x_0-x_1}+y_1\,\frac{x-x_0}{x_1-x_0}=y_0L_{1,0}(x)+y_1L_{1,1}(x).
+\]
+\begin{defbox}[{Lagrange polynomial of degree $\le n$}]
+\[
+P_n(x)=\sum_{i=0}^{n}y_i\,L_{n,i}(x),\qquad
+L_{n,i}(x)=\prod_{\substack{j=0\\j\ne i}}^{n}\frac{x-x_j}{x_i-x_j}\qquad(i=0,\dots,n).
+\]
+$L_{n,i}(x_i)=1$ and $L_{n,i}(x_j)=0$ for $j\ne i$, which is why $P_n(x_i)=y_i$.
+\end{defbox}
+\begin{plainbox}
+The formula only says: \textbf{one piece for each point, times its $y$, all added}. Each piece is built like a switch. At its own node it is $1$ (on), at all other nodes it is $0$ (off). So at
+$x=x_1$ only $y_1$ survives, and the curve goes through $(x_1,y_1)$. If some $y_i=0$, you can skip that piece completely.
+\end{plainbox}
+\begin{formulabox}[{quadratic and cubic Lagrange basis}]
+\[
+L_{2,0}=\frac{(x-x_1)(x-x_2)}{(x_0-x_1)(x_0-x_2)},\quad
+L_{2,1}=\frac{(x-x_0)(x-x_2)}{(x_1-x_0)(x_1-x_2)},\quad
+L_{2,2}=\frac{(x-x_0)(x-x_1)}{(x_2-x_0)(x_2-x_1)},
+\]
+\[
+L_{3,0}=\frac{(x-x_1)(x-x_2)(x-x_3)}{(x_0-x_1)(x_0-x_2)(x_0-x_3)},\ \dots\ ,\
+L_{3,3}=\frac{(x-x_0)(x-x_1)(x-x_2)}{(x_3-x_0)(x_3-x_1)(x_3-x_2)}.
+\]
+\end{formulabox}
+
+%======================================================================
+\section{Error term and error bounds}
+\subsection{What are we doing here?}
+Error $=$ true value $-$ polynomial value: $E_n(x)=f(x)-P_n(x)$. Usually you cannot calculate it exactly, because then you would already know the true value. But you can say
+``\textbf{the error is not bigger than this number}''. That number is called an \textbf{error bound}. The exam asks for it with the words ``estimate the error'' or ``obtain an error bound''.
+
+\subsection{Error bound at one point}
+\begin{methodbox}[{the formula you use in the exam}]
+\[
+\boxed{\ \abs{E_n(x)}\le\frac{\abs{(x-x_0)(x-x_1)\cdots(x-x_n)}}{(n+1)!}\;M_{n+1}\ }
+\]
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l|l@{}}
+2 points & $\abs{E_1(x)}\le\dfrac{\abs{(x-x_0)(x-x_1)}}{2}\,M_2$\\[6pt]
+3 points & $\abs{E_2(x)}\le\dfrac{\abs{(x-x_0)(x-x_1)(x-x_2)}}{6}\,M_3$\\[6pt]
+4 points & $\abs{E_3(x)}\le\dfrac{\abs{(x-x_0)(x-x_1)(x-x_2)(x-x_3)}}{24}\,M_4$
+\end{tabular}
+\end{center}
+\end{methodbox}
+\begin{plainbox}[What the three parts say]
+\begin{itemize}
+\item $\abs{(x-x_0)(x-x_1)\cdots}$: the distances from \emph{your} $x$ to all the nodes, multiplied. Close to a node this is almost $0$, so the error is small there. At a node it is $0$.
+\item $(n+1)!$: the number of points, with a factorial. More points, bigger number at the bottom, smaller error.
+\item $M_{n+1}$: how wild the function is. A calm function has small high derivatives, so the polynomial can follow it.
+\end{itemize}
+\end{plainbox}
+\begin{methodbox}[{recipe: 5 steps}]
+\begin{enumerate}
+\item Count the points. 3 points: you need $f'''$ and you divide by $6$.
+\item Differentiate $f$ that many times.
+\item Find $M$, the biggest size of that derivative between the first and the last node (next box).
+\item Multiply the distances: $(x-x_0)(x-x_1)(x-x_2)$ with your $x$. Throw away the minus.
+\item Multiply by $M$, divide by the factorial. Write ``$\abs{E}\le\dots$''.
+\end{enumerate}
+\end{methodbox}
+\input{find_M}
+\begin{examplebox}[{the same steps, very slowly: $f(x)=\sin x$, nodes $0,\frac\pi4,\frac\pi2$, error bound at $x=\frac\pi6$ (class 9 Nov)}]
+\textbf{Step 1.} 3 points, so $n=2$: we need $f'''$ and we divide by $3!=6$.\\
+\textbf{Step 2.} $f=\sin x$, \ $f'=\cos x$, \ $f''=-\sin x$, \ $f'''=-\cos x$.\\
+\textbf{Step 3.} The interval goes from the first node $0$ to the last node $\frac\pi2$. Size of $-\cos x$ at the left end: $\cos0=1$. At the right end: $\cos\frac\pi2=0$. The bigger one is $1$, so $M_3=1$.\\
+\textbf{Step 4.} Distances: $\frac\pi6-0=0.523599$, \ $\frac\pi6-\frac\pi4=-0.261799$, \ $\frac\pi6-\frac\pi2=-1.047198$. Multiplied: $0.143548$.\\
+\textbf{Step 5.} $\abs{E_2(\frac\pi6)}\le\dfrac{0.143548}{6}\times1=\mathbf{0.0239}$.\\
+\textbf{Meaning:} the polynomial's answer $0.5173$ is wrong by at most $0.0239$. Here we can check it, because $\sin\frac\pi6=0.5$: the real error is $0.0173$, which is smaller than $0.0239$ \checkmark.
+\end{examplebox}
+
+\subsection{Error bound for the whole interval (``uniform'' bound)}
+Sometimes the question gives \emph{no} $x$. It asks for ``a bound for the uniform error'' or ``error bounds for $P_1$, $P_2$, $P_3$ on $[a,b]$''. Then you need one number that is good for \emph{every} $x$ in the interval.
+\begin{thmbox}[{short formulas, only for equally spaced nodes}]
+$h$ is the distance between neighbouring nodes.
+\[
+\abs{E_1(x)}\le\frac{h^2M_2}{8}\ \ (2\text{ points}),\qquad
+\abs{E_2(x)}\le\frac{h^3M_3}{9\sqrt3}\ \ (3\text{ points}),\qquad
+\abs{E_3(x)}\le\frac{h^4M_4}{24}\ \ (4\text{ points}).
+\]
+\end{thmbox}
+\begin{plainbox}[Which error formula do I use?]
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{7.6cm}|p{7.6cm}@{}}
+\textbf{the question says} & \textbf{use}\\\hline
+``the error \textbf{at} $x=2.5$'' & the formula with the distances (Section 3.2)\\
+``uniform error'', ``on the interval'', no $x$ given, and the nodes have \emph{equal} distances & the short formula with $h$\\
+the same, but the distances are \emph{not} equal (for example $1,2,4$) & the formula with the distances, with the biggest possible value of $\abs{(x-x_0)(x-x_1)(x-x_2)}$ on the interval.
+Find it with a calculator table, or set its derivative to $0$\\
+\end{tabular}
+\end{center}
+\textbf{Where do the short formulas come from?} For equal distances somebody already calculated the biggest product of the distances: $\frac{h^2}4$ for 2 points, $\frac{2h^3}{3\sqrt3}$ for 3 points,
+$h^4$ for 4 points. Divided by $2$, $6$, $24$ this gives the three formulas. The short formula is bigger (more pessimistic) than the one for a single point. Both are correct.
+\end{plainbox}
+
+\subsection{The official theorem and its proof}
+Your slides write it like this. It is the same formula as above.
+\begin{thmbox}[{Lagrange error formula}]
+If $f\in C^{n+1}[a,b]$ and $x_0,\dots,x_n\in[a,b]$ are distinct, then for each $x\in[a,b]$, $f(x)=P_n(x)+E_n(x)$ with
+\[
+E_n(x)=\frac{(x-x_0)(x-x_1)\cdots(x-x_n)}{(n+1)!}\,f^{(n+1)}(c)\quad\text{for some } c=c(x)\in[a,b].
+\]
+\end{thmbox}
+\begin{plainbox}
+\begin{itemize}
+\item ``$f\in C^{n+1}[a,b]$'': $f$ can be differentiated $n+1$ times on the interval and the result has no jumps. The letter $C$ stands for \emph{continuous}. The symbol $\in$ means ``belongs to''.
+In an exam you only write it down; all functions here are fine.
+\item ``for some $c$'': there is a number $c$ somewhere in the interval that makes this exactly true. \textbf{Nobody knows where it is.} That is why we cannot get the exact error. We take the worst case: replace
+$f^{(n+1)}(c)$ by the biggest value $M_{n+1}$. Then ``$=$'' becomes ``$\le$''.
+\end{itemize}
+\end{plainbox}
+\begin{notebox}[{Proof, step by step (the course outline says you should be able to prove it)}]
+\textbf{The tool: Rolle's theorem.} If a smooth curve is $0$ at two places, then somewhere between them its slope is $0$ (it has to turn around). So: $g$ has 2 zeros $\Rightarrow$ $g'$ has at least 1 zero.
+In general each derivative loses only one zero.\\[2pt]
+\textbf{Step 1.} Fix the $x$ where you want the error ($x$ is not a node). Call the product of distances $W(t)=(t-x_0)(t-x_1)\cdots(t-x_n)$.\\
+\textbf{Step 2.} Build this helper function, where $t$ is the variable:
+\[
+g(t)=f(t)-P_n(t)-E_n(x)\,\frac{W(t)}{W(x)} .
+\]
+\textbf{Step 3.} Count its zeros. At each node, $f-P_n=0$ and $W=0$, so $g=0$: that is $n+1$ zeros. At $t=x$: $f(x)-P_n(x)-E_n(x)\cdot1=0$: one more. Together $\mathbf{n+2}$ \textbf{zeros}.\\
+\textbf{Step 4.} Use Rolle again and again: $g'$ has $n+1$ zeros, $g''$ has $n$, \dots, and $g^{(n+1)}$ has at least \textbf{one} zero. Call it $c$.\\
+\textbf{Step 5.} Differentiate $g$ exactly $n+1$ times. $P_n$ has degree $n$, so it disappears. $W(t)=t^{n+1}+\dots$ becomes $(n+1)!$. So
+\[
+0=g^{(n+1)}(c)=f^{(n+1)}(c)-E_n(x)\,\frac{(n+1)!}{W(x)}\quad\Longrightarrow\quad E_n(x)=\frac{W(x)}{(n+1)!}\,f^{(n+1)}(c).\qquad\blacksquare
+\]
+($\blacksquare$ means: end of the proof.)
+\end{notebox}
+
+\subsection{Examples}
+\begin{examplebox}[{class 9 Nov / slides: $y=\sin x$ at $0,\ \frac\pi4,\ \frac\pi2$ with $y=0,\ 0.707,\ 1$; estimate $\sin\frac\pi6$ and the error}]
+\textbf{Radian mode!} $y_0=0$, so only two basis polynomials are needed:
+\[
+L_{2,1}(x)=\frac{(x-0)(x-\frac\pi2)}{\frac\pi4(\frac\pi4-\frac\pi2)}=-\frac{16}{\pi^2}\Big(x^2-\frac{\pi x}2\Big),\qquad
+L_{2,2}(x)=\frac{(x-0)(x-\frac\pi4)}{\frac\pi2(\frac\pi2-\frac\pi4)}=\frac{8}{\pi^2}\Big(x^2-\frac{\pi x}4\Big).
+\]
+$P_2(x)=0.707L_{2,1}(x)+1\cdot L_{2,2}(x)=-1.146x^2+1.8x+0.81x^2-0.636x=\mathbf{-0.336x^2+1.164x}$,\qquad
+$P_2(\frac\pi6)\approx\mathbf{0.517}$.\\
+\textbf{Error.} $f'''(x)=-\cos x$, $M_3=\max_{[0,\pi/2]}\abs{\cos x}=1$, $h=\frac\pi4$:
+\quad uniform bound $\abs{E_2}\le\dfrac{h^3M_3}{9\sqrt3}=\dfrac{(\pi/4)^3}{9\sqrt3}\approx0.0311$;\quad
+at the point: $\abs{E_2(\frac\pi6)}\le\dfrac{\abs{\frac\pi6(\frac\pi6-\frac\pi4)(\frac\pi6-\frac\pi2)}}{3!}\cdot1\approx\mathbf{0.0239}$.
+Actual error $\abs{0.5-0.517333}=0.0173$.
+\end{examplebox}
+
+\begin{examplebox}[{class 9 Nov: $f(x)=x^3-2x^2+1$ at $x=0.1,0.2,0.4,0.5$ with $y=0.981,0.928,0.744,0.625$; third-order Lagrange polynomial, approximate $f(0.3)$}]
+\begin{align*}
+L_3(x)={}&0.981\tfrac{(x-0.2)(x-0.4)(x-0.5)}{(0.1-0.2)(0.1-0.4)(0.1-0.5)}+0.928\tfrac{(x-0.1)(x-0.4)(x-0.5)}{(0.2-0.1)(0.2-0.4)(0.2-0.5)}\\
+&+0.744\tfrac{(x-0.1)(x-0.2)(x-0.5)}{(0.4-0.1)(0.4-0.2)(0.4-0.5)}+0.625\tfrac{(x-0.1)(x-0.2)(x-0.4)}{(0.5-0.1)(0.5-0.2)(0.5-0.4)}=x^3-2x^2+1.
+\end{align*}
+$L_3(0.3)=0.027-0.18+1=\mathbf{0.847}$. \ \textbf{Error:} $f^{(4)}(x)=0\Rightarrow M_4=0$, so $\abs{E_3(0.3)}\le0$: four points reproduce a cubic \emph{exactly}.
+(This is why you may write $L_3=f$ at once when $f$ is a polynomial of degree $\le n$.)
+\end{examplebox}
+
+\begin{examplebox}[{slides Exercise 2: error bounds for $f(x)=\cos x$ on $[0,1.2]$}]
+Equally spaced nodes over $[0,1.2]$, $h=1.2/n$:
+\begin{center}\small
+\begin{tabular}{c|c|c|c|c}
+& nodes & $h$ & $M_{n+1}$ & bound\\\hline
+$P_1$ & $0,\ 1.2$ & 1.2 & $\max\abs{\cos x}=1$ & $\frac{(1.2)^2(1)}{8}=0.18$\\
+$P_2$ & $0,\ 0.6,\ 1.2$ & 0.6 & $\max\abs{\sin x}=\sin1.2=0.932$ & $\frac{(0.6)^3(0.932)}{9\sqrt3}=0.01291$\\
+$P_3$ & $0,\ 0.4,\ 0.8,\ 1.2$ & 0.4 & $\max\abs{\cos x}=1$ & $\frac{(0.4)^4(1)}{24}=0.001067$
+\end{tabular}
+\end{center}
+\end{examplebox}
+
+\begin{examplebox}[{slides Exercise 3: $f(x)=\sqrt x+\ln x$ through $x=1,2,4$; approximate $f(2.5)$ and bound the error}]
+$y_0=1$, $y_1=\sqrt2+\ln2=2.107361$, $y_2=2+\ln4=3.386294$.
+$P_2(x)=-0.155965x^2+1.575255x-0.419290$, \ $P_2(2.5)=\mathbf{2.544068}$.\\
+$f'''(x)=\frac38x^{-5/2}+\frac{2}{x^3}$ is decreasing, so $M_3=f'''(1)=\frac{19}{8}=2.375$ on $[1,4]$:
+\[
+\abs{E_2(2.5)}\le\frac{\abs{(2.5-1)(2.5-2)(2.5-4)}}{3!}\cdot2.375=\frac{1.125}{6}\cdot2.375=\frac{57}{128}\approx0.4453 .
+\]
+Since $f'''>0$ and $W(2.5)<0$, the error is negative: $P_2$ overestimates. Actual: $f(2.5)=2.497430$, error $0.0466$.
+\end{examplebox}
+
+\begin{examplebox}[{slides Exercise 4: approximate $y(0)$ from $(2,5),(3,4),(4,2)$ (extrapolation)}]
+$L_{2,0}(0)=\frac{(0-3)(0-4)}{(2-3)(2-4)}=6$, $L_{2,1}(0)=\frac{(0-2)(0-4)}{(3-2)(3-4)}=-8$, $L_{2,2}(0)=\frac{(0-2)(0-3)}{(4-2)(4-3)}=3$, so
+$P_2(0)=5(6)+4(-8)+2(3)=\mathbf 4$ \ ($P_2(x)=-\frac12x^2+\frac32x+4$). No error bound is possible: $f$ is unknown and $x=0$ is outside $[2,4]$.
+\end{examplebox}
+
+%======================================================================
+\section{Newton polynomials and divided differences}
+Newton's polynomial is the same curve as Lagrange's, written so that you can \textbf{add one more point later} without starting again. With Lagrange a new point changes every piece.
+With Newton you only add one more term at the end:
+\[
+P_n(x)=a_0+a_1(x-x_0)+a_2(x-x_0)(x-x_1)+\dots+a_n(x-x_0)(x-x_1)\cdots(x-x_{n-1}),
+\]
+\[
+P_n(x)=P_{n-1}(x)+a_n(x-x_0)\cdots(x-x_{n-1}),\qquad a_0=f(x_0),\quad a_i=f[x_0,x_1,\dots,x_i].
+\]
+\begin{defbox}[{divided differences}]
+\begin{gather*}
+f[x_i]=f(x_i),\qquad f[x_i,x_{i-1}]=\frac{f[x_i]-f[x_{i-1}]}{x_i-x_{i-1}},\\
+f[x_i,x_{i-1},x_{i-2}]=\frac{f[x_i,x_{i-1}]-f[x_{i-1},x_{i-2}]}{x_i-x_{i-2}},
+\end{gather*}
+and in general $f[x_i,\dots,x_{i-j}]=\dfrac{f[x_i,\dots,x_{i-j+1}]-f[x_{i-1},\dots,x_{i-j}]}{x_i-x_{i-j}}$.
+\end{defbox}
+\begin{plainbox}
+A divided difference is a \textbf{slope}: difference of heights over difference of $x$. The next column takes the slopes of the slopes, and so on. Two things to remember:
+\textbf{top:} newer number minus older number in the column before; \textbf{bottom:} last $x$ minus first $x$ of \emph{all} the points involved (for $f[x_2,x_1,x_0]$ that is $x_2-x_0$, not $x_2-x_1$).
+That is the most common mistake.
+\end{plainbox}
+\begin{methodbox}[{divided-difference table}]
+\begin{center}\small
+\begin{tabular}{c|c|c|c|c}
+$x_i$ & $f[x_i]$ & $f[\cdot,\cdot]$ & $f[\cdot,\cdot,\cdot]$ & $f[\cdot,\cdot,\cdot,\cdot]$\\\hline
+$x_0$ & $\boxed{f(x_0)}=a_0$ & & & \\
+$x_1$ & $f(x_1)$ & $\boxed{f[x_1,x_0]}=a_1$ & & \\
+$x_2$ & $f(x_2)$ & $f[x_2,x_1]$ & $\boxed{f[x_2,x_1,x_0]}=a_2$ & \\
+$x_3$ & $f(x_3)$ & $f[x_3,x_2]$ & $f[x_3,x_2,x_1]$ & $\boxed{f[x_3,\dots,x_0]}=a_3$
+\end{tabular}
+\end{center}
+The Newton coefficients are the \textbf{diagonal} entries. If a column becomes all zeros, the data come from a polynomial of lower
+degree (the ``highest possible order'').
+\end{methodbox}
+\textbf{Error:} the same as for Lagrange, $E_n(x)=\dfrac{(x-x_0)\cdots(x-x_n)}{(n+1)!}f^{(n+1)}(c)$.
+
+\begin{examplebox}[{slides Example 1: $f(x)=x^3-4x$, nodes $1,2,3,4,5,6$}]
+\begin{center}\small
+\begin{tabular}{c|r|r|r|r|r}
+$x_i$ & $f[x_i]$ & 1st & 2nd & 3rd & 4th\\\hline
+1 & $\mathbf{-3}$ & & & & \\
+2 & 0 & $\frac{0-(-3)}{2-1}=\mathbf 3$ & & & \\
+3 & 15 & 15 & $\frac{15-3}{3-1}=\mathbf 6$ & & \\
+4 & 48 & 33 & 9 & $\frac{9-6}{4-1}=\mathbf 1$ & \\
+5 & 105 & 57 & 12 & 1 & $\mathbf 0$\\
+6 & 192 & 87 & 15 & 1 & 0
+\end{tabular}
+\end{center}
+$a_0=-3$, $a_1=3$, $a_2=6$, $a_3=1$, $a_4=a_5=0$:
+\[
+P_3(x)=-3+3(x-1)+6(x-1)(x-2)+(x-1)(x-2)(x-3)=x^3-4x\quad(\text{reproduces } f \text{ exactly}).
+\]
+(b) $P_2(x)=-3+3(x-1)+6(x-1)(x-2)$, $P_2(2.5)=-3+4.5+4.5=\mathbf 6$.
+$f'''=6\Rightarrow M_3=6$: $\abs{E_2(2.5)}\le\frac{\abs{(1.5)(0.5)(-0.5)}}{6}\cdot6=\mathbf{0.375}$; indeed $f(2.5)=5.625$, and since $f'''$ is
+constant the bound is attained.
+\end{examplebox}
+
+\begin{examplebox}[{slides Example 2: $(0,1),(1,2),(3,6)$; highest order, and $x^*$ with $f(x^*)=\frac{11}3$}]
+$f[x_1,x_0]=\frac{2-1}{1-0}=1$, $f[x_2,x_1]=\frac{6-2}{3-1}=2$, $f[x_2,x_1,x_0]=\frac{2-1}{3-0}=\frac13\ne0$ $\Rightarrow$ degree 2.
+\[
+P_2(x)=1+1(x-0)+\tfrac13(x-0)(x-1)=\tfrac13x^2+\tfrac23x+1 .
+\]
+$P_2(x^*)=\frac{11}3\iff x^{*2}+2x^*-8=0\iff(x^*+4)(x^*-2)=0$. Only $x^*=\mathbf 2\in[0,3]$ is acceptable ($-4$ would be extrapolation).
+\end{examplebox}
+
+\begin{examplebox}[{slides Exercise 1: cubic Newton polynomial for $f(x)=\sin\frac{\pi x}{2}$, nodes $0,1,2,3$; error bound at $x=0.5$}]
+$f$-values $0,1,0,-1$; differences: 1st $1,-1,-1$; 2nd $-1,0$; 3rd $\frac13$. So
+$P_3(x)=x-x(x-1)+\frac13x(x-1)(x-2)=\frac13x^3-2x^2+\frac83x$, \ $P_3(0.5)=\mathbf{0.875}$.\\
+$f^{(4)}(x)=(\frac\pi2)^4\sin\frac{\pi x}2\Rightarrow M_4=(\frac\pi2)^4$:\quad
+$\abs{E_3(0.5)}\le\dfrac{\abs{(0.5)(-0.5)(-1.5)(-2.5)}}{4!}\Big(\dfrac\pi2\Big)^4=\dfrac{5\pi^4}{2048}\approx\mathbf{0.2378}$
+(actual error $\abs{0.707107-0.875}=0.1679$).
+\end{examplebox}
+
+\begin{examplebox}[{slides Exercise 2: $f(x)=2^x$ tabulated at $0,1,2,3$ (values $1,2,4,8$)}]
+Differences: $a_0=1$, $a_1=1$, $a_2=\frac12$, $a_3=\frac16$.
+$P_1(x)=1+x$, \ $P_2(x)=1+x+\frac12x(x-1)$, \ $P_3(x)=P_2(x)+\frac16x(x-1)(x-2)$.\\
+$f(2.5)\approx P_3(2.5)=1+2.5+1.875+0.3125=\mathbf{5.6875}$ (true $2^{2.5}=5.656854$; $P_1$ gives 3.5, $P_2$ gives 5.375).\\
+Expanded: $P_2=\frac{x^2}2+\frac x2+1$, $P_3=\frac{x^3}6+\frac{5x}6+1$. \ \textbf{Error of $P_2$ at $2.5$} (2024 board): $M_3=\max_{[0,3]}(\ln2)^32^x=2.664197$,
+$\abs{E_2(2.5)}\le\frac{(2.5)(1.5)(0.5)}{3!}(2.664197)=\mathbf{0.83256}$. \ (Fall 2021 final, Q1, asked the same table, $P_3$ and $f(2.5)$.)
+\end{examplebox}
+
+\begin{examplebox}[{slides Exercise 3: $(0,0),(1,-3),(2,-4)$; $x^*$ with $f(x^*)=0$}]
+$f[x_1,x_0]=-3$, $f[x_2,x_1]=-1$, $f[x_2,x_1,x_0]=1$: degree 2, $P_2(x)=-3x+x(x-1)=x^2-4x$.
+$P_2(x^*)=0\Rightarrow x^*=0$ or $4$. In the data interval $[0,2]$ only $x^*=0$ (already a node); $x^*=4$ is an extrapolated guess.
+\end{examplebox}
+
+%======================================================================
+\section{Lagrange or Newton?}
+\begin{center}\small
+\begin{tabular}{@{}p{7.6cm}p{7.6cm}@{}}
+\toprule
+\textbf{Lagrange} & \textbf{Newton}\\\midrule
++ formula can be written down immediately; good for theory (error proof, deriving integration/differentiation rules) &
++ adding a node adds one term; earlier coefficients are kept\\
++ easy to evaluate at one point without expanding & + divided-difference table shows the ``highest possible order'' of the data\\
+-- adding a node means recomputing every $L_{n,i}$ & + nested evaluation is cheap\\
+-- no information about the degree actually needed & -- the table must be built first\\\bottomrule
+\end{tabular}
+\end{center}
+Both give the \emph{same} polynomial and the same error formula.
+
+\begin{tipbox}
+\begin{itemize}
+\item Trigonometric data: calculator in \textbf{radians}.
+\item For an error bound name $M_{n+1}$ explicitly: differentiate $n+1$ times and maximise $\abs{f^{(n+1)}}$ over the interval
+(check the endpoints for monotone derivatives).
+\item ``Highest possible order'' = the last column of the divided-difference table that is not identically zero.
+\item Inverse questions ($f(x^*)=$ given value): set $P_n(x^*)$ equal to the value, solve, and keep only roots in the data interval.
+\end{itemize}
+\end{tipbox}
+
+%======================================================================
+\section{MATLAB lab (23 Nov 2026)}
+The lab used three prepared M-files: \texttt{funcx} (the function), \texttt{Lagrange(X,Y)} and \texttt{newinterpol(X)}.\\
+The steps on the board:
+\begin{enumerate}
+\item \textbf{Input} the nodes and values in the \emph{command window}: \texttt{X = [ ... ]}, \texttt{Y = [ ... ]}.
+\item Go to the \texttt{funcx} file and enter the function. Use element-wise operators: \texttt{x.\^{}2}, \texttt{x./y}, \texttt{x.*cos(x)}.
+E.g.\ $y=x^3+4x\ \to$ \texttt{y = x.\^{}3 + 4*x}; \ $f(x)=9x^2\sin(\frac{3x}4)\ \to$ \texttt{y = 9*(x.\^{}2).*sin((3/4)*x)};
+\ $\sin(\frac x2)\to$ \texttt{sin(x/2)}.
+\item Copy \texttt{Lagrange(X,Y)} into the command window and run it. Repeat with \texttt{newinterpol(X)}.
+\end{enumerate}
+The files are in this topic's \textit{MATLAB} folder. \texttt{Lagrange(X,Y)} prints the coefficients of $P_n$, highest power first.
+\texttt{newinterpol(X)} prints the divided-difference table; $a_0,\dots,a_n$ are on its \emph{diagonal}. It takes its values from
+\texttt{funcx.m} and \textbf{ignores your \texttt{Y}}. If only a table is given, use \texttt{newton\_coeffs} below:
+\begin{matlabcode}[{Lagrange and Newton interpolation}]
+function P = lagrange_poly(X, Y)          % coefficients of P_n (highest power first)
+N = numel(X);  P = zeros(1, N);           % N = number of points = n+1
+for i = 1:N                               % MATLAB counts from 1, so i = 1 is the point (x_0, y_0)
+    Li = 1;
+    for j = [1:i-1, i+1:N]
+        Li = conv(Li, [1, -X(j)]) / (X(i) - X(j));   % multiply by (x - x_j)/(x_i - x_j)
+    end
+    P = P + Y(i) * Li;
+end
+end
+
+function a = newton_coeffs(X, Y)          % divided differences a_0..a_n
+N = numel(X);  D = Y(:);
+a = zeros(1, N);  a(1) = D(1);
+for j = 1:N-1
+    D = (D(2:end) - D(1:end-1)) ./ (X(j+1:N)' - X(1:N-j)');
+    a(j+1) = D(1);
+end
+end
+
+% usage:  X = [0 pi/4 pi/2];  Y = [0 0.707 1];
+%         P = lagrange_poly(X, Y), polyval(P, pi/6)     % -> 0.5173
+%         polyfit(X, Y, numel(X)-1)                      % same coefficients
+\end{matlabcode}
+
+\begin{examplebox}[{lab quiz Q5 (14 Dec): Lagrange and Newton polynomial coefficients from given data}]
+Data: $(1,\,0.2342)$, $(1.3,\,0.1698)$, $(1.6,\,0.2564)$, $(1.9,\,-1.4532)$, $(2.2,\,-0.5798)$ and $f(x)=5x^3-2x^2+\sin(x^2)$.\\
+\textbf{The table and the function do not match:} $f(1)=3.8415$, not $0.2342$. With the lab files, \texttt{Lagrange(X,Y)} uses the table
+and \texttt{newinterpol(X)} uses the function, so they print coefficients of two \emph{different} polynomials (the bold rows):
+\begin{center}\small
+\begin{tabular}{l|rrrrr}
+\textbf{from the table} & & & & & \\\hline
+$P_4$: $x^4,x^3,x^2,x,1$ (\texttt{Lagrange}) & \textbf{32.5432} & $\mathbf{-200.7704}$ & \textbf{450.9263} & $\mathbf{-437.6162}$ & \textbf{155.1513}\\
+Newton $a_0,\dots,a_4$ & 0.2342 & $-0.2147$ & 0.8389 & $-12.0198$ & 32.5432\\[5pt]
+\textbf{from the function} $f(x)$ & & & & & \\\hline
+$P_4$: $x^4,x^3,x^2,x,1$ & 5.0411 & $-24.0054$ & 56.2456 & $-48.9175$ & 15.4778\\
+Newton $a_0,\dots,a_4$ (\texttt{newinterpol}) & \textbf{3.8415} & \textbf{15.8548} & \textbf{14.1946} & \textbf{5.2328} & \textbf{5.0411}
+\end{tabular}
+\end{center}
+For the same data, Lagrange and Newton are the \emph{same} polynomial; quick check: the leading coefficient of $P_4$ equals $a_4$.
+In \texttt{funcx}: \ \texttt{y = 5*x.\^{}3 - 2*x.\^{}2 + sin(x.\^{}2);}
+\end{examplebox}
+
+\section{Past MATH373 exam questions, solved}
+\begin{examplebox}[{Final, Fall 2015--16, Q2: Newton polynomial for $y=\ln x$ from $(2,0.6931),(2.2,0.7885),(2.3,0.8329)$; estimate the error at $x=2.1$}]
+$a_0=0.6931$; \ $f[x_1,x_0]=\frac{0.0954}{0.2}=0.477=a_1$, \ $f[x_2,x_1]=\frac{0.0444}{0.1}=0.444$; \ $a_2=\frac{0.444-0.477}{2.3-2}=-0.11$:
+\[
+P_2(x)=0.6931+0.477(x-2)-0.11(x-2)(x-2.2),\qquad P_2(2.1)=\mathbf{0.7419}\quad(\ln2.1=0.741937).
+\]
+$f'''=\frac2{x^3}$, $M_3=\frac2{2^3}=0.25$ on $[2,2.3]$: \ $\abs{E_2(2.1)}\le\frac{\abs{(0.1)(-0.1)(-0.2)}}{3!}(0.25)=\mathbf{8.33\times10^{-5}}$.
+\end{examplebox}
+\begin{examplebox}[{Midterm, Fall 2021--22, Q2: Lagrange polynomial for $f(x)=2^x+x$ from $(0,1),(2,6),(3,11)$; approximate $f(1)$ and estimate the error}]
+$P_2(x)=1\cdot\frac{(x-2)(x-3)}6+6\cdot\frac{x(x-3)}{-2}+11\cdot\frac{x(x-2)}3=\mathbf{\frac56x^2+\frac56x+1}$, \ $P_2(1)=\frac83=\mathbf{2.6667}$.\\
+$f'''=(\ln2)^32^x$, $M_3=8(\ln2)^3=2.664197$ on $[0,3]$: \ $\abs{E_2(1)}\le\frac{\abs{(1)(-1)(-2)}}{3!}(2.664197)=\mathbf{0.88807}$ \ (true error $\abs{3-2.6667}=0.3333$).
+\end{examplebox}
+\begin{examplebox}[{Online midterm (undated), Q3: $f(x)=x+\frac1x$ at $x=1,2,4$: (a) Lagrange, (b) Newton and the error on $[1,4]$}]
+$y=2,\ 2.5,\ 4.25$. \ Newton: $a_0=2$, $a_1=\frac12$, $f[x_2,x_1]=\frac78$, $a_2=\frac{7/8-1/2}3=\frac18$:
+$P_2(x)=2+\frac12(x-1)+\frac18(x-1)(x-2)=\mathbf{\frac18x^2+\frac18x+\frac74}$. Lagrange gives the same polynomial.\\
+$f'''=-\frac6{x^4}$, $M_3=6$. The nodes are not equally spaced, so maximise $\abs{(x-1)(x-2)(x-4)}$ on $[1,4]$: $2.1126$ at $x=3.2153$. \
+$\abs{E_2}\le\frac{2.1126}6(6)=\mathbf{2.1126}$ (very pessimistic: the true maximum error is $0.084$).
+\end{examplebox}
+\begin{enumerate}
+\item \textbf{Exercises II, Ex.\,1:} $f=\frac1x$ at $1,1.2,2$: $P_2(x)=\frac5{12}x^2-\frac74x+\frac73$. $M_3=6$. At $x=1.5$: $\abs{E_2}\le\mathbf{0.075}$ (2024 board); for the \emph{uniform} bound the question
+asks for, maximise $\abs{(x-1)(x-1.2)(x-2)}$ on $[1,2]$: $\mathbf{0.1050}$ at $x=1.7055$.
+\item \textbf{Exercises II, Ex.\,2:} $\cos x$ on $[0,0.8]$, $h=0.2$: \ $\abs{E_1}\le\frac{h^2}8=\mathbf{0.005}$, \ $\abs{E_2}\le\frac{h^3\sin0.8}{9\sqrt3}=\mathbf{3.68\times10^{-4}}$, \
+$\abs{E_3}\le\frac{h^4}{24}=\mathbf{6.67\times10^{-5}}$.
+\item \textbf{Lab practice, five points} ($X=1,1.7,1.9,2.1,2.5$; for the Lagrange coefficients see item 4 of the next section). \texttt{newinterpol(X)} prints on the diagonal
+$5,\ 9.59,\ 4.6,\ 1,\ 0$ for $f=x^3+4x$, and $4,\ 14.39,\ 8.6,\ 1,\ 0$ for $f=x^3+4x^2-2x+1$ (2024 lab).
+\item \textbf{Lab practice, nine points} ($X=1,1.3,1.5,1.7,1.9,2.1,2.3,2.5,2.7$; $Y=0.1411$, $-0.6878$, $-0.7111$, $-0.8346$, $-0.8992$, $-0.9021$, $-0.9533$, $0.3116$, $0.4921$).
+\begin{center}\small
+\begin{tabular}{c|r|r|r}
+ & \texttt{Lagrange(X,Y)} & \texttt{newinterpol(X)}, $f=\cos x+2x+1$ & \texttt{newinterpol(X)}, $f=2\cos x+3x-4$\\\hline
+1 & $-84.1417$ ($x^8$) & $3.540302$ ($a_0$) & $0.080605$ ($a_0$)\\
+2 & $1216.5207$ & $1.090655$ & $1.181310$\\
+3 & $-7594.0634$ & $-0.148926$ & $-0.297853$\\
+4 & $26723.2431$ & $0.162394$ & $0.324787$\\
+5 & $-57954.5523$ & $0.003745$ & $0.007491$\\
+6 & $79277.3574$ & $-0.008253$ & $-0.016506$\\
+7 & $-66761.2279$ & $0.000158$ & $0.000315$\\
+8 & $31622.8989$ & $0.000191$ & $0.000383$\\
+9 & $-6445.8938$ ($x^0$) & $-0.000008$ ($a_8$) & $-0.000015$ ($a_8$)
+\end{tabular}
+\end{center}
+\end{enumerate}
+
+\section{Extra practice: older EMU papers (Math252)}
+\begin{enumerate}
+\item \textbf{Final, Fall 2018--19, Q1:} $f(x)=\sin x+x^2$ at $x=0,1,2$ with $y=0,\ 1.8415,\ 4.9093$.
+(a) $P_2(x)=0.61315x^2+1.22835x$. (b) $f(1.5)\approx P_2(1.5)=\mathbf{3.2221}$ (true $3.2475$). (c) $f'''=-\cos x$, $M_3=1$:
+$\abs{E_2(1.5)}\le\frac{\abs{(1.5)(0.5)(-0.5)}}{3!}=\mathbf{0.0625}$. (d) Uniform, $h=1$: $\abs{E_2}\le\frac{h^3M_3}{9\sqrt3}=\mathbf{0.0642}$.
+\item \textbf{Exercises 5, Ex.\,5:} $f(x)=\ln x$ through $x=1,2,4$. (a) $P_2(x)=-0.115525x^2+1.039721x-0.924196$. (b) $P_2(2.5)=\mathbf{0.953077}$ (true $0.916291$).
+(c) $f'''=\frac2{x^3}$, $M_3=2$: $\abs{E_2(2.5)}\le\frac{1.125}{6}(2)=\mathbf{0.375}$. (d) The nodes are \emph{not} equally spaced, so $\frac{h^3M_3}{9\sqrt3}$ is not
+allowed. Maximise $\abs{(x-1)(x-2)(x-4)}$ on $[1,4]$: it is $2.1126$ at $x=3.2153$, so $\abs{E_2}\le\frac{2.1126}{6}(2)=\mathbf{0.7042}$.
+\item \textbf{Exercises 5, Ex.\,6(c):} error bounds for $f(x)=2^x$ at $0,1,2,3$ ($h=1$, $f^{(j)}=(\ln2)^j2^x$):
+$\abs{E_1}\le\frac{(\ln2)^2\,2}{8}=0.1201$ on $[0,1]$, \ $\abs{E_2}\le\frac{(\ln2)^3\,4}{9\sqrt3}=0.0855$ on $[0,2]$, \ $\abs{E_3}\le\frac{(\ln2)^4\,8}{24}=0.0769$ on $[0,3]$.
+\item \textbf{Lab sheet, data 2:} $(1,0.2213)$, $(1.7,0.9881)$, $(1.9,-0.3442)$, $(2.1,1.3875)$, $(2.5,-0.9887)$.
+$P_4$: $-80.6287$, $582.8657$, $-1534.392$, $1732.5775$, $-700.2013$; \ Newton: $0.2213$, $1.0954$, $-8.6188$, $42.6535$, $-80.6287$.
+(Data 1, nine points: leading coefficient $-84.1417$ in both forms.)
+\end{enumerate}
+
+\section{Calculator steps}
+\input{calc_04}
+
+\section{Formula sheet}
+\begin{formulabox}
+\begin{tabular}{@{}ll@{}}
+Lagrange & $P_n(x)=\sum_i y_iL_{n,i}(x)$, \ $L_{n,i}=\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}$\\[3pt]
+Error & $E_n(x)=\frac{(x-x_0)\cdots(x-x_n)}{(n+1)!}f^{(n+1)}(c)$, \ $\abs{E_n}\le\frac{\abs{(x-x_0)\cdots(x-x_n)}}{(n+1)!}M_{n+1}$\\[3pt]
+Equal spacing & $\abs{E_1}\le\frac{h^2M_2}{8}$, \ $\abs{E_2}\le\frac{h^3M_3}{9\sqrt3}$, \ $\abs{E_3}\le\frac{h^4M_4}{24}$\\[3pt]
+Newton & $P_n(x)=a_0+a_1(x-x_0)+\dots+a_n\prod_{j<n}(x-x_j)$, \ $a_i=f[x_0,\dots,x_i]$\\[3pt]
+Divided diff. & $f[x_i,x_{i-1}]=\frac{f(x_i)-f(x_{i-1})}{x_i-x_{i-1}}$, \ $f[x_i,x_{i-1},x_{i-2}]=\frac{f[x_i,x_{i-1}]-f[x_{i-1},x_{i-2}]}{x_i-x_{i-2}}$
+\end{tabular}
+\end{formulabox}
+
+\section*{Where to read more (files in this folder)}
+\begin{itemize}
+\item \textit{MATLAB/}: the lab's own M-files (from the Math252 course archive).
+\item \textit{00\_Course\_Info/Past\_Exams/} and \textit{Exercises\_and\_Lab\_Practice/} (in the main folder): the papers behind the past exam section.
+\item \textit{Earlier\_Years/}: 2024 boards and lab screens, board solutions of Exercises II-1 and II-4, and a typed Lagrange example with the 9 Nov data.
+\item \textit{00\_Course\_Info/Math252\_Practice/} (in the main folder): the older papers used in the extra practice section.
+\item \textit{LMS\_Materials/5-INTERPOLATION AND POLYNOMIAL APPROXIMATION.pdf}: Lagrange (pp.\,2--4), error bounds (p.\,5), $\sin x$ example and
+exercises (pp.\,6--7), Newton (pp.\,8--12), exercises (p.\,13).
+\item \textit{LMS\_Materials/CHAPTER4 Interpolation.pdf}: every slide exercise solved step by step (Lagrange pp.\,2--21, Newton pp.\,22--37).
+\item \textit{Class\_Photos/}: 9 Nov (Lagrange, error bounds, the $\sin x$ and $x^3-2x^2+1$ examples), 23 Nov (MATLAB lab instructions). The 14 Dec lab quiz photos are in the
+Topic 7 folder.
+\end{itemize}
+\end{document}

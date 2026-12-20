@@ -1,0 +1,91 @@
+\startsection
+\textbf{The problem.} You measured something at only a few moments, for example at $x=0$, $x=1$ and $x=2$. Now somebody asks for the value at $x=1.5$. You have no measurement there.
+\textbf{Interpolation} means: draw a smooth curve exactly \emph{through} your points and read the value from that curve.
+
+\textbf{Which curve?} A polynomial, because it is easy to calculate. Two points give a straight line, three points give a parabola, four points give a cubic.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5.6cm,axis lines=left,xmin=-0.15,xmax=2.3,ymin=0.4,ymax=4.1,xtick={0,1,1.5,2},ytick=\empty,xlabel={$x$},clip=false]
+\addplot[domain=0:2.1,samples=80,thick,c-def]{2+1.5*sin(deg(2*x))} node[pos=0.5,above right,yshift=7pt]{\small true function $f(x)$};
+\addplot[domain=0:2.1,samples=80,thick,dashed,c-ex]{2+1.3639461*x-1.931548*x*(x-1)} node[pos=0.72,above right]{\small polynomial $P_2(x)$};
+\addplot[only marks,mark=*,mark size=2.6pt,black] coordinates {(0,2)(1,3.363946)(2,0.864796)};
+\draw[c-tip,very thick,<->] (axis cs:1.5,2.2117) -- (axis cs:1.5,2.5973); \node[c-tip,left] at (axis cs:1.49,2.15){\small error at $1.5$};
+\draw[gray,dotted] (axis cs:1.5,0.4)--(axis cs:1.5,2.2);
+\node[below left] at (axis cs:0.02,2){\small $(x_0,y_0)$}; \node[above] at (axis cs:1,3.42){\small $(x_1,y_1)$}; \node[right] at (axis cs:2.02,0.9){\small $(x_2,y_2)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The two curves agree at the three points. Between the points they are a little different. That difference is the \textbf{error}. So there are always two jobs: \textbf{(1)} find the polynomial,
+\textbf{(2)} say how big the error can be.
+
+\subsection*{Every symbol in this topic}
+\begin{symtab}
+\sym{$(x_0,y_0)$, $(x_1,y_1)$, \dots}{The points from the table. The small number only says \emph{which} point. Counting starts at $0$.}{$(0,1),(1,3),(2,7)$: $x_0=0$, $y_0=1$, $x_2=2$, $y_2=7$}
+\sym{node}{Another word for the $x$-value of a point.}{the nodes are $0,1,2$}
+\sym{$n$}{Number of points \textbf{minus 1}. It is also the highest power in the polynomial (``degree'' or ``order'').}{3 points: $n=2$, a parabola}
+\sym{$P_n(x)$}{The polynomial you are building.}{$P_2(x)=x^2+x+1$}
+\sym{$L_{n,i}(x)$}{One building piece of Lagrange's formula: the piece that belongs to point number $i$. On the board the whole polynomial is also called $L_2(x)$, $L_3(x)$.}{$L_{2,0}$ belongs to $(x_0,y_0)$}
+\sym{$\sum$}{Add all of them.}{$\sum_{i=0}^2y_i=y_0+y_1+y_2$}
+\sym{$\prod$}{Multiply all of them. ``$j\ne i$'' under it means: leave out number $i$.}{$(x-x_1)(x-x_2)$: $x_0$ is left out}
+\sym{$E_n(x)$}{The error: true value minus polynomial, $f(x)-P_n(x)$.}{true $3$, polynomial $2.67$: $E=0.33$}
+\sym{$\abs{\ \ }$}{Size: throw away the minus sign.}{$\abs{-5}=5$}
+\sym{$f',\ f'',\ f''',\ f^{(4)}$}{Differentiate once, twice, three times, four times. $f^{(n+1)}$: differentiate $n+1$ times.}{$f=x^3$: $f'=3x^2$, $f''=6x$, $f'''=6$, $f^{(4)}=0$}
+\sym{$n!$}{Factorial: multiply $1\cdot2\cdot3\cdots n$.}{$2!=2$, \ $3!=6$, \ $4!=24$}
+\sym{$[a,b]$}{All numbers from $a$ to $b$. Here: from the first node to the last node.}{$[0,2]$}
+\sym{$M_{n+1}$}{The biggest size of $f^{(n+1)}$ on that interval. One number.}{$f'''=-\cos x$ on $[0,\frac\pi2]$: $M_3=1$}
+\sym{$f\in C^{n+1}[a,b]$}{Read: ``$f$ can be differentiated $n+1$ times and nothing breaks''. It is only a permission to use the formula. Every function in this course is fine.}{$\sin x$ and $\mathrm e^x$ are always fine; $\ln x$ is fine for $x>0$}
+\sym{$f[x_0,x_1]$}{Divided difference: the \textbf{slope} between two points.}{$(0,1),(1,3)$: $\frac{3-1}{1-0}=2$}
+\end{symtab}
+
+\subsection*{How many points do I have? Then everything else is fixed}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|c|c|c|c}
+points & $n$ & polynomial & derivative for the error & divide by\\\hline
+2 & 1 & $P_1$, line & $f''$, its maximum is $M_2$ & $2!=2$\\
+3 & 2 & $P_2$, parabola & $f'''$, its maximum is $M_3$ & $3!=6$\\
+4 & 3 & $P_3$, cubic & $f^{(4)}$, its maximum is $M_4$ & $4!=24$
+\end{tabular}
+\end{center}
+Easy to remember: \textbf{3 points, 3rd derivative, $3!$}.
+
+\subsection*{A tiny Lagrange example, very slowly}
+Points $(0,1)$, $(1,3)$, $(2,7)$. Find the value at $x=1.5$.
+
+\textbf{Step 1.} Three points, so three pieces. Each piece is a fraction.
+\begin{itemize}
+\item \textbf{Top:} $(x-\text{the other two nodes})$, multiplied.
+\item \textbf{Bottom:} the same thing, but put \emph{this point's own} node in place of $x$.
+\end{itemize}
+\begin{align*}
+\text{point }(0,1):\quad L_{2,0}&=\frac{(x-1)(x-2)}{(0-1)(0-2)}=\frac{(x-1)(x-2)}{2}\\
+\text{point }(1,3):\quad L_{2,1}&=\frac{(x-0)(x-2)}{(1-0)(1-2)}=\frac{x(x-2)}{-1}\\
+\text{point }(2,7):\quad L_{2,2}&=\frac{(x-0)(x-1)}{(2-0)(2-1)}=\frac{x(x-1)}{2}
+\end{align*}
+\textbf{Step 2.} Put in $x=1.5$: \quad $L_{2,0}=\frac{(0.5)(-0.5)}2=-0.125$, \quad $L_{2,1}=\frac{(1.5)(-0.5)}{-1}=0.75$, \quad $L_{2,2}=\frac{(1.5)(0.5)}2=0.375$.\\
+\emph{Check:} the pieces always add up to exactly 1. Here $-0.125+0.75+0.375=1$ \checkmark. If not, you made a mistake.
+
+\textbf{Step 3.} Multiply each piece by its own $y$ and add: \quad $P_2(1.5)=1(-0.125)+3(0.75)+7(0.375)=\mathbf{4.75}$.
+
+\textbf{If they want the polynomial itself}, do not put in a number. Multiply out and collect:
+\[
+P_2(x)=1\cdot\frac{x^2-3x+2}{2}+3\cdot\big(-x^2+2x\big)+7\cdot\frac{x^2-x}2=\mathbf{x^2+x+1}.
+\]
+\emph{Check:} put the nodes in: $x=0$ gives $1$, $x=1$ gives $3$, $x=2$ gives $7$. These are the $y$-values \checkmark.
+
+\subsection*{The same example with Newton's table}
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c|c|c|c}
+$x_i$ & $y_i$ & slopes & slopes of the slopes\\\hline
+0 & \textbf{1} & & \\
+1 & 3 & $\frac{3-1}{1-0}=\mathbf2$ & \\
+2 & 7 & $\frac{7-3}{2-1}=4$ & $\frac{4-2}{2-0}=\mathbf1$
+\end{tabular}
+\end{center}
+\textbf{Rule for every box.} Top: the number on its left minus the number above \emph{that} one. Bottom: the $x$ of this row minus an $x$ further up: \textbf{one} row up in the first slope column,
+\textbf{two} rows up in the second, \textbf{three} in the third.\\
+The bold numbers on the diagonal are $a_0=1$, $a_1=2$, $a_2=1$:
+\[
+P_2(x)=a_0+a_1(x-x_0)+a_2(x-x_0)(x-x_1)=1+2(x-0)+1(x-0)(x-1)=x^2+x+1 .
+\]
+The same polynomial as Lagrange. It must be: through 3 points there is only \textbf{one} parabola. Lagrange and Newton are two ways to write it.

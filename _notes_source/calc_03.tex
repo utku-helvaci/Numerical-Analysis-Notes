@@ -1,0 +1,96 @@
+\calclegend
+
+Orange means: type that number from the question. $a_{21}$ is row 2, column 1; $b_2$ is the right-hand side of row 2. The letters follow the order in which the exam wants the entries.\\
+\textbf{Check every answer:} \textsf{HOME} $\to$ \textsf{Equation} $\to$ \textsf{Simul Equation} $\to$ \textsf{3 Unknowns} solves the system directly.
+
+\begin{calcbox}[{LU, Crout ($u_{ii}=1$)}]
+Example: $2x_1+x_2+4x_3=7$, \ $2x_1-x_2-x_3=-1$, \ $3x_1+4x_2-5x_3=-14$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.9cm}r@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{example}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a_{11}}$ & \sto{A} & $l_{11}$ \ (and $l_{21}=a_{21}$, $l_{31}=a_{31}$) & $2$\\
+2 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{a_{12}}}{\mem{A}}$ & \sto{B} & $u_{12}$ & $0.5$\\
+3 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{a_{13}}}{\mem{A}}$ & \sto{C} & $u_{13}$ & $2$\\
+4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a_{22}}-\qn{a_{21}}\,\mem{B}$ & \sto{D} & $l_{22}$ & $-2$\\
+5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a_{32}}-\qn{a_{31}}\,\mem{B}$ & \sto{E} & $l_{32}$ & $2.5$\\
+6 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{a_{23}}-\qn{a_{21}}\,\mem{C}}{\mem{D}}$ & \sto{F} & $u_{23}$ & $2.5$\\
+7 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a_{33}}-\qn{a_{31}}\,\mem{C}-\mem{E}\,\mem{F}$ & \sto{z} & $l_{33}$ \ \textbf{(write it down now)} & $-17.25$\\
+8 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{1}}}{\mem{A}}$ & \sto{x} & $y_1$ & $3.5$\\
+9 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{2}}-\qn{a_{21}}\,\mem{x}}{\mem{D}}$ & \sto{y} & $y_2$ & $4$\\
+10 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{3}}-\qn{a_{31}}\,\mem{x}-\mem{E}\,\mem{y}}{\mem{z}}$ & \sto{z} & $y_3=\mathbf{x_3}$ & $2$\\
+11 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{y}-\mem{F}\,\mem{z}$ & \sto{y} & $\mathbf{x_2}$ & $-1$\\
+12 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{x}-\mem{B}\,\mem{y}-\mem{C}\,\mem{z}$ & \sto{x} & $\mathbf{x_1}$ & $0$\\
+\end{tabular}\end{center}
+The answer sits in $\mem{x},\mem{y},\mem{z}=x_1,x_2,x_3$. Lines 1--7 give $L$ and $U$, lines 8--10 solve $L\mathbf y=\mathbf b$, lines 10--12 solve $U\mathbf x=\mathbf y$.
+\end{calcbox}
+
+\begin{calcbox}[{LU, Doolittle ($l_{ii}=1$)}]
+Example: $2x_1-5x_2+x_3=12$, \ $-x_1+3x_2-x_3=-8$, \ $3x_1-4x_2+2x_3=16$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.9cm}r@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{example}\\\hline
+1 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{a_{21}}}{\qn{a_{11}}}$ & \sto{A} & $l_{21}$ \ (row 1 of $U$ is row 1 of $A$) & $-0.5$\\
+2 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{a_{31}}}{\qn{a_{11}}}$ & \sto{B} & $l_{31}$ & $1.5$\\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a_{22}}-\mem{A}\,\qn{a_{12}}$ & \sto{C} & $u_{22}$ & $0.5$\\
+4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a_{23}}-\mem{A}\,\qn{a_{13}}$ & \sto{D} & $u_{23}$ & $-0.5$\\
+5 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{a_{32}}-\mem{B}\,\qn{a_{12}}}{\mem{C}}$ & \sto{E} & $l_{32}$ & $7$\\
+6 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{a_{33}}-\mem{B}\,\qn{a_{13}}-\mem{E}\,\mem{D}$ & \sto{F} & $u_{33}$ & $4$\\
+7 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{b_{2}}-\mem{A}\,\qn{b_{1}}$ & \sto{y} & $y_2$ \ ($y_1=b_1$) & $-2$\\
+8 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{b_{3}}-\mem{B}\,\qn{b_{1}}-\mem{E}\,\mem{y}$ & \sto{z} & $y_3$ & $12$\\
+9 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{z}}{\mem{F}}$ & \sto{z} & $\mathbf{x_3}$ & $3$\\
+10 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{y}-\mem{D}\,\mem{z}}{\mem{C}}$ & \sto{y} & $\mathbf{x_2}$ & $-1$\\
+11 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{1}}-\qn{a_{12}}\,\mem{y}-\qn{a_{13}}\,\mem{z}}{\qn{a_{11}}}$ & \sto{x} & $\mathbf{x_1}$ & $2$\\
+\end{tabular}\end{center}
+
+\end{calcbox}
+
+\begin{calcbox}[{Cholesky ($A=LL^T$, symmetric matrix)}]
+Example: $4x-y=8$, \ $-x+4y-z=-3$, \ $-y+4z=4$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.9cm}r@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{example}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \sqrt{\qn{a_{11}}}$ & \sto{A} & $l_{11}$ & $2$\\
+2 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{a_{21}}}{\mem{A}}$ & \sto{B} & $l_{21}$ & $-0.5$\\
+3 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{a_{31}}}{\mem{A}}$ & \sto{C} & $l_{31}$ & $0$\\
+4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \sqrt{\qn{a_{22}}-\mem{B}^{2}}$ & \sto{D} & $l_{22}$ & $1.936492$\\
+5 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{a_{32}}-\mem{B}\,\mem{C}}{\mem{D}}$ & \sto{E} & $l_{32}$ & $-0.516398$\\
+6 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \sqrt{\qn{a_{33}}-\mem{C}^{2}-\mem{E}^{2}}$ & \sto{F} & $l_{33}$ & $1.932184$\\
+7 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{1}}}{\mem{A}}$ & \sto{x} & $y_1$ & $4$\\
+8 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{2}}-\mem{B}\,\mem{x}}{\mem{D}}$ & \sto{y} & $y_2$ & $-0.516398$\\
+9 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{3}}-\mem{C}\,\mem{x}-\mem{E}\,\mem{y}}{\mem{F}}$ & \sto{z} & $y_3$ & $1.932184$\\
+10 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{z}}{\mem{F}}$ & \sto{z} & $\mathbf{x_3}$ & $1$\\
+11 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{y}-\mem{E}\,\mem{z}}{\mem{D}}$ & \sto{y} & $\mathbf{x_2}$ & $0$\\
+12 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{x}-\mem{B}\,\mem{y}-\mem{C}\,\mem{z}}{\mem{A}}$ & \sto{x} & $\mathbf{x_1}$ & $2$\\
+\end{tabular}\end{center}
+A negative number under a root means the matrix is not positive definite: Cholesky is not possible.
+\end{calcbox}
+
+\begin{calcbox}[{Jacobi}]
+First reorder the rows (diagonally dominant). Store $0$ in $\mem{x}$, $\mem{y}$ and $\mem{z}$. \ Example: $6x_1-2x_2+x_3=11$, \ $-2x_1+7x_2+2x_3=5$, \ $x_1+2x_2-5x_3=-1$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.4cm}rr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{round 1} & \textbf{round 2}\\\hline
+\rowcolor{c-calc!9}1 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{1}}-\qn{a_{12}}\,\mem{y}-\qn{a_{13}}\,\mem{z}}{\qn{a_{11}}}$ & \sto{A} & new $x_1$ & $1.833333$ & $2.038095$\\
+\rowcolor{c-calc!9}2 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{2}}-\qn{a_{21}}\,\mem{x}-\qn{a_{23}}\,\mem{z}}{\qn{a_{22}}}$ & \sto{B} & new $x_2$ & $0.714286$ & $1.180952$\\
+\rowcolor{c-calc!9}3 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{3}}-\qn{a_{31}}\,\mem{x}-\qn{a_{32}}\,\mem{y}}{\qn{a_{33}}}$ & \sto{C} & new $x_3$ & $0.2$ & $0.852381$\\
+\rowcolor{c-calc!9}4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{A}$ & \sto{x} & move all three & $1.833333$ & $2.038095$\\
+\rowcolor{c-calc!9}5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{B}$ & \sto{y} &  & $0.714286$ & $1.180952$\\
+\rowcolor{c-calc!9}6 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{C}$ & \sto{z} &  & $0.2$ & $0.852381$\\
+7 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{b_{1}}-\qn{a_{11}}\,\mem{x}-\qn{a_{12}}\,\mem{y}-\qn{a_{13}}\,\mem{z}$ & \sto{D} & residual, row 1 &  & $0.280952$\\
+8 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{b_{2}}-\qn{a_{21}}\,\mem{x}-\qn{a_{22}}\,\mem{y}-\qn{a_{23}}\,\mem{z}$ & \sto{E} & residual, row 2 &  & $-0.895238$\\
+9 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{b_{3}}-\qn{a_{31}}\,\mem{x}-\qn{a_{32}}\,\mem{y}-\qn{a_{33}}\,\mem{z}$ & \sto{F} & residual, row 3 &  & $-1.138095$\\
+\end{tabular}\end{center}
+\textbf{Repeat lines 1--6.} New values wait in $A,B,C$, because Jacobi needs the \emph{old} $x,y,z$ in all three lines. At the end do lines 7--9: the biggest one (ignore signs) is $\norm{R}_\infty$.
+\end{calcbox}
+
+\begin{calcbox}[{Gauss--Seidel}]
+Reorder first, then store $0$ in $\mem{x}$, $\mem{y}$, $\mem{z}$. The same three lines as Jacobi, but store \textbf{straight into} $\mem{x},\mem{y},\mem{z}$. \ Example: $5x_1-x_2+x_3=10$, \ $2x_1+8x_2-x_3=11$, \ $-x_1+x_2+4x_3=3$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{3.1cm}rrr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{round 1} & \textbf{round 2} & \textbf{round 3}\\\hline
+\rowcolor{c-calc!9}1 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{1}}-\qn{a_{12}}\,\mem{y}-\qn{a_{13}}\,\mem{z}}{\qn{a_{11}}}$ & \sto{x} & new $x_1$ & $2$ & $1.96875$ & $2.004492$\\
+\rowcolor{c-calc!9}2 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{2}}-\qn{a_{21}}\,\mem{x}-\qn{a_{23}}\,\mem{z}}{\qn{a_{22}}}$ & \sto{y} & new $x_2$ & $0.875$ & $1.011719$ & $0.997534$\\
+\rowcolor{c-calc!9}3 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\qn{b_{3}}-\qn{a_{31}}\,\mem{x}-\qn{a_{32}}\,\mem{y}}{\qn{a_{33}}}$ & \sto{z} & new $x_3$ & $1.03125$ & $0.989258$ & $1.00174$\\
+\end{tabular}\end{center}
+\textbf{Repeat lines 1--3.} Scroll up and run the old lines again. For the residual use lines 7--9 of Jacobi.
+\end{calcbox}

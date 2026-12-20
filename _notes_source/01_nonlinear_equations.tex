@@ -1,0 +1,566 @@
+\documentclass[11pt]{article}
+\usepackage{math373notes}
+
+\begin{document}
+\maketopic{1}{Solution of Nonlinear Equations $f(x)=0$}
+{Locating roots \textbullet{} Bisection \textbullet{} False position \textbullet{} Fixed-point iteration \textbullet{} Newton--Raphson \textbullet{} Secant}
+{\textbf{Built from:} LMS \textit{2-NONLINEAR EQUATIONS.pdf}, \textit{bisection.pdf}, \textit{fixed point iteration way2.pdf},
+\textit{Numerical\_Analysis\_Student\_Friendly.pdf} (all of it is Chapter~1), the whiteboard photos of 10~Nov (fixed-point iteration, ``Way~1/Way~2''),
+and the midterm exercise sheet (\textit{00\_Course\_Info}). Every number in the worked examples was re-computed; where the handouts differ
+in the last digit it is only rounding.}
+
+\tableofcontents
+
+\input{start_01}
+\input{simple_01}
+\vspace{-2pt}
+
+%======================================================================
+\section{The problem and how we measure accuracy}
+A \textbf{root} (or \textbf{zero}) of $f$ is a number $r$ with $f(r)=0$. For most equations
+(e.g.\ $e^x-1-2x=0$, $x\ln x-2=0$) there is no formula for $r$, so we build a sequence
+$x_0,x_1,x_2,\dots$ that converges to $r$ and stop when it is ``accurate enough''.
+
+\begin{center}\small
+\begin{tabular}{@{}p{4.6cm}p{5.2cm}p{5.6cm}@{}}
+\toprule
+\textbf{Non-computer} (locate the root) & \textbf{Bracketing} (need $[a,b]$) & \textbf{Open} (need 1--2 starting values)\\
+\midrule
+1. Graphical method & 1. Bisection & 1. Fixed-point iteration\\
+2. Analytical method (sign table) & 2. False position (regula falsi) & 2. Newton--Raphson\\
+ & & 3. Secant\\
+\bottomrule
+\end{tabular}
+\end{center}
+Bracketing methods \emph{always} converge (the root stays trapped in $[a,b]$); open methods are faster but \emph{may diverge}.
+
+\begin{defbox}[{error measures used in this course}]
+For an iterate $x_i$ and a tolerance (``accuracy'') $\varepsilon$:
+\begin{itemize}
+  \item \textbf{Absolute successive error:} $\abs{x_{i+1}-x_i}<\varepsilon$ \quad (bisection uses the interval width $\abs{b_i-a_i}$).
+  \item \textbf{Absolute residual error:} $\abs{f(x_i)}<\varepsilon$.
+\end{itemize}
+``Correct to $d$ decimal places'' means $\varepsilon=0.5\times10^{-d}$ (e.g.\ 2 d.p.\ $\Rightarrow \varepsilon=0.005$).
+The question always says which test to use (``check the convergence with absolute successive error'' / ``\dots residual error''); if it does not, state the one you use.
+\end{defbox}
+
+%======================================================================
+\section{Locating (separating) the roots}
+\textbf{Separating} the roots means splitting the domain into intervals that each contain exactly one root.
+Every computer method needs this first step (an interval $[a,b]$ or a starting value $x_0$).
+
+\subsection{Graphical method}
+\begin{itemize}
+  \item \textbf{Technique 1:} sketch $y=f(x)$ and read off where it crosses the $x$-axis.
+  \item \textbf{Technique 2:} write $f(x)=r(x)-s(x)=0 \iff r(x)=s(x)$ and sketch the two simpler curves; the $x$-coordinates of the
+  intersection points are the roots.
+\end{itemize}
+\begin{examplebox}[{graphical}]
+$x^3-3x-1=0 \iff x^3=3x+1$. Sketch $y=x^3$ and the line $y=3x+1$: they meet three times, so the roots lie in
+$(-2,-1)$, $(-1,0)$ and $(1,2)$. (Check: $f(-2)=-3$, $f(-1)=1$, $f(0)=-1$, $f(1)=-3$, $f(2)=1$.)
+The graphical method is not precise; it only gives rough intervals.
+\end{examplebox}
+
+\subsection{Analytical method (table of signs)}
+\begin{thmbox}[{Intermediate Value Theorem, Bolzano}]
+If $f$ is continuous on $[a,b]$ and $f(a)f(b)<0$, then there is at least one $r\in(a,b)$ with $f(r)=0$.
+If in addition $f$ is monotone on $[a,b]$ ($f'$ does not change sign), the root is unique.
+\end{thmbox}
+\begin{plainbox}
+One end below the axis, the other end above, no jumps: the curve must cross in between. If the curve only goes up (or only down) in that interval, it crosses exactly once. The two names are the names of the theorem; write one of them
+in the exam as your reason.
+\end{plainbox}
+\begin{methodbox}[{separating roots analytically}]
+\begin{enumerate}
+  \item Find the domain $D$ and the \textbf{critical values}: solve $f'(x)=0$.
+  \item Make a \textbf{table of signs} of $f(x)$ at: the critical values (or convenient numbers near them), the ends of the domain
+  ($\pm\infty$), and some integers in between.
+  \item Every interval where the sign changes contains exactly one root (between consecutive critical values $f$ is monotone).
+\end{enumerate}
+\end{methodbox}
+\begin{examplebox}[{$f(x)=2^x-5x-3$}]
+$f'(x)=2^x\ln2-5=0 \Rightarrow 2^x=\dfrac{5}{\ln 2}\Rightarrow x=\dfrac{\ln(5/\ln2)}{\ln2}\approx 2.85$ (only one critical value).
+\begin{center}
+\begin{tabular}{c|cccccccccc}
+$x$ & $-\infty$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $+\infty$\\\hline
+sign of $f$ & $+$ & $+$ & $+$ & $-$ & $-$ & $-$ & $-$ & $-$ & $+$ & $+$
+\end{tabular}
+\end{center}
+Two sign changes $\Rightarrow$ roots in $(-1,0)$ and $(4,5)$.
+\end{examplebox}
+\begin{examplebox}[{$f(x)=x^3+3x^2-3$}]
+$f'(x)=3x^2+6x=3x(x+2)=0\Rightarrow x=0,\ x=-2$.
+Signs: $f(-3)=-3<0$, $f(-2)=1>0$, $f(-1)=-1<0$, $f(0)=-3<0$, $f(1)=1>0$.
+Roots in $(-3,-2)$, $(-2,-1)$ and $(0,1)$.
+\end{examplebox}
+\begin{tipbox}
+In the exam ``locate the root(s)'' is usually worth marks on its own: show $f'(x)=0$, the sign table, and conclude
+``the positive root lies in $[a,b]$ since $f(a)f(b)<0$''. For an equation such as $e^x-1-2x=0$ note that $x=0$ is an exact root;
+the question then asks for the \emph{other} (positive) root.
+\end{tipbox}
+
+%======================================================================
+\section{Bisection method}
+\begin{methodbox}[{bisection (interval halving)}]
+Start with $[a,b]$, $f(a)f(b)<0$. Repeat:
+\begin{enumerate}
+  \item $c=\dfrac{a+b}{2}$.
+  \item If $f(a)f(c)<0$ the root is in $[a,c]$: set $b=c$.\quad If $f(a)f(c)>0$ the root is in $[c,b]$: set $a=c$.\quad If $f(c)=0$, $c$ is the root.
+  \item Stop when $\abs{b-a}<\varepsilon$ (interval width) and/or $\abs{f(c)}<\varepsilon$ (residual).
+\end{enumerate}
+\end{methodbox}
+
+\begin{thmbox}[{Bisection theorem}]
+If $f\in C[a,b]$, $f(a)f(b)<0$ and $c_i$ are the midpoints, then
+\[
+\abs{r-c_i}\le \frac{b-a}{2^{\,i+1}},\qquad i=0,1,2,\dots \qquad\text{so } c_i\to r .
+\]
+\textbf{Number of bisections} needed for accuracy $\delta$:
+\[
+N \;\ge\; \frac{\ln(b-a)-\ln\delta}{\ln 2}\qquad\text{(take the next integer).}
+\]
+\end{thmbox}
+\begin{plainbox}
+``$f\in C[a,b]$'' means: no jumps. $c_i$ is the middle number in round $i$ (counting from 0: the first middle is $c_0$). The formula says: the first middle is wrong by at most half of the interval, the next one by a quarter, and so on.
+``$c_i\to r$'' means: the middles get closer and closer to the root. $\delta$ (``delta'') is the allowed error, the same job as $\varepsilon$.
+\end{plainbox}
+\begin{examplebox}[{how many bisections?}]
+Interval $[2,7]$, required accuracy $\delta=5\times10^{-9}$:
+$\dfrac{\ln 5-\ln(5\times10^{-9})}{\ln2}=\dfrac{20.723}{0.6931}=29.897\Rightarrow N=30$ bisections.
+(Check: $5/2^{30}=4.66\times10^{-9}<5\times10^{-9}$.)
+\end{examplebox}
+
+\begin{examplebox}[{$f(x)=x^3+x^2-3x-3$, positive root, $\varepsilon=10^{-2}$}]
+\textbf{Locate:} $f'(x)=3x^2+2x-3=0\Rightarrow x=\frac{-2\pm\sqrt{40}}{6}\approx0.72,\ -1.38$.
+Signs: $f(-2)<0$, $f(-1.5)>0$, $f(0)<0$, $f(1)<0$, $f(2)>0$ $\Rightarrow$ roots in $(-2,-1.5)$, $(-1.5,0)$ and the positive root in $[1,2]$.
+
+\textbf{Iterate} (always keep this table layout):
+\begin{center}\small
+\begin{tabular}{c|ccc|cc|c|cc}
+round & $a$ & $c=\frac{a+b}{2}$ & $b$ & $f(a)$ & $f(c)$ & $f(a)f(c)$ & $\abs{b-a}$ & $\abs{f(c)}$\\\hline
+1 & 1 & 1.5 & 2 & $-4$ & $-1.875$ & $>0$ & 1 & 1.875\\
+2 & 1.5 & 1.75 & 2 & $-1.875$ & 0.171875 & $<0$ & 0.5 & 0.171875\\
+3 & 1.5 & 1.625 & 1.75 & $-1.875$ & $-0.943359$ & $>0$ & 0.25 & 0.943359\\
+4 & 1.625 & 1.6875 & 1.75 & $-0.943359$ & $-0.409424$ & $>0$ & 0.125 & 0.409424\\
+5 & 1.6875 & 1.71875 & 1.75 & $-0.409424$ & $-0.124786$ & $>0$ & 0.0625 & 0.124786\\
+6 & 1.71875 & 1.734375 & 1.75 & $-0.124786$ & 0.022030 & $<0$ & 0.03125 & 0.022030\\
+7 & 1.71875 & 1.726563 & 1.734375 & $-0.124786$ & $-0.051755$ & $>0$ & 0.015625 & 0.051755\\
+8 & 1.726563 & 1.730469 & 1.734375 & $-0.051755$ & $-0.014957$ & $>0$ & \textbf{0.007813} & 0.014957\\
+9 & 1.730469 & 1.732422 & 1.734375 & $-0.014957$ & $-0.003513$ & $>0$ & 0.003906 & \textbf{0.003513}
+\end{tabular}
+\end{center}
+Width test: $\abs{b-a}=0.0078<10^{-2}$ in round 8 $\Rightarrow x\approx \mathbf{1.730469}$.\quad
+Residual test: $\abs{f(c)}=0.0035<10^{-2}$ in round 9 $\Rightarrow x\approx\mathbf{1.732422}$.
+(Exact root $\sqrt3=1.7320508$, since $f(x)=(x+1)(x^2-3)$.)
+\end{examplebox}
+More fully-worked tables: \textit{bisection.pdf} ($f(x)=10-x^2$ on $[-2,5]$, 9 iterations $\to 3.1611$; and
+$f(x)=e^{-x}(3.2\sin x-0.5\cos x)$ on $[3,4]$ $\to 3.2968$).
+
+\begin{notebox}[{Advantages / disadvantages}]
+\textbf{+} Always converges (global method); simple; the error bound is known in advance.\\
+\textbf{--} Slow (linear, the error only halves each step); cannot find a root where the graph only \emph{touches} the axis
+(e.g.\ $f(x)=(x-1)^2$, no sign change); needs a bracket.
+\end{notebox}
+
+%======================================================================
+\section{False position method (regula falsi)}
+Replace $f$ on $[a,b]$ by the straight (secant) line through $(a,f(a))$ and $(b,f(b))$ and take its $x$-intercept:
+equating the two slopes $m=\dfrac{f(b)-f(a)}{b-a}=\dfrac{0-f(b)}{c-b}$ gives
+\[
+\boxed{\,c=b-\frac{f(b)\,(b-a)}{f(b)-f(a)}\,}\qquad\Big(\text{equivalently } c=a-\frac{f(a)\,(b-a)}{f(b)-f(a)}\Big).
+\]
+The bracket is updated exactly as in bisection ($f(a)f(c)<0\Rightarrow b=c$, otherwise $a=c$).
+\begin{methodbox}[{which endpoint stays fixed}]
+If the curve bends only one way on $[a,b]$ ($f''$ keeps its sign; ``convex'' = like a cup, ``concave'' = like a hat), one endpoint never moves (it is ``stationary''). It is the endpoint where $f$ has the \textbf{same sign as $f''$}:
+\begin{itemize}
+  \item $f(b)f''(x)>0$: $b$ is fixed, start from $x_0=a$:\quad $x_{i+1}=x_i-\dfrac{f(x_i)(b-x_i)}{f(b)-f(x_i)}$.
+  \item $f(a)f''(x)>0$: $a$ is fixed, start from $x_0=b$:\quad $x_{i+1}=x_i-\dfrac{f(x_i)(x_i-a)}{f(x_i)-f(a)}$.
+\end{itemize}
+\end{methodbox}
+\begin{examplebox}[{$\sqrt5$ to 3 decimal places ($\varepsilon=0.5\times10^{-3}$)}]
+$x=\sqrt5\iff f(x)=x^2-5=0$; signs give the root in $[2,3]$. $f''=2>0$ and $f(3)=4>0\Rightarrow b=3$ is fixed, $x_0=a=2$.
+\begin{center}\small
+\begin{tabular}{c|cccc}
+$i$ & $x_i$ & $f(x_i)$ & $\abs{f(x_i)}$ & $\abs{x_i-x_{i-1}}$\\\hline
+0 & 2 & $-1$ & 1 & --\\
+1 & 2.2 & $-0.16$ & 0.16 & 0.2\\
+2 & 2.230769 & $-0.023669$ & 0.023669 & 0.030769\\
+3 & 2.235294 & $-0.003460$ & 0.003460 & 0.004525\\
+4 & 2.235955 & $-0.000505$ & \textbf{0.000505} & 0.000661\\
+5 & 2.236052 & $-0.000074$ & 0.000074 & 0.000097
+\end{tabular}
+\end{center}
+$\sqrt5\approx \mathbf{2.2360}$ (true value $2.2360680$).
+\end{examplebox}
+\begin{tipbox}[{Comparing bisection and false position (LMS Exercises 1--4)}]
+Start both from the \emph{same} interval and use the \emph{same} stopping test. Use $\abs{f(c)}<\varepsilon$: the width test
+$\abs{b-a}<\varepsilon$ is useless for false position, because one endpoint stays fixed and the width never goes to $0$
+(infinite loop). Typically false position needs fewer iterations.
+\end{tipbox}
+
+%======================================================================
+\section{Fixed-point iteration}
+Rewrite $f(x)=0$ as $x=g(x)$ and iterate
+\[
+x_{i+1}=g(x_i),\qquad i=0,1,2,\dots
+\]
+A \textbf{fixed point} of $g$ is a $p$ with $g(p)=p$; geometrically it is the intersection of $y=g(x)$ with $y=x$.
+
+\begin{thmbox}[{fixed-point theorem}]
+Let $g$ be continuously differentiable on $I=[a,b]$ with
+\begin{enumerate}
+\item $g(x)\in I$ for all $x\in I$ \;(``$g$ maps $I$ into itself''), and
+\item $\abs{g'(x)}\le K<1$ for all $x\in I$.
+\end{enumerate}
+Then $g$ has a unique fixed point $p\in I$, and for \emph{every} $x_0\in I$ the sequence $x_{i+1}=g(x_i)$ converges to $p$, with
+$\abs{x_i-p}\le K^i\abs{x_0-p}$ and $\abs{x_i-p}\le \dfrac{K}{1-K}\abs{x_i-x_{i-1}}$.
+If $\abs{g'(p)}>1$ the iteration diverges from $p$.
+\end{thmbox}
+\begin{plainbox}
+Two things to check before you start. \textbf{(1)} If you put a number from $[a,b]$ into $g$, the result is still in $[a,b]$, so you cannot fall out. \textbf{(2)} The size of $g'$ is smaller than $1$ everywhere in $[a,b]$,
+so the distance to the root shrinks every round ($K$ is the biggest size of $g'$). In the exam you show number (2): calculate $g'$ at both ends and write ``$\abs{g'(x)}<1$, so it converges''.
+\end{plainbox}
+Convergence is \textbf{linear}: each step multiplies the error by about $\abs{g'(p)}$, so the smaller $\abs{g'}$ the faster.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5.6cm,axis lines=middle,xmin=0.9,xmax=2.05,ymin=0.9,ymax=2.05,xtick=\empty,ytick=\empty,
+  xlabel={$x$},ylabel={$y$},title={\small convergent: $0<g'(x)<1$ (staircase)},clip=false]
+\addplot[domain=0.9:2.05,thick,c-def]{ln(1+2*x)} node[pos=0.95,above left]{\small $y=g(x)$};
+\addplot[domain=0.9:2.05,gray]{x} node[pos=0.95,below right]{\small $y=x$};
+\draw[c-ex,thick,-{Stealth[length=2mm]}] (axis cs:1.95,0.9) -- (axis cs:1.95,{ln(1+2*1.95)}) -- (axis cs:{ln(1+2*1.95)},{ln(1+2*1.95)})
+ -- (axis cs:{ln(1+2*1.95)},{ln(1+2*ln(1+2*1.95))}) -- (axis cs:{ln(1+2*ln(1+2*1.95))},{ln(1+2*ln(1+2*1.95))});
+\node[below] at (axis cs:1.95,0.9) {\small $x_0$};
+\end{axis}
+\end{tikzpicture}
+\hspace{4mm}
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5.6cm,axis lines=middle,xmin=0.9,xmax=2.05,ymin=0.9,ymax=2.05,xtick=\empty,ytick=\empty,
+  xlabel={$x$},ylabel={$y$},title={\small divergent: $g'(x)>1$},clip=false]
+\addplot[domain=0.9:1.62,thick,c-tip]{(exp(x)-1)/2} node[pos=0.9,left]{\small $y=\frac{e^x-1}{2}$};
+\addplot[domain=0.9:2.05,gray]{x};
+\draw[c-ex,thick,-{Stealth[length=2mm]}] (axis cs:1.35,0.9) -- (axis cs:1.35,{(exp(1.35)-1)/2}) -- (axis cs:{(exp(1.35)-1)/2},{(exp(1.35)-1)/2})
+ -- (axis cs:{(exp(1.35)-1)/2},{(exp((exp(1.35)-1)/2)-1)/2});
+\node[below] at (axis cs:1.35,0.9) {\small $x_0$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Two ways to build $g$ (as taught on 10 Nov)}
+\begin{methodbox}[{Way 1: rearrange $f(x)=0$ into $x=g(x)$}]
+Try algebraic rearrangements of $f(x)=0$ until one satisfies $\abs{g'(x)}\le 1$ (strictly $<1$) for all $x\in[a,b]$; then iterate $x_{i+1}=g(x_i)$.
+\end{methodbox}
+\begin{methodbox}[{Way 2: $g(x)=x\mp f(x)/M$ (always works when $f'$ keeps one sign)}]
+Let $M=\max_{x\in[a,b]}\abs{f'(x)}$ (if $f'$ is monotone, $M=\max\{\abs{f'(a)},\abs{f'(b)}\}$). Then
+\[
+x_{i+1}=x_i-\frac{f(x_i)}{M}\ \ \text{if } f'(a),f'(b)>0,\qquad\qquad
+x_{i+1}=x_i+\frac{f(x_i)}{M}\ \ \text{if } f'(a),f'(b)<0 .
+\]
+Why it converges: $g'(x)=1-f'(x)/M\in[0,1)$ when $0<f'\le M$.
+\end{methodbox}
+
+\begin{examplebox}[{class example: positive root of $e^x-1-2x=0$, $\varepsilon=5\times10^{-2}$}]
+\textbf{Locate.} $f'(x)=e^x-2=0\Rightarrow x=\ln2\approx0.69$ (critical value). Signs: $f(0)=0$ ($x=0$ is one exact root),
+$f(0.5)<0$, $f(1)<0$, $f(2)>0$, $f(3)>0$ $\Rightarrow$ the positive root is in $[1,2]=[a,b]$.
+
+\textbf{Choose $g$ (Way 1).}
+\begin{itemize}
+  \item $e^x-1=2x\Rightarrow g(x)=\dfrac{e^x-1}{2}$: $\abs{g'(x)}=\dfrac{e^x}{2}\ge\dfrac e2>1$ on $[1,2]$ \;\textcolor{c-tip}{$\times$ diverges}.
+  \item $e^x=1+2x\Rightarrow \ln e^x=\ln(1+2x)\Rightarrow g(x)=\ln(1+2x)$: $\abs{g'(x)}=\dfrac{2}{1+2x}\le\dfrac23<1$ on $[1,2]$ \;\textcolor{c-meth}{$\checkmark$}.
+\end{itemize}
+\textbf{Iterate} $x_{i+1}=\ln(1+2x_i)$ from $x_0=1.5\in[1,2]$:
+\begin{center}\small
+\begin{tabular}{c|cccc}
+$i$ & $x_i$ & $f(x_i)$ & successive error $\abs{x_i-x_{i-1}}$ & residual $\abs{f(x_i)}$\\\hline
+0 & 1.5 & 0.48169 & -- & --\\
+1 & 1.38629 & 0.22741 & 0.11371 & 0.22741\\
+2 & 1.32776 & 0.11707 & 0.05853 & 0.11707\\
+3 & 1.29624 & 0.06304 & \textbf{0.03152} & 0.06304\\
+4 & 1.27884 & 0.03479 & 0.01740 & \textbf{0.03479}\\
+5 & 1.26911 & 0.01946 & \textbf{0.00973} & 0.01946\\
+6 & 1.26362 & 0.01097 & 0.00549 & 0.01097\\
+7 & 1.26052 & 0.00621 & 0.00311 & \textbf{0.00621}
+\end{tabular}
+\end{center}
+With $\varepsilon=0.05$ and the successive error: $\abs{x_3-x_2}=0.0315<0.05\Rightarrow$ stop, root $\approx\mathbf{1.29624}$
+(the board shows 1.29629, a rounding difference). With the residual test one more step is needed, since $\abs{f(x_3)}=0.063>0.05$:
+$x_4=1.27884$.\\
+The LMS version asks for $\varepsilon=10^{-2}$: successive error $\Rightarrow x_5\approx1.2691$; residual $\Rightarrow x_7\approx 1.2605$.
+(True root $1.256431$. Slow, because $g'(p)\approx0.57$.)
+\end{examplebox}
+
+\begin{examplebox}[{which rearrangement converges? $f(x)=x^2-2x-1$, positive root}]
+Signs: $f(2)=-1<0$, $f(3)=2>0\Rightarrow$ root in $[2,3]$. Write $f=r-h$ with $r(x)=x^2$, $h(x)=2x+1$.
+\begin{itemize}
+  \item $x_{i+1}=\dfrac{x_i^2-1}{2}$: $g'(x)=x\ge2$ on $[2,3]$ \;\textcolor{c-tip}{$\times$ does not converge}.
+  \item $x_{i+1}=\sqrt{2x_i+1}$: $g'(x)=\dfrac{1}{\sqrt{2x+1}}\le\dfrac1{\sqrt5}<1$ on $[2,3]$ \;\textcolor{c-meth}{$\checkmark$}.
+\end{itemize}
+From $x_0=2.5$: $x_1=2.44949$, $x_2=2.42878$, $x_3=2.42024$; $\abs{x_3-x_2}=8.54\times10^{-3}$, $\abs{f(x_3)}=0.01708$. (True root $1+\sqrt2=2.414214$.)
+\end{examplebox}
+
+\begin{examplebox}[{class example, Way 2: $f(x)=x^2-2x-1$, positive root, 3 steps}]
+$f'(x)=2x-2=0\Rightarrow$ critical value $x=1$; sign table $\Rightarrow$ root in $[2,3]$.
+$f'(2)=2>0$, $f'(3)=4>0\Rightarrow x_{i+1}=x_i-\dfrac{f(x_i)}{M}$ with $M=\max\{2,4\}=4$. Select $x_0=2.5$:
+\begin{align*}
+x_1&=2.5-\tfrac{f(2.5)}4=2.4375, & x_2&=2.4375-\tfrac{f(2.4375)}{4}=2.420898,\\
+x_3&=2.420898-\tfrac{f(2.420898)}{4}=\mathbf{2.416160},
+\end{align*}
+error $\abs{x_3-x_2}\approx4.738\times10^{-3}$.
+\end{examplebox}
+
+\begin{examplebox}[{LMS handout, Way 2: $5x^3-20x+3=0$ on $[0,1]$, $\varepsilon=10^{-3}$}]
+$f'(x)=15x^2-20<0$ on $[0,1]$ ($f'(0)=-20$, $f'(1)=-5$), so $f$ is decreasing and $M=20$:
+$x_{i+1}=x_i+\dfrac{f(x_i)}{20}$. From $x_0=0$: $x_1=0+\frac{3}{20}=0.15$, $x_2=0.15+\frac{f(0.15)}{20}=0.15+\frac{0.016875}{20}=\mathbf{0.15084375}$;
+$\abs{x_2-x_1}=8.4\times10^{-4}<10^{-3}$, stop.
+\end{examplebox}
+
+%======================================================================
+\section{Newton--Raphson method}
+\textbf{Derivation (Taylor):} $f(x_{i+1})=f(x_i)+f'(x_i)(x_{i+1}-x_i)+\dots$; set $f(x_{i+1})=0$ and drop the higher terms.
+\textbf{Geometrically:} $x_{i+1}$ is where the tangent line at $(x_i,f(x_i))$ crosses the $x$-axis, since $f'(x_i)=\dfrac{f(x_i)-0}{x_i-x_{i+1}}$.
+\[
+\boxed{\,x_{i+1}=x_i-\frac{f(x_i)}{f'(x_i)}\,}\qquad i=0,1,2,\dots
+\]
+\begin{methodbox}[{using Newton's method}]
+\begin{enumerate}
+\item Locate the root in $[a,b]$.
+\item \textbf{Starting point:} take the endpoint where $f$ and $f''$ have the \textbf{same sign}: if $f(b)f''(b)>0$ then $x_0=b$; if $f(a)f''(a)>0$ then $x_0=a$.
+\item Convergence condition (Newton is fixed-point iteration with $g(x)=x-f/f'$):
+$\abs{g'(x)}=\abs{\dfrac{f(x)f''(x)}{[f'(x)]^2}}<1$ on the interval.
+\item Iterate and tabulate $x_i$, $f(x_i)$, $\abs{x_{i+1}-x_i}$, $\abs{f(x_i)}$ until the requested test is met.
+\end{enumerate}
+\end{methodbox}
+\begin{plainbox}[Where do I start? ($f\cdot f''>0$)]
+Calculate $f$ and $f''$ at both ends of $[a,b]$. Start at the end where they have the \textbf{same sign} (both $+$ or both $-$). From that side the tangent line always leads you towards the root and never past it.
+Example: $f=x^2-2$ on $[1,2]$: $f''=2$ is positive, $f(1)=-1$ is negative, $f(2)=2$ is positive. So start at $x_0=2$.
+\end{plainbox}
+Convergence is \textbf{quadratic} near a simple root (the number of correct digits roughly doubles each step), but Newton needs $f'$,
+may fail if $f'(x_i)\approx0$, and may diverge from a poor $x_0$. At a multiple root it is only linear.
+
+\begin{examplebox}[{the $n$-th root of $C$: $\sqrt[3]{161}$}]
+For $f(x)=x^n-C$: $x_{i+1}=x_i-\dfrac{x_i^n-C}{n x_i^{n-1}}=\dfrac1n\Big[(n-1)x_i+\dfrac{C}{x_i^{\,n-1}}\Big]$.
+For $\sqrt[3]{161}$ ($n=3$, $C=161$): $5^3=125<161<216=6^3$, so the root is in $[5,6]$; $f(6)=55>0$ and $f''(6)=36>0\Rightarrow x_0=6$.
+\begin{center}\small
+\begin{tabular}{c|cccc}
+$i$ & $x_i$ & $f(x_i)$ & $\abs{x_i-x_{i-1}}$ & $\abs{f(x_i)}$\\\hline
+0 & 6 & 55 & -- & 55\\
+1 & 5.490741 & 4.536 & 0.509259 & 4.536\\
+2 & 5.440587 & 0.04131 & 0.050154 & 0.04131\\
+3 & 5.440122 & $3.5\times10^{-6}$ & 0.000465 & $3.5\times10^{-6}$
+\end{tabular}
+\end{center}
+$\sqrt[3]{161}\approx\mathbf{5.44012}$ after 3 iterations.
+\end{examplebox}
+
+\begin{examplebox}[{upper root of $x^3-7x+3=0$, $\varepsilon=10^{-2}$}]
+$f'(x)=3x^2-7=0\Rightarrow x\approx\pm1.5275$. Signs: roots in $(-3,-2)$, $(0,1)$, $(2,3)$; the upper root is in $[2,3]$.
+$f(3)=9>0$, $f''(3)=18>0\Rightarrow x_0=3$. Iteration $x_{i+1}=x_i-\dfrac{x_i^3-7x_i+3}{3x_i^2-7}$:
+\begin{center}\small
+\begin{tabular}{c|cccc}
+$i$ & $x_i$ & $f(x_i)$ & $\abs{x_i-x_{i-1}}$ & $\abs{f(x_i)}$\\\hline
+0 & 3 & 9 & -- & 9\\
+1 & 2.55 & 1.731375 & 0.45 & 1.731375\\
+2 & 2.411573 & 0.143937 & 0.138427 & 0.143937\\
+3 & 2.397795 & 0.001371 & 0.013778 & \textbf{0.001371}\\
+4 & 2.397662 & $1.3\times10^{-7}$ & \textbf{0.000134} & $1.3\times10^{-7}$
+\end{tabular}
+\end{center}
+Residual test: stop at $x_3=\mathbf{2.397795}$. Successive test: $\abs{x_3-x_2}=0.0138>0.01$, one more step $\Rightarrow x_4=2.397662$.
+\end{examplebox}
+
+%======================================================================
+\section{Secant method}
+When $f'$ is unavailable or expensive, replace it in Newton's formula by the slope of the secant through the last two points,
+$f'(x_i)\approx\dfrac{f(x_i)-f(x_{i-1})}{x_i-x_{i-1}}$:
+\[
+\boxed{\,x_{i+1}=x_i-\frac{f(x_i)\,(x_i-x_{i-1})}{f(x_i)-f(x_{i-1})}\,}
+\]
+Same form as false position, but \textbf{no sign test and no bracketing}: always use the two most recent points.
+Needs two starting values; may diverge. Its speed is between bisection and Newton (``order $\approx1.618$'': order $1$ means slow and steady, order $2$ means the number of correct digits doubles).
+
+\begin{examplebox}[{common point of $f_1(x)=x^3$ and $f_2(x)=x-3$; 3 iterations}]
+Solve $f(x)=x^3-x+3=0$. Root in $[-2,-1]$ ($f(-2)=-3$, $f(-1)=3$). Take $x_0=-1.8$, $x_1=-1.2$:
+\begin{center}\small
+\begin{tabular}{c|ccc}
+$i$ & $x_{i+1}$ & $f(x_{i+1})$ & $\abs{x_{i+1}-x_i}$\\\hline
+1 & $x_2=-1.623288$ & 0.345823 & 0.423288\\
+2 & $x_3=-1.692135$ & $-0.152993$ & 0.068848\\
+3 & $x_4=-1.671019$ & 0.005026 & 0.021116
+\end{tabular}
+\end{center}
+After 3 iterations $x\approx\mathbf{-1.67102}$ with residual $\abs{f}\approx5.0\times10^{-3}$ (the LMS table, which carries rounded values, gives $-1.67095$).
+\end{examplebox}
+
+%======================================================================
+\section{Comparing the methods}
+\begin{center}\small
+\begin{tabular}{@{}p{2.6cm}p{2.6cm}p{2.3cm}p{7.6cm}@{}}
+\toprule
+\textbf{Method} & \textbf{Needs} & \textbf{Order} & \textbf{Remarks}\\\midrule
+Bisection & $[a,b]$, $f(a)f(b)<0$ & linear ($\tfrac12$) & always converges; slow; error bound known in advance\\
+False position & $[a,b]$, $f(a)f(b)<0$ & linear & usually faster than bisection; one end can stay fixed; use $\abs{f(c)}$ test\\
+Fixed point & $x_0$, a good $g$ & linear ($\abs{g'(p)}$) & converges only if $\abs{g'}<1$; choice of $g$ is crucial\\
+Newton & $x_0$, $f'$ & quadratic & fastest; needs derivative; choose $x_0$ with $f(x_0)f''(x_0)>0$\\
+Secant & $x_0,x_1$ & $\approx1.618$ & no derivative; not bracketing, may diverge\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tipbox}[{A complete exam answer, step by step}]
+\begin{enumerate}
+\item \textbf{Locate:} critical values, sign table, ``root in $[a,b]$ because $f(a)f(b)<0$''.
+\item \textbf{Set up:} bisection/false position: state the formula; fixed point: give $g$ and \emph{show} $\abs{g'(x)}<1$ on $[a,b]$;
+Newton: give the iteration formula and justify $x_0$ by $f(x_0)f''(x_0)>0$.
+\item \textbf{Iterate in a table} with the error column requested (successive or residual).
+\item \textbf{Stop and conclude:} ``since $\abs{x_{i}-x_{i-1}}=\dots<\varepsilon$, the approximate root is $x\approx\dots$''.
+\end{enumerate}
+Keep 5--6 decimals during the computation; use radians for trigonometric functions.
+\end{tipbox}
+
+%======================================================================
+\section{Practice: midterm exercise sheet (Exercises 1--7) with answers}
+These come from \textit{MT Exercises for Math373 2026-27 Fall.pdf} (folder \textit{00\_Course\_Info}). Answers computed to 6 decimals.
+\begin{enumerate}[leftmargin=*,label=\textbf{Ex \arabic*.}]
+\item \textbf{Secant}, $f(x)=xe^x-2$ on $[0.85,0.90]$, $\varepsilon\le0.008$ (successive). $x_0=0.85$, $x_1=0.90$:
+$x_2=0.852512$ ($\abs{x_2-x_1}=0.047$), $x_3=0.852602$ ($\abs{x_3-x_2}=9\times10^{-5}<0.008$) $\Rightarrow r\approx\mathbf{0.8526}$.
+\item $f(x)=xe^{-x}+x^3+1$. (a) $f'(x)=e^{-x}(1-x)+3x^2>0$ for $x<1$ $\Rightarrow$ one root; $f(-1)=-2.718$, $f(0)=1\Rightarrow r\in[-1,0]$.
+(b) Bisection on $[-1,0]$: $c_1=-0.5$, $c_2=-0.75$, $c_3=-0.625$, $c_4=\mathbf{-0.5625}$.
+(c) False position: $f(-1)f''(-1)>0\Rightarrow a=-1$ fixed, $x_0=0$: $-0.268941$, $-0.406249$, $-0.469326$, $\mathbf{-0.496413}$.
+(d) True root $-0.515446$: false position (error $0.019$) beat bisection (error $0.047$) after 4 steps.
+\item \textbf{Newton} for the same $f$, $\varepsilon\le0.005$: $x_0=-1$ ($f(-1)f''(-1)>0$): $-0.677798$, $-0.539772$, $-0.516077$, $-0.515446$;
+$\abs{x_4-x_3}=6.3\times10^{-4}<0.005$ $\Rightarrow r\approx\mathbf{-0.515446}$.
+\item $f(x)=10e^{-x/2}(\cos6x+\sin8x)$: $f(0.30)=3.86>0$, $f(0.35)=-1.43<0\Rightarrow$ smallest positive root in $[0.30,0.35]$;
+Newton from $x_0=0.35$: $x_1=0.336553$ with $\abs{f(x_1)}=4.9\times10^{-3}<0.005\Rightarrow r\approx\mathbf{0.3366}$.
+\item \textbf{Fixed point} for $xe^{-x}+x^3+1=0$. The ``obvious'' $x=\sqrt[3]{-1-xe^{-x}}$ has $\abs{g'(r)}\approx3.2>1$ and diverges.
+Use $x\,(e^{-x}+x^2)=-1\Rightarrow g(x)=\dfrac{-1}{e^{-x}+x^2}$, $\abs{g'(r)}\approx0.72<1$. From $x_0=-0.5$:
+$-0.526670,\,-0.507443,\,-0.521231,\,-0.511305,\,-0.518431,\,-0.513305,\,-0.516987$; $\abs{x_7-x_6}=0.0037<0.005\Rightarrow r\approx\mathbf{-0.5170}$
+(slow, oscillating convergence because $g'<0$).
+\item (a) $\sqrt[3]{25}$: $f=x^3-25$, $x_0=3$: $2.925926$ ($\abs f=0.049$), $2.924019$ ($\abs f=3.2\times10^{-5}<0.005$) $\Rightarrow\mathbf{2.9240}$.
+(b) $\sqrt[4]{100}$: $f=x^4-100$, $x_0=4$: $3.390625,\ 3.184327,\ 3.162506$ ($\abs f=0.029$), $3.162278$ ($\abs f=3\times10^{-6}$) $\Rightarrow\mathbf{3.1623}$.
+\item Roots to check your answers: (i) $\sin x-\ln x$ on $[2,3]$: $r=2.219107$. (ii) $\cos x-\sqrt x$ on $[0,1]$: $r=0.641714$.
+(iii) $e^x-x^2+3x-2$: \emph{no} sign change on $[1,2]$ ($f(1)=2.72$, $f(2)=7.39$); the root is in $[0,1]$: $r=0.257530$.
+\end{enumerate}
+The LMS slides end with six more practice questions (Q-1 to Q-6), and the Student Friendly PDF solves past exam questions fully
+(pp.~68--111: fixed point for $xe^x-0.3=0$ on $[0.1,0.9]$, Newton for $x\ln x-2=0$ on $[1.5,2.5]$, $\sqrt3$ by Newton, \dots).
+
+%======================================================================
+\section{MATLAB}
+\begin{matlabcode}[{bisection and Newton in a few lines}]
+f  = @(x) x.^3 + x.^2 - 3*x - 3;      % use .^ so f works on vectors
+a = 1; b = 2; tol = 1e-2;
+while abs(b - a) >= tol
+    c = (a + b)/2;
+    if f(a)*f(c) < 0, b = c; else, a = c; end
+end
+c = (a + b)/2
+
+df = @(x) 3*x.^2 + 2*x - 3;           % Newton
+x = 2;
+for i = 1:20
+    xnew = x - f(x)/df(x);
+    if abs(xnew - x) < 1e-6, break, end
+    x = xnew;
+end
+xnew
+fzero(f, [1 2])                       % built-in check
+fplot(f, [-3 3]), grid on             % graphical location of roots
+\end{matlabcode}
+
+%======================================================================
+\subsection{The lab files (folder \textit{MATLAB})}
+Type the function into \texttt{fnx.m} (bisection, false position, secant) or \texttt{fny.m} (fixed point, Newton; here you must also type
+the derivative \texttt{dy}). Then call:
+\begin{center}\small
+\begin{tabular}{@{}lp{11.3cm}@{}}
+call & what it does and when it stops\\\hline
+\texttt{bisec(a,b)} & table of $a_k,c_k,b_k,f(c_k),\abs{b_k-a_k}$; stops when $b-a<10^{-5}$\\
+\texttt{falsepos(a,b)} & table of $a_k,c_k,b_k,f(c_k)$; see the warning below\\
+\texttt{fixedpoint(p0,a,b)} & this is \textbf{Way 2} from class: $x_{i+1}=x_i\mp f(x_i)/M$ with $M=\max\{\abs{f'(a)},\abs{f'(b)}\}$; stops when the
+successive error is $<0.01$\\
+\texttt{newton(p0)} & Newton; stops when the relative error and $\abs{f}$ are both $<0.1$ (very loose)\\
+\texttt{secant(p0,p1)} & secant; stops at about $10^{-7}$
+\end{tabular}
+\end{center}
+Tested on the examples above: \texttt{fixedpoint(2.5,2,3)} for $x^2-2x-1$ gives $2.416160$, and \texttt{newton(3)} for $x^3-7x+3$ gives $2.397795$.
+\begin{notebox}[{do not copy the last line blindly}]
+\begin{itemize}
+\item The tolerances are fixed inside the files. If the question gives another $\varepsilon$, read the answer from the \emph{table} (or change
+\texttt{Delta}, \texttt{Epsilon}, \texttt{Tol} in the file). Example: for $\sqrt[3]{120}$ with $\varepsilon=0.05$, \texttt{newton(5)} already stops at
+$4.933333$, but the successive error there is $0.0667>0.05$, so one more step is needed.
+\item \texttt{falsepos} measures the distance from $c$ to the endpoint $b$, not between two iterates. If $b$ is the fixed end, it runs far too long
+(20 rows for $\sqrt5$). Use the $f(c_k)$ column.
+\item \texttt{fixedpoint} does not check that $f'$ has one sign on $[a,b]$; check it yourself.
+\end{itemize}
+\end{notebox}
+
+\section{Past MATH373 exam questions, solved}
+\begin{enumerate}
+\item \textbf{Midterm, Fall 2021--22, Q1:} fixed point for $xe^x-0.3=0$ on $[0.1,0.9]$, successive error $\le5\times10^{-3}$. $g(x)=0.3e^{-x}$, $\abs{g'}=0.3e^{-x}<1$. From $x_0=0.5$:
+$0.181959$, $0.250091$, $0.233619$, $\mathbf{0.237499}$ (errors $0.318$, $0.068$, $0.0165$, $0.0039$), stop. Root $0.236755$. (The paper also prints $10^{-4}$; that would need $x_7=0.236745$.)
+\item \textbf{Online midterm (undated), Q1:} $\sqrt[3]{65}$ by Newton, $\varepsilon\le0.001$. $f=x^3-65$, $x_0=4$: $x_1=4.020833$ (error $0.0208$), $x_2=\mathbf{4.020726}$ (error $1.1\times10^{-4}$).
+\item \textbf{Online midterm (undated), Q4:} $f(x)=x\sin x-1$. (a) $f(0)=-1$, $f(1)=-0.159$, $f(2)=0.819$, $f(3)=-0.577$: roots in $[1,2]$ and $[2,3]$ ($f$ is even, so also in $[-2,-1]$ and $[-3,-2]$).
+(b) Bisection on $[1,2]$: $c=1.5,\ 1.25,\ 1.125,\ \mathbf{1.0625}$, where the error is at most $\frac{2-1}{2^4}=0.0625<0.1$. (Root $1.114157$.)
+\item \textbf{Midterm 1 make-up, Fall 2008, Q1:} lowest root of $\sin x+x^2-9x+14=0$ by Newton, $\varepsilon=10^{-2}$. $f(2)=0.909$, $f(3)=-3.859$: root in $[2,3]$. $f''=2-\sin x>0$ and $f(2)>0$, so $x_0=2$:
+$2.167886$ (error $0.168$), $\mathbf{2.170896}$ (error $0.0030$).
+\item \textbf{Exercises for the midterm, Q1:} $x-e^{x/4}=0$, root in $[1,2]$, successive error $10^{-2}$. $g=4\ln x$ has $g'=\frac4x>1$: no. $g=e^{x/4}$ has $g'=\frac14e^{x/4}<1$: yes.
+From $x_0=1.5$: $1.454991$, $1.438711$, $\mathbf{1.432868}$ (error $0.0058$).
+\item \textbf{Lab Quizzes 1-A and 1-B, Q1}, with the lab files (they reproduce the official answers):
+\begin{center}\small
+\begin{tabular}{l|c|c}
+$f(x)$ & \texttt{secant} & \texttt{bisec}\\\hline
+$\cos x-4x+2$ & \texttt{secant(0,1)}: $0.6924250315$, 5 iterations & \texttt{bisec(0,1.5)}: $0.6924304962$, 17\\
+$\sin x-3x+6$ & \texttt{secant(2,3)}: $2.25773116$, 5 & \texttt{bisec(1,3)}: $2.2577285767$, 17
+\end{tabular}
+\end{center}
+The tables start at $k=0$, so 5 or 6, and 17 or 18, were both accepted. ``Best method'': secant, fewer iterations.
+\item \textbf{Lab sheet 1} ($(a,b)=(0,2)$, $(p_0,p_1)=(1.1,5)$, $p=0.5$; parts (c) and (d) are blank on the sheet):
+\begin{center}\small
+\begin{tabular}{l|c|c|c|c|c}
+$f(x)$ & \texttt{secant} & \texttt{newton} & \texttt{bisec} & \texttt{falsepos} & \texttt{fixedpoint}\\\hline
+(a) $\sin x-6x+3$ & 0.593164644 & 0.5931646539 & 0.5931625366 & 0.593164644 & 0.5924664565\\
+(b) $\cos x-2x+3$ & 1.523592933 & 1.523592933 & 1.523597717 & 1.523592933 & 1.523560584\\
+(c) $2\cos x-x+1$ & 1.379757618 & 1.379757622 & 1.379753113 & 1.379757618 & 1.379570878\\
+(d) $2\sin x-2x+2$ & 1.934563211 & 1.934823225 & 1.934562683 & 1.934563211 & see below
+\end{tabular}
+\end{center}
+In (d), \texttt{fixedpoint(0.5,0,2)} prints ``$0.5$'', which is \textbf{wrong} ($f(0.5)=1.96$): $f'=2\cos x-2$ is $0$ at $x=0$, so Way 2 is not allowed on $[0,2]$.
+Use $[1,2]$: \texttt{fixedpoint(1.5,1,2)} $\to1.934302$.
+\end{enumerate}
+
+\section{Extra practice: older EMU papers (Math252)}
+\begin{enumerate}
+\item \textbf{Final, Fall 2018--19, Q2:} $\sqrt[3]{120}$ by Newton, successive error $\le0.05$. $f=x^3-120$, root in $[4,5]$,
+$f(5)f''(5)>0\Rightarrow x_0=5$: $x_1=4.933333$ (error $0.0667$), $x_2=\mathbf{4.932424}$ (error $0.0009$).
+\item \textbf{Quiz 2, Spring 2018--19, Q1:} $\sqrt[3]{72}$ by Newton, successive error $\le0.05$. $x_0=5$: $x_1=4.293333$, $x_2=4.164255$,
+$x_3=\mathbf{4.160172}$ (errors $0.7067$, $0.1291$, $0.0041$).
+\end{enumerate}
+
+\section{Calculator steps}
+\input{calc_01}
+
+\section{Formula sheet}
+\begin{formulabox}
+\small
+\begin{tabular}{@{}ll@{}}
+Bisection & $c=\frac{a+b}{2}$,\quad $\abs{r-c_i}\le\frac{b-a}{2^{i+1}}$,\quad $N\ge\frac{\ln(b-a)-\ln\delta}{\ln2}$\\[4pt]
+False position & $c=b-\dfrac{f(b)(b-a)}{f(b)-f(a)}$;\ fixed end: where $f\cdot f''>0$\\[6pt]
+Fixed point & $x_{i+1}=g(x_i)$, need $\abs{g'(x)}<1$ on $[a,b]$;\ Way 2: $x_{i+1}=x_i\mp\dfrac{f(x_i)}{M}$, $M=\max\abs{f'}$\\[6pt]
+Newton & $x_{i+1}=x_i-\dfrac{f(x_i)}{f'(x_i)}$;\ $x_0$ with $f(x_0)f''(x_0)>0$;\ $\abs{\dfrac{ff''}{(f')^2}}<1$\\[6pt]
+$n$-th root of $C$ & $x_{i+1}=\frac1n\big[(n-1)x_i+C/x_i^{\,n-1}\big]$\\[4pt]
+Secant & $x_{i+1}=x_i-\dfrac{f(x_i)(x_i-x_{i-1})}{f(x_i)-f(x_{i-1})}$\\[6pt]
+Errors & successive $\abs{x_{i+1}-x_i}$,\quad residual $\abs{f(x_i)}$,\quad $d$ d.p.\ $\Rightarrow\varepsilon=0.5\times10^{-d}$
+\end{tabular}
+\end{formulabox}
+
+\section*{Where to read more (files in this folder)}
+\begin{itemize}
+\item \textit{MATLAB/}: the lab's own M-files (from the Math252 course archive).
+\item \textit{00\_Course\_Info/Past\_Exams/} and \textit{Exercises\_and\_Lab\_Practice/} (in the main folder): the papers behind the past exam section.
+\item \textit{00\_Course\_Info/Math252\_Practice/} (in the main folder): the older papers used in the extra practice section.
+\item \textit{LMS\_Materials/2-NONLINEAR EQUATIONS.pdf} -- the lecture slides (pp.\,1--5 locating roots, 7--12 bisection, 13--16 false position,
+16--22 fixed point, 23--26 Newton, 27--28 secant, 29 exercises).
+\item \textit{LMS\_Materials/Numerical\_Analysis\_Student\_Friendly.pdf} -- the same chapter typeset with every step written out;
+pp.\,68--111 are solved ``selected examples'' and past exam questions.
+\item \textit{LMS\_Materials/bisection.pdf}, \textit{fixed point iteration way2.pdf} -- one-page worked examples.
+\item \textit{Class\_Photos/} -- 10 Nov 2026 boards: fixed-point Way 1 and Way 2 examples (above).
+\end{itemize}
+\end{document}

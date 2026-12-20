@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage{math373notes}
+
+\begin{document}
+\maketopic{6}{Numerical Differentiation}
+{Difference formulas from Taylor series \textbullet{} truncation error and order \textbullet{} round-off vs.\ truncation: total error and optimum step size \textbullet{} MATLAB lab}
+{\textbf{Built from:} LMS \textit{7-NUMERICAL DIFFERENTIATION.pdf} (slides), \textit{CHAPTER 6 Numerical Differentiation.pdf} (with past exam
+questions), \textit{exercise 2.jpg}, \textit{exercise 3.jpg}, and the whiteboard photos of 27 and 30 Nov (\textit{Class\_Photos}, incl.\ the
+MATLAB lab and lab quiz). Numbers recomputed; where a slide and the board disagree, the verified value is used and the difference noted.}
+
+\tableofcontents
+
+\input{start_06}
+\input{simple_06}
+
+%======================================================================
+\section{Setting and notation}
+We know (or can compute) $f$ only at equally spaced nodes with \textbf{step size} $h>0$:
+\[
+f_i=f(x_0+ih):\quad \dots,\ f_{-2}=f(x_0-2h),\ f_{-1}=f(x_0-h),\ f_0=f(x_0),\ f_1=f(x_0+h),\ \dots
+\]
+All formulas come from \textbf{Taylor series}:
+\[
+f(x\pm h)=f(x)\pm hf'(x)+\frac{h^2}{2!}f''(x)\pm\frac{h^3}{3!}f'''(x)+\frac{h^4}{4!}f^{(4)}(x)\pm\frac{h^5}{5!}f^{(5)}(x)+\cdots
+\]
+(and the same with $2h$ in place of $h$). We write $f'(x)=\text{formula}+\Etrun$, where the \textbf{truncation error} $\Etrun$
+(exact minus approximation) is $O(h^n)$: the formula is of \textbf{order} $n$ (halving $h$ divides the error by about $2^n$).
+
+%======================================================================
+\section{Formulas for $f'(x)$}
+\subsection{Two-point formulas}
+\begin{methodbox}[{forward and backward difference, order $O(h)$}]
+From $f(x+h)=f(x)+hf'(x)+\frac{h^2}{2!}f''(x)+\cdots$, solve for $f'(x)$:
+\[
+\underbrace{f'(x)=\frac{f(x+h)-f(x)}{h}-\frac h2f''(c)}_{\text{forward}},\qquad
+\underbrace{f'(x)=\frac{f(x)-f(x-h)}{h}+\frac h2f''(c)}_{\text{backward}}.
+\]
+\end{methodbox}
+\begin{methodbox}[{central difference, order $O(h^2)$ (class 27 Nov)}]
+Write (1) $f(x+h)=f+hf'+\frac{h^2}{2!}f''+\frac{h^3}{3!}f'''+\cdots$ and (2) $f(x-h)=f-hf'+\frac{h^2}{2!}f''-\frac{h^3}{3!}f'''+\cdots$.\
+(1)$-$(2): $f(x+h)-f(x-h)=2hf'(x)+\frac{2h^3}{3!}f'''(x)+\cdots$, hence
+\[
+f'(x)=\frac{f(x+h)-f(x-h)}{2h}-\frac{h^2}{6}f'''(c),\qquad c\in(x-h,x+h).
+\]
+\end{methodbox}
+
+\subsection{Three-point one-sided formulas, order $O(h^2)$}
+\begin{methodbox}[{three-point forward (past exam favourite)}]
+$4\times\{f(x+h)=f+hf'+\frac{h^2}{2!}f''+\frac{h^3}{3!}f'''+\cdots\}$ minus $\{f(x+2h)=f+2hf'+\frac{4h^2}{2!}f''+\frac{8h^3}{3!}f'''+\cdots\}$
+cancels $f''$: $4f(x+h)-f(x+2h)=3f(x)+2hf'(x)-\frac{4h^3}{3!}f'''+\cdots$, so
+\[
+f'(x)=\frac{-3f(x)+4f(x+h)-f(x+2h)}{2h}+\frac{h^2}{3}f'''(c)=\frac{-3f_0+4f_1-f_2}{2h}+\frac{h^2}{3}f'''(c).
+\]
+\end{methodbox}
+\begin{methodbox}[{three-point backward (LMS ``Exercise 2'')}]
+Same steps with $f(x-h)$ and $f(x-2h)$: \ $f(x-2h)-4f(x-h)=-3f(x)+2hf'(x)-\frac{4h^3}{3!}f'''(x)+O(h^4)$, so
+\[
+f'(x)=\frac{3f(x)-4f(x-h)+f(x-2h)}{2h}+\frac{h^2}{3}f'''(c)=\frac{3f_0-4f_{-1}+f_{-2}}{2h}+\frac{h^2}{3}f'''(c).
+\]
+\end{methodbox}
+
+\subsection{Five-point centered formula, order $O(h^4)$ (LMS ``Exercise 3'', class 27 Nov)}
+\begin{methodbox}[{derivation}]
+Use the expansions up to $h^5$:\quad
+$f(x+h)-f(x-h)=2hf'+\frac{2h^3}{3!}f'''+\frac{2h^5}{5!}f^{(5)}+\cdots$ \ (A)\quad and with $2h$:\quad
+$f(x+2h)-f(x-2h)=4hf'+\frac{16h^3}{3!}f'''+\frac{64h^5}{5!}f^{(5)}+\cdots$ \ (B).\\
+$8\times$(A)$-$(B) eliminates $f'''$:\ $-f(x+2h)+8f(x+h)-8f(x-h)+f(x-2h)=12hf'(x)-\frac{48h^5}{5!}f^{(5)}+\cdots$, so
+\[
+f'(x)=\frac{-f(x+2h)+8f(x+h)-8f(x-h)+f(x-2h)}{12h}+\frac{h^4}{30}f^{(5)}(c),
+\]
+an approximation of \textbf{order $O(h^4)$} (since $\frac{48}{5!\cdot12}=\frac1{30}$).
+\end{methodbox}
+
+%======================================================================
+\section{Formulas for $f''(x)$}
+\[
+f''(x)=\frac{f_1-2f_0+f_{-1}}{h^2}-\frac{h^2}{12}f^{(4)}(c)\qquad\text{(three-point central, } O(h^2)\text{)},
+\]
+\[
+f''(x)=\frac{-f_2+16f_1-30f_0+16f_{-1}-f_{-2}}{12h^2}+\frac{h^4}{90}f^{(6)}(c)\qquad\text{(five-point central, } O(h^4)\text{)},
+\]
+\[
+f''(x)=\frac{2f_0-5f_1+4f_2-f_3}{h^2}+\frac{11h^2}{12}f^{(4)}(c)\qquad\text{(four-point forward, } O(h^2)\text{)},
+\]
+\[
+f''(x)=\frac{2f_0-5f_{-1}+4f_{-2}-f_{-3}}{h^2}+\frac{11h^2}{12}f^{(4)}(c)\qquad\text{(four-point backward, } O(h^2)\text{)}.
+\]
+The backward one was asked in the Summer 2021 final (derived in Section 6).
+\begin{notebox}[{Derivatives of interpolating polynomials}]
+The slides also derive formulas by differentiating the Lagrange polynomial through $x_0,x_{-1},x_{-2}$ (giving the three-point
+backward formula) and the Newton polynomial (forward/central/backward cases). The Newton-polynomial pages and the second-derivative
+forward formula are crossed out on the slides, and on the Fall 2021 final paper somebody replaced ``differentiation of the Lagrange polynomial'' by
+``using Taylor expansion''. So learn the \textbf{Taylor-series} derivations, including the one for the four-point $f''$.
+\end{notebox}
+
+%======================================================================
+\section{Total error and the optimum step size}
+A computer (or calculator) gives $y_i$ instead of $f_i$: $f_i=y_i+e_i$ with round-off $\abs{e_i}\le\varepsilon$. Then
+\[
+\Etotal=\Eround+\Etrun .
+\]
+Small $h$ makes $\Etrun$ small but $\Eround$ large (we divide tiny differences by tiny $h$), so there is a best $h$.
+\begin{plainbox}
+$\Psi(h)$ has two parts. \textbf{Rounding part:} take the numbers in front of the $f$'s in your formula, make them all positive, add them, times $\varepsilon$, divided by the bottom of the formula.
+For $\frac{-3f_0+4f_1-f_2}{2h}$: $3+4+1=8$, so $\frac{8\varepsilon}{2h}=\frac{4\varepsilon}h$. Why positive? In the worst case all rounding errors push in the same direction.
+\textbf{Truncation part:} take $\Etrun$ and replace the derivative by its maximum $M$. Then add the two parts.
+\end{plainbox}
+\input{find_M}
+\begin{methodbox}[{bounding the total error}]
+For a formula $\dfrac{\sum c_if_i}{d\,h^p}$:\qquad
+$\abs{\Eround}\le\dfrac{\sum\abs{c_i}\,\varepsilon}{d\,h^p}$,\qquad $\abs{\Etrun}\le(\text{coefficient})\,h^n M$, \ $M=\max\abs{f^{(m)}}$ on the interval.
+\[
+\abs{\Etotal}\le\Psi(h)=\frac{\sum\abs{c_i}\,\varepsilon}{d\,h^p}+(\text{coefficient})\,M\,h^n .
+\]
+\textbf{Case 1} (a round-off bound $\varepsilon$ \emph{and} a total-error tolerance $\varepsilon_1$ are given): solve $\Psi(h)\le\varepsilon_1$ for $h$.\\
+\textbf{Case 2} (only the round-off bound is given): minimize, $\Psi'(h)=0$, and solve for $h$ (check $\Psi''>0$).
+\end{methodbox}
+\begin{formulabox}[{the standard optimum step sizes}]
+\begin{tabular}{@{}lll@{}}
+formula & $\Psi(h)$ & $h_{\mathrm{opt}}$\\\hline
+central $\frac{f_1-f_{-1}}{2h}$ & $\frac{\varepsilon}{h}+\frac{Mh^2}{6}$, \ $M=\max\abs{f'''}$ & $\big(\frac{3\varepsilon}{M}\big)^{1/3}$\\[3pt]
+3-point forward/backward & $\frac{4\varepsilon}{h}+\frac{Mh^2}{3}$, \ $M=\max\abs{f'''}$ & $\big(\frac{6\varepsilon}{M}\big)^{1/3}$\\[3pt]
+5-point $f'$ & $\frac{3\varepsilon}{2h}+\frac{Mh^4}{30}$, \ $M=\max\abs{f^{(5)}}$ & $\big(\frac{45\varepsilon}{4M}\big)^{1/5}$\\[3pt]
+central $f''$: $\frac{f_1-2f_0+f_{-1}}{h^2}$ & $\frac{4\varepsilon}{h^2}+\frac{Mh^2}{12}$, \ $M=\max\abs{f^{(4)}}$ & $\big(\frac{48\varepsilon}{M}\big)^{1/4}$\\[3pt]
+4-point forward/backward $f''$ & $\frac{12\varepsilon}{h^2}+\frac{11Mh^2}{12}$, \ $M=\max\abs{f^{(4)}}$ & $\big(\frac{144\varepsilon}{11M}\big)^{1/4}$\\[3pt]
+5-point $f''$ & $\frac{16\varepsilon}{3h^2}+\frac{Mh^4}{90}$, \ $M=\max\abs{f^{(6)}}$ & $\big(\frac{240\varepsilon}{M}\big)^{1/6}$
+\end{tabular}
+\end{formulabox}
+
+\begin{plainbox}[The exam question ``derive the formula, obtain the error, find the best $h$'']
+It is always the same six steps: \textbf{(1)} Taylor for every point of the formula, \textbf{(2)} combine the lines so that the unwanted derivatives disappear, \textbf{(3)} solve for the derivative you want; what is left over is $\Etrun$,
+\textbf{(4)} rounding error, \textbf{(5)} add both: $\Psi(h)$, \textbf{(6)} $\Psi'(h)=0$. The next two examples are complete exam answers.
+\end{plainbox}
+\Needspace{26\baselineskip}
+\begin{examplebox}[{2024 board (22 Apr): derive the central formula $f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}$ and its error, and find the $h$ that minimizes the error}]
+Given: $M=\max\abs{f'''}$, and the rounding errors are at most $\varepsilon$: $\abs{e_1}\le\varepsilon$, $\abs{e_{-1}}\le\varepsilon$.\\[2pt]
+\textbf{Step 1. Taylor} for both points:
+\begin{align*}
+f(x+h)&=f(x)+hf'(x)+\tfrac{h^2}{2!}f''(x)+\tfrac{h^3}{3!}f'''(x)+\tfrac{h^4}{4!}f^{(4)}(x)+\cdots\\
+f(x-h)&=f(x)-hf'(x)+\tfrac{h^2}{2!}f''(x)-\tfrac{h^3}{3!}f'''(x)+\tfrac{h^4}{4!}f^{(4)}(x)-\cdots
+\end{align*}
+\textbf{Step 2. Subtract} (first line minus second line). $f$, $f''$ and $f^{(4)}$ have the same sign in both lines, so they disappear:
+\[
+f(x+h)-f(x-h)=2h\,f'(x)+2\cdot\tfrac{h^3}{3!}f'''(x)+\cdots
+\]
+\textbf{Step 3. Solve for $f'$.} Divide by $2h$, then move the $f'''$ part to the other side:
+\[
+\boxed{\ f'(x)=\frac{f(x+h)-f(x-h)}{2h}-\frac{h^2}{6}f'''(c)\ }\qquad \Etrun=-\frac{h^2}6f'''(c),\ \text{ order } O(h^2).
+\]
+\textbf{Step 4. Rounding error.} $\Eround=\dfrac{e_1-e_{-1}}{2h}$. In the worst case both push in the same direction: $\abs{\Eround}\le\dfrac{\varepsilon+\varepsilon}{2h}=\dfrac\varepsilon h$.\\[2pt]
+\textbf{Step 5. Add both parts.} $\abs{\Etotal}\le\Psi(h)=\dfrac\varepsilon h+\dfrac{h^2M}6$.\\[2pt]
+\textbf{Step 6. Best $h$.} Differentiate, set equal to $0$, multiply by $6h^2$:
+\[
+\Psi'(h)=-\frac\varepsilon{h^2}+\frac{2hM}6=0\ \Rightarrow\ -6\varepsilon+2h^3M=0\ \Rightarrow\ h^3=\frac{6\varepsilon}{2M}=\frac{3\varepsilon}M\ \Rightarrow\ \mathbf{h=\Big(\frac{3\varepsilon}M\Big)^{1/3}}.
+\]
+{\small (The board writes $\phi$ (``phi'') for our $\Psi$. One line on it has $12h^3M$ instead of $2h^3M$; the next line and the answer are right.)}
+\end{examplebox}
+\begin{examplebox}[{2024 board (26 Apr): the same for the second derivative, $f''(x)\approx\frac{f_1-2f_0+f_{-1}}{h^2}$}]
+Given: $M=\max\abs{f^{(4)}}$, and $\abs{e_1},\abs{e_0},\abs{e_{-1}}\le\varepsilon$.\\[2pt]
+\textbf{Step 1.} The same two Taylor lines as above.\\[2pt]
+\textbf{Step 2. Add them} this time. $f'$ and $f'''$ have opposite signs, so now \emph{they} disappear:
+\[
+f_1+f_{-1}=2f_0+2\cdot\tfrac{h^2}{2!}f''(x)+2\cdot\tfrac{h^4}{4!}f^{(4)}(x)+\cdots
+\]
+\textbf{Step 3. Solve for $f''$.} Move $2f_0$ to the left and divide by $h^2$ \ ($\frac2{4!}=\frac1{12}$):
+\[
+\boxed{\ f''(x)=\frac{f_1-2f_0+f_{-1}}{h^2}-\frac{h^2}{12}f^{(4)}(c)\ }\qquad \Etrun=-\frac{h^2}{12}f^{(4)}(c),\ \text{ order } O(h^2).
+\]
+\textbf{Step 4.} $\abs{\Eround}=\dfrac{\abs{e_1-2e_0+e_{-1}}}{h^2}\le\dfrac{(1+2+1)\varepsilon}{h^2}=\dfrac{4\varepsilon}{h^2}$. \qquad
+\textbf{Step 5.} $\Psi(h)=\dfrac{4\varepsilon}{h^2}+\dfrac{h^2M}{12}$.\\[2pt]
+\textbf{Step 6.} Differentiate, set equal to $0$, multiply by $6h^3$:
+\[
+\Psi'(h)=-\frac{8\varepsilon}{h^3}+\frac{2hM}{12}=0\ \Rightarrow\ -48\varepsilon+h^4M=0\ \Rightarrow\ h^4=\frac{48\varepsilon}M\ \Rightarrow\ \mathbf{h=\Big(\frac{48\varepsilon}M\Big)^{1/4}}.
+\]
+\end{examplebox}
+\begin{tipbox}[Subtract or add?]
+You want $f'$: \textbf{subtract} the two Taylor lines. You want $f''$: \textbf{add} them. The first term that is left over after the one you want is the truncation error.
+\end{tipbox}
+
+\begin{examplebox}[{class 27 Nov / past exam: three-point forward formula, $f(x)=\sin x$ at $x=\frac\pi4$, $\abs{e_i}\le8\times10^{-6}$}]
+\textbf{(a)} derive the formula (Section 2.2). \textbf{(b)} Total error:
+\[
+\Etotal=\frac{-3e_0+4e_1-e_2}{2h}+\frac{h^2}{3}f'''(c),\qquad
+\abs{\Etotal}\le\frac{3\varepsilon+4\varepsilon+\varepsilon}{2h}+\frac{h^2}{3}M_3=\frac{4\varepsilon}{h}+\frac{h^2}{3}=\Psi(h),
+\]
+since $f'''=-\cos x$ gives $M_3=\max\abs{\cos x}=1$. \ $\Psi'(h)=-\frac{4\varepsilon}{h^2}+\frac{2h}{3}=0\Rightarrow2h^3=12\varepsilon\Rightarrow
+h^3=6\varepsilon=4.8\times10^{-5}\Rightarrow \mathbf{h\approx0.03634}$.\\
+\[
+f'\Big(\frac\pi4\Big)\approx\frac{-3\sin\frac\pi4+4\sin(\frac\pi4+0.03634)-\sin(\frac\pi4+2(0.03634))}{2(0.03634)}\approx\mathbf{0.70741}.
+\]
+\textbf{(c)} Exact: $\cos\frac\pi4=0.70710678$; actual error $3.0\times10^{-4}$, below the bound $\Psi(h_{\mathrm{opt}})=1.3\times10^{-3}$.
+(The typed slide shows $0.7024$; the board and CHAPTER~6 give the correct $0.70741$. Radian mode!)
+\end{examplebox}
+
+\begin{examplebox}[{class 30 Nov / past exam: five-point formula for $f''$, $f(x)=e^x$ on $[-1,1]$, $\varepsilon=2.32\times10^{-5}$}]
+$\Etotal=\dfrac{-e_2+16e_1-30e_0+16e_{-1}-e_{-2}}{12h^2}+\dfrac{h^4}{90}f^{(6)}(c)$, \
+$M_6=\max_{[-1,1]}\abs{e^x}=e$:
+\[
+\Psi(h)=\frac{(1+16+30+16+1)\varepsilon}{12h^2}+\frac{h^4}{90}e=\frac{16\varepsilon}{3h^2}+\frac{eh^4}{90},
+\]
+\[
+\Psi'(h)=-\frac{32\varepsilon}{3h^3}+\frac{4eh^3}{90}=0\ \Rightarrow\ h^6=\frac{32\cdot30\cdot\varepsilon}{4e}=\frac{240\varepsilon}{e}.
+\]
+$h^6=\dfrac{240(2.32\times10^{-5})}{e}=2.048\times10^{-3}\Rightarrow\mathbf{h\approx0.3564}$.
+(If the slide's $\varepsilon=2.32\times10^{-3}$ is used instead: $h\approx0.768$.)
+\end{examplebox}
+
+\begin{examplebox}[{class 30 Nov: $f(x)=3x^2-2x$, $f'(1)$ by the three-point forward formula, $\varepsilon=10^{-4}$, $\abs{\Etotal}\le10^{-3}$}]
+$f'''(x)=0\Rightarrow M_3=0$: no truncation error. (Case 1)
+\[
+\abs{\Etotal}\le\frac{3\varepsilon+4\varepsilon+\varepsilon}{2h}=\frac{4\varepsilon}{h}=\frac{4(10^{-4})}{h}\le10^{-3}\ \Rightarrow\ h\ge0.4,
+\quad\text{take } \mathbf{h=0.4}.
+\]
+$f(1)=1$, $f(1.4)=3.08$, $f(1.8)=6.12$: \ $f'(1)\approx\dfrac{-3(1)+4(3.08)-6.12}{0.8}=\dfrac{3.2}{0.8}=\mathbf 4$.\quad Exact $f'(x)=6x-2\Rightarrow f'(1)=4$.
+\end{examplebox}
+
+\begin{examplebox}[{LMS \textit{exercise 2.jpg}: backward formula, $f(x)=3x^2-5x$, $f'(0)$ with $\varepsilon<10^{-5}$, $\abs{\Etotal}<10^{-4}$}]
+$\Etotal=\dfrac{3e_0-4e_{-1}+e_{-2}}{2h}+\dfrac{h^2}{3}f'''(c)$, $M_3=0$:\ $\abs{\Etotal}<\dfrac{4\varepsilon}{h}=\dfrac{4(10^{-5})}{h}<10^{-4}\Rightarrow h\approx0.4$.\\
+$f'(0)\approx\dfrac{3f(0)-4f(-0.4)+f(-0.8)}{2(0.4)}=\dfrac{0-4(2.48)+5.92}{0.8}=\mathbf{-5}$; exact $f'(x)=6x-5\Rightarrow f'(0)=-5$.
+\end{examplebox}
+
+\begin{notebox}[{more past exam questions of the same type (CHAPTER 6)}]
+$f(x)=x-4x^2$, forward formula, $\varepsilon=10^{-4}$, $\abs{\Etotal}\le10^{-2}$: $h=0.04$, $f'(1)\approx\frac{-3(-3)+4(-3.2864)+3.5856}{0.08}=-7$.\\
+$f(x)=2x^2-x$, backward formula, $\varepsilon=10^{-4}$, $\abs{\Etotal}\le10^{-3}$: $h=0.4$, $f'(1)\approx\frac{3(1)-4(0.12)+(-0.12)}{0.8}=3$.\\
+\textit{exercise1-2last lecture.pdf} (in the integration folder): backward formula for $f(x)=2x^3-3x$ at $x=2$, $\abs{e_i}\le10^{-4}$,
+optimum $h$. Here $M_3=\max\abs{f'''}=12$, $\Psi(h)=\frac{4\varepsilon}{h}+4h^2$, $\Psi'=-\frac{4\varepsilon}{h^2}+8h=0\Rightarrow
+h=\big(\frac{\varepsilon}{2}\big)^{1/3}=0.0368$; \ $f'(2)\approx20.9946$ (exact $21$; for a cubic the formula gives exactly $21-4h^2$;
+the handout's $20.9972$ is slightly off).
+\end{notebox}
+
+\begin{tipbox}
+\begin{itemize}
+\item ``Derive the formula'': write the needed Taylor expansions to a high enough power, multiply by the right constants
+(e.g.\ $\times4$ and $\times(-1)$), add, solve for $f'(x)$, and \textbf{box} both the formula and $\Etrun$; state the order $O(h^n)$.
+\item Round-off part: add the \emph{absolute values} of the coefficients ($3+4+1=8$, $1+16+30+16+1=64$), each times $\varepsilon$.
+\item Find $M$ from the right derivative ($f'''$ for first-derivative formulas of order 2, $f^{(5)}$ for order 4, $f^{(6)}$ for the
+5-point $f''$) and maximise it on the interval.
+\item For polynomials of degree $\le2$, $\Etrun=0$ (Case 1: just solve $\frac{4\varepsilon}{h}\le\text{tolerance}$).
+\item Trigonometric functions: radians.
+\end{itemize}
+\end{tipbox}
+
+%======================================================================
+\section{MATLAB lab (30 Nov 2026)}
+\textbf{Step 1:} enter the function in the \texttt{f.m} file, using MATLAB syntax:
+\begin{center}\small
+\begin{tabular}{ll}
+math & MATLAB\\\hline
+$\sqrt{3x^3+2x^2}$ & \texttt{sqrt(3*(x\^{}3)+2*(x\^{}2))}\\
+$e^{x^3+2x}$ & \texttt{exp(x\^{}3+2*x)}\\
+$\ln(x^3+4x^2)$ & \texttt{log(x\^{}3+4*(x\^{}2))} \ (\texttt{log} is $\ln$)\\
+$\log_{10}(x^3+x)$ & \texttt{log10(x\^{}3+x)}\\
+$\csc(17x^2+4)$ & \texttt{csc(17*(x\^{}2)+4)}
+\end{tabular}
+\end{center}
+\textbf{Step 2:} copy \texttt{numericalDiff(h,x0)} into the command window and change \texttt{h} and \texttt{x0} as the question asks (capital
+\texttt{D}: the name must match the file \texttt{numericalDiff.m}). It then asks for a number:
+\begin{center}\small\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{c|l|l}
+type & the menu calls it & formula used\\\hline
+1 & forward & $f'\approx\frac{f_1-f_0}{h}$\\
+2 & backward & $f'\approx\frac{f_0-f_{-1}}{h}$\\
+3 & central & $f'\approx\frac{f_1-f_{-1}}{2h}$\\
+4 & ``higher order Differentiation'' & $\mathbf{f''}\approx\frac{f_1-2f_0+f_{-1}}{h^2}$ \ (the \textbf{second derivative})
+\end{tabular}
+\end{center}
+Each choice prints the exact value, the approximation and the error. The file needs the Symbolic Math Toolbox; in Octave run
+\texttt{pkg load symbolic} first. An equivalent script without symbols:
+\begin{matlabcode}[{the four menu choices, plus the five-point formula}]
+f  = @(x) 7*sqrt(4*x) - 15*x.*cos(4 + 2*x.^3) + 6*x.^2.*exp(3*x);
+x0 = 5;  h = 1e-4;
+fwd = (f(x0+h) - f(x0))/h
+bwd = (f(x0) - f(x0-h))/h
+cen = (f(x0+h) - f(x0-h))/(2*h)
+d2  = (f(x0+h) - 2*f(x0) + f(x0-h))/h^2       % menu choice 4: second derivative
+five = (-f(x0+2*h) + 8*f(x0+h) - 8*f(x0-h) + f(x0-2*h))/(12*h)
+\end{matlabcode}
+\begin{examplebox}[{lab quiz Q1 (30 Nov): $y=7\sqrt{4x}-15x\cos(4+2x^3)+6x^2e^{3x}$, $x_0=5$, $h=0.0001$}]
+Exact: $y'=\frac{7}{\sqrt x}-15\cos(4+2x^3)+90x^3\sin(4+2x^3)+(12x+18x^2)e^{3x}$, \ $y'(5)=1\,667\,203\,961.46$.
+\begin{center}\small
+\begin{tabular}{l|r|r}
+approximation & value & absolute error\\\hline
+(a) forward ($O(h)$) & 1\,667\,485\,380.08 & $2.8\times10^{5}$\\
+(b) backward ($O(h)$) & 1\,666\,922\,605.40 & $2.8\times10^{5}$\\
+(c) central ($O(h^2)$) & 1\,667\,203\,992.74 & 31.3\\
+(d) ``higher order'' $=$ menu choice 4, $f''(5)$ & $\approx5\,627\,746\,790$ & $\approx90$\\\hline
+for comparison: five-point $f'$ ($O(h^4)$) & 1\,667\,203\,961.45 & $7\times10^{-3}$
+\end{tabular}
+\end{center}
+(d) is compared with the exact $f''(5)=5\,627\,746\,701.86$; its last two digits depend on round-off, because we divide by $h^2=10^{-8}$.
+If a question asks for a higher-order formula for $f'$ \emph{by hand}, use the five-point formula of Section 2.3 instead.
+The huge values come from $e^{15}$.
+\end{examplebox}
+\begin{examplebox}[{lab quiz Q3 (14 Dec): $y=2\sqrt x+x\sin\frac x2+7xe^{3x}$, $x_0=3$, $h=0.001$}]
+In \texttt{f.m}: \ \texttt{y = 2*sqrt(x) + x.*sin(x/2) + 7*x.*exp(3*x);} \ then \texttt{numericalDiff(0.001,3)}.\\
+Exact: $y'=\frac1{\sqrt x}+\sin\frac x2+\frac x2\cos\frac x2+(7+21x)e^{3x}$, \ $y'(3)=567\,217.5559$.
+\begin{center}\small
+\begin{tabular}{l|r|r}
+approximation & value & absolute error\\\hline
+(a) forward & 568\,154.4835 & 936.9\\
+(b) backward & 566\,282.6702 & 934.9\\
+(c) central & 567\,218.5769 & 1.02
+\end{tabular}
+\end{center}
+\end{examplebox}
+
+\section{Past MATH373 exam questions, solved}
+``\textbf{Derive the formula, obtain the error, find $h$}'' was a full question in all three finals of 2021 and in the 2008 make-up.
+\begin{examplebox}[{Final, Summer 2020--21, Q3: derive $f''(x)\approx\dfrac{2f_0-5f_{-1}+4f_{-2}-f_{-3}}{h^2}$ by Taylor series, obtain the error and the optimum $h$}]
+Write the three expansions and multiply by $-5$, $4$, $-1$:
+\begin{align*}
+-5\times\big\{f_{-1}&=f-hf'+\tfrac{h^2}{2}f''-\tfrac{h^3}{6}f'''+\tfrac{h^4}{24}f^{(4)}-\cdots\big\}\\
+4\times\big\{f_{-2}&=f-2hf'+\tfrac{4h^2}{2}f''-\tfrac{8h^3}{6}f'''+\tfrac{16h^4}{24}f^{(4)}-\cdots\big\}\\
+-1\times\big\{f_{-3}&=f-3hf'+\tfrac{9h^2}{2}f''-\tfrac{27h^3}{6}f'''+\tfrac{81h^4}{24}f^{(4)}-\cdots\big\}
+\end{align*}
+Add them. \ $f$: $-5+4-1=-2$. \ $hf'$: $5-8+3=0$. \ $\frac{h^2}2f''$: $-5+16-9=2$. \ $\frac{h^3}6f'''$: $5-32+27=0$. \ $\frac{h^4}{24}f^{(4)}$: $-5+64-81=-22$.
+\[
+-5f_{-1}+4f_{-2}-f_{-3}=-2f_0+h^2f''-\tfrac{22}{24}h^4f^{(4)}+\cdots
+\]
+\[
+\Rightarrow\quad\boxed{\,f''(x)=\frac{2f_0-5f_{-1}+4f_{-2}-f_{-3}}{h^2}+\frac{11h^2}{12}f^{(4)}(c)\,}
+\]
+so $\Etrun=\frac{11}{12}h^2f^{(4)}(c)=O(h^2)$. \ Round-off: $\abs{\Eround}\le\dfrac{(2+5+4+1)\varepsilon}{h^2}=\dfrac{12\varepsilon}{h^2}$. With $M=\max\abs{f^{(4)}}$:
+\[
+\Psi(h)=\frac{12\varepsilon}{h^2}+\frac{11Mh^2}{12},\qquad
+\Psi'(h)=-\frac{24\varepsilon}{h^3}+\frac{11Mh}{6}=0\ \Rightarrow\ h^4=\frac{144\varepsilon}{11M},\qquad \mathbf{h=\Big(\frac{144\varepsilon}{11M}\Big)^{1/4}}.
+\]
+\end{examplebox}
+\begin{examplebox}[{Final, Spring 2020--21, Q1: the same for $f'(x)\approx\dfrac{3f_0-4f_{-1}+f_{-2}}{2h}$}]
+Derivation in Section 2.2: $\Etrun=\frac{h^2}3f'''(c)$. \ $\abs{\Eround}\le\frac{(3+4+1)\varepsilon}{2h}=\frac{4\varepsilon}h$. \
+$\Psi=\frac{4\varepsilon}h+\frac{h^2M}3$, $\Psi'=-\frac{4\varepsilon}{h^2}+\frac{2hM}3=0\Rightarrow\mathbf{h=\big(\frac{6\varepsilon}M\big)^{1/3}}$.\\
+Marks in the model solution: 15 for the derivation, 5 for $\Psi(h)$, 5 for $h$. (One line there says $-5h^3f'''/3!$; it should be $-4h^3f'''/3!$. The result is right.)
+\end{examplebox}
+\begin{examplebox}[{Final, Fall 2021, Q2: (a) derive the three-point forward formula; (b) $f(x)=x-4x^2$, $x=1$, $\varepsilon=10^{-4}$, total error $\le10^{-2}$}]
+(a) Section 2.2. \ (b) $f'''=0$, so $\abs{\Etotal}\le\frac{8\varepsilon}{2h}=\frac{4\cdot10^{-4}}h\le10^{-2}\Rightarrow\mathbf{h=0.04}$.\\
+$f'(1)\approx\dfrac{-3f(1)+4f(1.04)-f(1.08)}{0.08}=\dfrac{-3(-3)+4(-3.2864)-(-3.5856)}{0.08}=\mathbf{-7}$; \ exact $f'(x)=1-8x\Rightarrow f'(1)=-7$.
+\end{examplebox}
+\begin{examplebox}[{Midterm 2 and final make-up, Fall 2008: derive the five-point formula for $f'$; then $f(x)=3x^2-2x$, $x=1$, $\varepsilon=10^{-4}$, total error $\le10^{-3}$}]
+Derivation in Section 2.3: $\Etrun=\frac{h^4}{30}f^{(5)}(c)=0$ here. \
+$\abs{\Eround}\le\dfrac{(1+8+8+1)\varepsilon}{12h}=\dfrac{3\varepsilon}{2h}\le10^{-3}\Rightarrow h\ge0.15$, take $\mathbf{h=0.15}$.\\
+$f'(1)\approx\dfrac{-f(1.3)+8f(1.15)-8f(0.85)+f(0.7)}{12(0.15)}=\dfrac{-2.47+8(1.6675)-8(0.4675)+0.07}{1.8}=\mathbf 4$; \ exact $6(1)-2=4$.
+\end{examplebox}
+\begin{examplebox}[{Exercises for the final, Q3: (a) derive $f''\approx\frac{f_1-2f_0+f_{-1}}{h^2}$ from $f'(x\pm\frac h2)$; (b) $f=e^x$ at $x=0$ on $[-1,1]$, $\abs{e_i}\le8\times10^{-4}$}]
+\textbf{(a)} $f'(x+\frac h2)\approx\frac{f_1-f_0}h$ and $f'(x-\frac h2)\approx\frac{f_0-f_{-1}}h$. Subtract: the left side is $\approx hf''(x)$ (Taylor:
+$f'\pm\frac h2f''$), the right side is $\frac{f_1-2f_0+f_{-1}}h$. Divide by $h$.\\
+\textbf{(b)} $\Psi(h)=\frac{4\varepsilon}{h^2}+\frac{h^2M}{12}$, $M=\max_{[-1,1]}e^x=e$; \ $\Psi'=-\frac{8\varepsilon}{h^3}+\frac{eh}6=0\Rightarrow
+h=\big(\frac{48\varepsilon}e\big)^{1/4}=\mathbf{0.34475}$.\\
+$f''(0)\approx\dfrac{e^{0.34475}-2+e^{-0.34475}}{0.34475^2}=\mathbf{1.00994}$, exact $1$. (The handout gets $1.0097$ because it rounds $e^{\pm h}$ early.)
+\end{examplebox}
+\begin{enumerate}
+\item \textbf{Exercises 4, Ex.\,9:} (a) $f'(x)$ from $x$, $x+a$, $x+b$ by the Newton polynomial. $P(t)=f(x)+c_1(t-x)+c_2(t-x)(t-x-a)$ with $c_1=\frac{f(x+a)-f(x)}a$,
+$c_2=\frac1b\Big[\frac{f(x+b)-f(x+a)}{b-a}-c_1\Big]$, so $P'(x)=c_1-a\,c_2$:
+\[
+f'(x)\approx-\frac{a+b}{ab}f(x)+\frac{b}{a(b-a)}f(x+a)-\frac{a}{b(b-a)}f(x+b).
+\]
+(b) $a=h$, $b=2h$: \ $-\frac3{2h}f_0+\frac2hf_1-\frac1{2h}f_2=\dfrac{-3f_0+4f_1-f_2}{2h}$ \checkmark.
+\item \textbf{Exercises 4, Ex.\,13:} $f(x)=e^{-x}$, five-point $f''$. (a) $h=0.05$: $f''(1.2)\approx\mathbf{0.30119419}$ (exact $e^{-1.2}=0.30119421$).
+(b) On $[1,2]$: $M=e^{-1}$, $\varepsilon=10^{-3}$: $h=\big(\frac{240\varepsilon}M\big)^{1/6}=\mathbf{0.9313}$ and $f''(1.2)\approx\mathbf{0.2985}$. The optimum $h$ is so large because
+$\varepsilon$ is large.
+\item \textbf{Lab practice:} $y=7x^2+3x+17$, $h=0.4$, $x_0=0.2$: forward $\mathbf{8.6}$, backward $\mathbf{3.0}$, central $\mathbf{5.8}$ (exact $y'(0.2)=5.8$: the central formula is
+exact for quadratics).
+\item \textbf{An impossible request} (handwritten 2024--25 solution, left there as ``$h=?$''): backward formula, $f=e^x$ on $[-1,1]$, $\varepsilon=10^{-5}$, total error $<10^{-4}$. The
+smallest possible bound is $\Psi(h_{\mathrm{opt}})=2.1\times10^{-3}$ at $h=0.0281$, so \emph{no} $h$ works. Before solving $\Psi(h)\le\varepsilon_1$, check $\Psi(h_{\mathrm{opt}})$.
+\end{enumerate}
+
+\section{Extra practice: older EMU papers (Math252)}
+\begin{enumerate}
+\item \textbf{Final, Fall 2018--19, Q4:} (a) derive $f'(x)\approx\frac{-3f(x)+4f(x+h)-f(x+2h)}{2h}$ (Section 2.2); (b) order of the truncation error: $\mathbf{O(h^2)}$;
+(c) from $f(0.4)=3.2$, $f(0.8)=-4.4$, $f(1.2)=-2.3$, $f(1.6)=-3.6$ with $h=0.4$:
+$f'(0.8)\approx\frac{-3(-4.4)+4(-2.3)-(-3.6)}{0.8}=\mathbf{9.5}$.
+\item \textbf{Exercises 5, Ex.\,11:} backward formula with $f(0)=3$, $f(0.5)=-4$, $f(1)=-2.3$, $f(1.5)=-6.5$, $h=0.5$:
+$f'(1.5)\approx\frac{3(-6.5)-4(-2.3)+(-4)}{1}=\mathbf{-14.3}$.
+\item \textbf{Exercises 5, Ex.\,7(b):} $f=\ln x$, five-point $f''(1.2)$ with $h=0.05$: $\mathbf{-0.694442}$ (exact $-\frac1{1.44}=-0.694444$, error $2.8\times10^{-6}$;
+bound $\frac{h^4}{90}\cdot\frac{120}{1.1^6}=4.7\times10^{-6}$).
+\end{enumerate}
+
+\section{Calculator steps}
+\input{calc_06}
+
+\Needspace{22\baselineskip}\section{Formula sheet}
+\begin{formulabox}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lll@{}}
+& formula & truncation error\\\hline
+forward & $f'\approx\frac{f_1-f_0}{h}$ & $-\frac h2f''(c)$\\
+backward & $f'\approx\frac{f_0-f_{-1}}{h}$ & $+\frac h2f''(c)$\\
+central & $f'\approx\frac{f_1-f_{-1}}{2h}$ & $-\frac{h^2}{6}f'''(c)$\\
+3-pt forward & $f'\approx\frac{-3f_0+4f_1-f_2}{2h}$ & $+\frac{h^2}{3}f'''(c)$\\
+3-pt backward & $f'\approx\frac{3f_0-4f_{-1}+f_{-2}}{2h}$ & $+\frac{h^2}{3}f'''(c)$\\
+5-pt central & $f'\approx\frac{-f_2+8f_1-8f_{-1}+f_{-2}}{12h}$ & $+\frac{h^4}{30}f^{(5)}(c)$\\
+$f''$ central & $f''\approx\frac{f_1-2f_0+f_{-1}}{h^2}$ & $-\frac{h^2}{12}f^{(4)}(c)$\\
+$f''$ 4-pt backward & $f''\approx\frac{2f_0-5f_{-1}+4f_{-2}-f_{-3}}{h^2}$ & $+\frac{11h^2}{12}f^{(4)}(c)$\\
+$f''$ 5-pt & $f''\approx\frac{-f_2+16f_1-30f_0+16f_{-1}-f_{-2}}{12h^2}$ & $+\frac{h^4}{90}f^{(6)}(c)$\\\hline
+total error & \multicolumn{2}{l}{$\Psi(h)=\frac{\sum\abs{c_i}\varepsilon}{d\,h^p}+\abs{\Etrun}_{\max}$; \ Case 1: $\Psi(h)\le\varepsilon_1$; \ Case 2: $\Psi'(h)=0$}
+\end{tabular}
+\end{formulabox}
+
+\section*{Where to read more (files in this folder)}
+\begin{itemize}
+\item \textit{MATLAB/}: the lab's own M-files (from the Math252 course archive).
+\item \textit{00\_Course\_Info/Past\_Exams/} and \textit{Exercises\_and\_Lab\_Practice/} (in the main folder): the papers behind the past exam section.
+\item \textit{Earlier\_Years/}: handwritten Taylor derivations and error-analysis examples from 2024--25 (the second file still has $0.7024$ for the $\sin x$
+example; the correct value is $0.70741$), and nine board photos from April 2024: the central formula for $f'$ with the best $h$ (22 Apr, six photos; the one marked FULL BOARD shows everything)
+and the central formula for $f''$ with the best $h$ (26 Apr, three photos). Both are written out in Section 4.
+\item \textit{00\_Course\_Info/Math252\_Practice/} (in the main folder): the older papers used in the extra practice section.
+\item \textit{LMS\_Materials/7-NUMERICAL DIFFERENTIATION.pdf}: formulas and proofs (pp.\,1--4), error analysis (p.\,5), worked examples
+(pp.\,6--8), Exercises 1--3 (p.\,9), derivatives of interpolating polynomials (pp.\,10--15).
+\item \textit{LMS\_Materials/CHAPTER 6 Numerical Differentiation.pdf}: the same with full steps and five past exam questions.
+\item \textit{LMS\_Materials/exercise 2.jpg}, \textit{exercise 3.jpg}: board solutions of Exercises 2 and 3.
+\item \textit{Class\_Photos/}: 27 Nov (derivations, error analysis, $\sin x$ example), 30 Nov ($e^x$ and $3x^2-2x$ examples, MATLAB lab, quiz).
+The 14 Dec lab quiz photos are in the Topic 7 folder.
+\end{itemize}
+\end{document}

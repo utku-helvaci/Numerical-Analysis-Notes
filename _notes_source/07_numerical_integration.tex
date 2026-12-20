@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage{math373notes}
+
+\begin{document}
+\maketopic{7}{Numerical Integration}
+{Trapezoidal, Simpson's $\frac13$ and $\frac38$ rules \textbullet{} composite rules \textbullet{} error terms \textbullet{} choosing $M$ and $h$ for a required accuracy}
+{\textbf{Built from:} LMS \textit{NUMERICAL INTEGRATIONnew(lesson8).pdf} (slides), \textit{CHAPTER 7-1.pdf} (with past exam questions),
+\textit{exercise1-2last lecture.pdf}, \textit{exercise.pdf}, and the whiteboard photos of 4, 7, 11 and 14 Dec (\textit{Class\_Photos}, incl.\ the MATLAB lab and lab quiz).
+All results recomputed; three small slips in the handouts are corrected and marked.}
+
+\tableofcontents
+
+\input{start_07}
+\input{simple_07}
+
+%======================================================================
+\section{Quadrature}
+Approximate $\int_a^bf(x)\,dx$ by a weighted sum of function values (``quadrature formula''):
+\[
+Q[f]=\sum_{i=0}^{M}w_if(x_i),\qquad a=x_0<x_1<\dots<x_M=b,\qquad \int_a^bf(x)\,dx=Q[f]+E[f].
+\]
+$x_i$ are the \textbf{nodes}, $w_i$ the \textbf{weights}, $E[f]$ the \textbf{truncation error} (exact minus approximation).
+The \textbf{Newton--Cotes} rules integrate the interpolating polynomial (Topic 4) through equally spaced nodes; the
+\textbf{degree of precision} is the highest degree of polynomial integrated exactly.
+\begin{plainbox}
+``Quadrature'' is an old word for calculating an area. The long formula only says: take $f$ at some points, multiply every value by a fixed number (weight), add. ``Newton--Cotes'' is the family name of the
+trapezoidal rule and Simpson's rules.
+\end{plainbox}
+
+%======================================================================
+\Needspace{20\baselineskip}\section{Basic rules}
+\begin{formulabox}[{basic Newton--Cotes rules ($h$ = node spacing, $f_i=f(x_i)$)}]
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}llll@{}}
+rule & nodes & formula & truncation error\\\hline
+Trapezoidal & 2 & $\displaystyle\int_{x_0}^{x_1}f\,dx\approx\frac h2(f_0+f_1)$ & $-\dfrac{h^3}{12}f''(c)$\\
+Simpson $\frac13$ & 3 & $\displaystyle\int_{x_0}^{x_2}f\,dx\approx\frac h3(f_0+4f_1+f_2)$ & $-\dfrac{h^5}{90}f^{(4)}(c)$\\
+Simpson $\frac38$ & 4 & $\displaystyle\int_{x_0}^{x_3}f\,dx\approx\frac{3h}{8}(f_0+3f_1+3f_2+f_3)$ & $-\dfrac{3h^5}{80}f^{(4)}(c)$
+\end{tabular}
+\end{formulabox}
+
+\begin{methodbox}[{derivation of the trapezoidal rule (interpolate, then integrate)}]
+$P_1(x)=f_0\frac{x-x_1}{x_0-x_1}+f_1\frac{x-x_0}{x_1-x_0}$. Substitute $x=x_0+th$ ($dx=h\,dt$, $0\le t\le1$):
+$\int_{x_0}^{x_1}P_1\,dx=h\int_0^1\big[f_0(1-t)+f_1t\big]dt=\frac h2(f_0+f_1)$ --- the area of the trapezoid with parallel sides $f_0,f_1$
+and width $h$ (area $=\frac{(a+b)h}{2}$).\\
+\textbf{Error:} $f=P_1+\frac{f''(\xi)}{2!}(x-x_0)(x-x_1)$, and $\frac{h^3}{2}\int_0^1t(t-1)\,dt=-\frac{h^3}{12}$, so $E=-\frac{h^3}{12}f''(c)$.
+\end{methodbox}
+\begin{methodbox}[{derivation of Simpson's $\frac13$ rule}]
+Integrate the quadratic $P_2$ through $x_0,x_1,x_2$ with $x=x_0+th$, $t\in[0,2]$:
+\[
+\begin{aligned}\int_{x_0}^{x_2}P_2\,dx&=\frac{hf_0}{2}\int_0^2(t-1)(t-2)dt-hf_1\int_0^2t(t-2)dt+\frac{hf_2}{2}\int_0^2t(t-1)dt\\
+&=\frac{hf_0}2\cdot\frac23-hf_1\Big(-\frac43\Big)+\frac{hf_2}{2}\cdot\frac23=\frac h3(f_0+4f_1+f_2).\end{aligned}
+\]
+Simpson's $\frac38$ rule is obtained the same way from the cubic $P_3$ through four nodes. Both Simpson rules have degree of precision 3.
+\end{methodbox}
+
+\begin{examplebox}[{class 4 Dec / CHAPTER 7: tabulated data, $\int_0^{0.3}f(x)\,dx$ with $h=0.1$}]
+\begin{center}\small
+\begin{tabular}{c|cccc}
+$x$ & 0 & 0.1 & 0.2 & 0.3\\\hline
+$f(x)$ & 1 & 7 & 4 & 3
+\end{tabular}
+\end{center}
+\textbf{(a) Trapezoidal rule on each subinterval:}
+$\frac{0.1}2(1+7)+\frac{0.1}2(7+4)+\frac{0.1}2(4+3)=0.40+0.55+0.35=\mathbf{1.30}$.\\
+\textbf{(b) Trapezoidal on $[0,0.1]$ + Simpson $\frac13$ on $[0.1,0.3]$:}
+$\frac{0.1}{2}(1+7)+\frac{0.1}{3}(7+4(4)+3)=0.4+0.8667=\mathbf{1.2667}$.\\
+\textbf{(c) Simpson $\frac38$ on $[0,0.3]$:} $\frac{3(0.1)}{8}(1+3(7)+3(4)+3)=\frac{0.3}{8}(37)=\mathbf{1.3875}$.
+\end{examplebox}
+
+%======================================================================
+\section{Composite rules}
+Split $[a,b]$ into many small subintervals and apply a basic rule on each.
+\begin{thmbox}[{composite trapezoidal rule}]
+$M$ subintervals, $h=\dfrac{b-a}{M}$, $x_i=a+ih$ ($i=0,\dots,M$; $N=M+1$ points):
+\[
+T(f,h)=\frac h2\big(f_0+2f_1+2f_2+\dots+2f_{M-1}+f_M\big)=\frac h2\big(f(a)+f(b)\big)+h\sum_{i=1}^{M-1}f(x_i),
+\]
+\[
+\int_a^bf\,dx=T(f,h)+E_T,\qquad E_T=-\frac{(b-a)h^2}{12}f''(c)=O(h^2).
+\]
+\end{thmbox}
+\begin{thmbox}[{composite Simpson's $\frac13$ rule}]
+An \textbf{even} number $2M$ of subintervals, $h=\dfrac{b-a}{2M}$, $x_i=a+ih$ ($i=0,\dots,2M$):
+\[
+\begin{aligned}S(f,h)&=\frac h3\big(f_0+4f_1+2f_2+4f_3+\dots+2f_{2M-2}+4f_{2M-1}+f_{2M}\big)\\
+&=\frac h3\big(f(a)+f(b)\big)+\frac{2h}{3}\sum_{i=1}^{M-1}f(x_{2i})+\frac{4h}{3}\sum_{i=1}^{M}f(x_{2i-1}),\end{aligned}
+\]
+\[
+E_S=-\frac{(b-a)h^4}{180}f^{(4)}(c)=O(h^4).
+\]
+Weights: endpoints 1, odd-indexed (interior) nodes 4, even-indexed interior nodes 2.
+\end{thmbox}
+\begin{plainbox}
+Do not learn the long sums. Learn this: \textbf{trapezoidal} $\frac h2(1,2,2,\dots,2,1)$, \textbf{Simpson} $\frac h3(1,4,2,4,\dots,2,4,1)$. Write these numbers under your table, multiply, add.\\
+The minus sign in $E_T$ and $E_S$ is not important for exams: you always use the size $\abs{E}$. And $f''(c)$, $f^{(4)}(c)$ are replaced by the maximum, because nobody knows $c$.
+\end{plainbox}
+
+\begin{examplebox}[{class 4 Dec: $\int_1^6\big(2+\sin(2\sqrt x)\big)dx$ with 11 points, (a) composite trapezoidal, (b) composite Simpson}]
+\textbf{Radian mode!} 11 points $\Rightarrow$ 10 subintervals, $h=\frac{6-1}{10}=0.5$, $x_i=1+0.5i$.
+\begin{center}\small
+\begin{tabular}{c|cccccc}
+$x_i$ & 1 & 1.5 & 2 & 2.5 & 3 & 3.5\\
+$f(x_i)$ & 2.909297 & 2.638158 & 2.308072 & 1.979316 & 1.683053 & 1.435304\\\hline
+$x_i$ & 4 & 4.5 & 5 & 5.5 & 6 & \\
+$f(x_i)$ & 1.243198 & 1.108318 & 1.028722 & 1.000241 & 1.017358 &
+\end{tabular}
+\end{center}
+\textbf{(a)} $T=\frac{0.5}{2}\big(f(1)+f(6)\big)+0.5\sum_{i=1}^{9}f(x_i)=0.25(3.926655)+0.5(14.424382)=\mathbf{8.19385457}$.\\
+\textbf{(b)} $2M=10$, $M=5$: $S=\frac{0.5}{3}(3.926655)+\frac{2(0.5)}{3}\underbrace{(6.263044)}_{f(2)+f(3)+f(4)+f(5)}
++\frac{4(0.5)}{3}\underbrace{(8.161337)}_{f(1.5)+\dots+f(5.5)}=\mathbf{8.18301550}$.\\
+(Exact value $8.18347921$: Simpson's error $4.6\times10^{-4}$, trapezoidal error $1.0\times10^{-2}$.)
+\end{examplebox}
+
+\begin{examplebox}[{class 11 Dec / CHAPTER 7: composite Simpson with $N=5$ equally spaced points, $\int_0^2(x^4+2x)\,dx$}]
+$2M=N-1=5-1=4$ subintervals (even \checkmark), \ $h=\frac{b-a}{2M}=\frac{2-0}{4}=0.5$, \ nodes $x_0=0,\ x_1=0.5,\ x_2=1,\ x_3=1.5,\ x_4=2$.
+\begin{center}\small
+\begin{tabular}{c|ccccc}
+$x_i$ & 0 & 0.5 & 1 & 1.5 & 2\\\hline
+$f(x_i)=x_i^4+2x_i$ & 0 & 1.0625 & 3 & 8.0625 & 20\\
+weight & 1 & 4 & 2 & 4 & 1
+\end{tabular}
+\end{center}
+\[
+\begin{aligned}
+S(f,0.5)&=\frac{0.5}{3}\big[f(0)+f(2)\big]+\frac{4(0.5)}{3}\big[f(0.5)+f(1.5)\big]+\frac{2(0.5)}{3}\big[f(1)\big]\\
+&=\frac{0.5}{3}(20)+\frac{2}{3}(9.125)+\frac13(3)\approx\mathbf{10.41666667}.
+\end{aligned}
+\]
+Exact $\big[\frac{x^5}{5}+x^2\big]_0^2=10.4$; error $\frac1{60}\approx0.0167$.
+\end{examplebox}
+
+%======================================================================
+\section{Choosing $M$ and $h$ for a required accuracy}
+\input{find_M}
+\begin{methodbox}[{from an error tolerance $\varepsilon$ to $M$ and $h$ (class 7 Dec)}]
+\begin{enumerate}
+\item Differentiate: $K=\max_{[a,b]}\abs{f''}$ (trapezoidal) or $K=\max_{[a,b]}\abs{f^{(4)}}$ (Simpson).
+\item Impose the bound: \ trapezoidal $\dfrac{(b-a)h^2}{12}K<\varepsilon$, \quad Simpson $\dfrac{(b-a)h^4}{180}K<\varepsilon$; solve for $h$.
+\item Number of subintervals: $M=\frac{b-a}{h}$ (trapezoidal) or $2M=\frac{b-a}{h}$ (Simpson); \textbf{round up} to the next integer
+(Simpson: the next \textbf{even} number of subintervals).
+\item \textbf{Recalculate} $h=\frac{b-a}{M}$ (or $\frac{b-a}{2M}$) and, if asked, compute $T$ or $S$.
+\end{enumerate}
+\end{methodbox}
+
+\begin{examplebox}[{class 7 Dec / CHAPTER 7: trapezoidal, $\int_2^7\frac{dx}{x}$ with error $<5\times10^{-9}$}]
+$f''(x)=\frac{2}{x^3}$, maximum at $x=2$: $K=\frac14$. \ $\abs{E_T}\le\dfrac{(7-2)h^2}{12}\cdot\dfrac14=\dfrac{5h^2}{48}<5\times10^{-9}
+\Rightarrow h^2<48\times10^{-9}\Rightarrow h<2.1909\times10^{-4}$.\\
+$M=\frac{7-2}{h}>22821.77\Rightarrow\mathbf{M=22822}$, \ recalculated $h=\frac{5}{22822}=\mathbf{2.19087\times10^{-4}}$.
+\end{examplebox}
+
+\begin{examplebox}[{class 7 Dec / past exam: composite Simpson, $\int_0^2(e^x+3x^4)\,dx$ with error $\le10^{-3}$}]
+$f^{(4)}(x)=e^x+72$, increasing $\Rightarrow K=e^2+72=79.389$.\
+$\abs{E_S}\le\dfrac{(2-0)h^4}{180}(e^2+72)\le10^{-3}\Rightarrow h^4\le\dfrac{10^{-3}\cdot180}{2(e^2+72)}\Rightarrow h\le0.1834934$.\\
+$2M=\frac{2-0}{h}=10.9\Rightarrow$ round up to the nearest even number: $\mathbf{2M=12}$, $M=6$, recalculated $\mathbf{h=\frac16}$.
+\[
+\begin{aligned}S\Big(f,\tfrac16\Big)&=\frac{1}{18}\Big[f(0)+f(2)+4\sum_{i=1}^{6}f(x_{2i-1})+2\sum_{i=1}^{5}f(x_{2i})\Big]\\
+&=\frac{1}{18}\big[56.389056+4(75.351866)+2(51.409046)\big]=\mathbf{25.589701}.\end{aligned}
+\]
+Exact $e^2-1+\frac{96}{5}=25.589056$; actual error $6.4\times10^{-4}<10^{-3}$ \checkmark.
+\end{examplebox}
+
+\begin{examplebox}[{class 11 Dec / CHAPTER 7: composite Simpson, $\int_0^1x^4\,dx$ with absolute error $<10^{-4}$; find $M$ and $h$}]
+$f(x)=x^4$, $f'=4x^3$, $f''=12x^2$, $f'''=24x$, $f^{(4)}=24\Rightarrow M_4=\max_{[0,1]}\abs{f^{(4)}}=24$.
+\[
+\abs{E_S(f,h)}\le\abs{\frac{-(b-a)h^4M_4}{180}}=\frac{(1-0)h^4(24)}{180}\le10^{-4}\ \Rightarrow\ h^4\le7.5\times10^{-4}\ \Rightarrow\ h\approx0.165487546 .
+\]
+$2M=\frac{b-a}{h}=\frac{1-0}{0.165487546}=6.042\Rightarrow$ nearest even number \emph{above}: $\mathbf{2M=8}$ ($M=4$);
+recalculate $\mathbf{h=\frac{b-a}{2M}=\frac18}$. With $x_i=\frac i8$:
+\[
+\begin{aligned}
+S\Big(f,\tfrac18\Big)&=\frac{1/8}{3}\big[f(0)+f(1)\big]+\frac{4(1/8)}{3}\big[f(\tfrac18)+f(\tfrac38)+f(\tfrac58)+f(\tfrac78)\big]
++\frac{2(1/8)}{3}\big[f(\tfrac28)+f(\tfrac48)+f(\tfrac68)\big]\\
+&=\frac1{24}(1)+\frac16(0.75878906)+\frac1{12}(0.38281250)\approx\mathbf{0.20003255}.
+\end{aligned}
+\]
+Exact $\frac15$; error $3.26\times10^{-5}<10^{-4}$ \checkmark. (Since $f^{(4)}$ is constant here, the error bound $\frac{24}{180}(\frac18)^4$ is
+attained exactly.)
+\end{examplebox}
+
+\begin{examplebox}[{CHAPTER 7: Simpson, $\int_{-\pi/6}^{\pi/6}\cos x\,dx$ with error $<5\times10^{-9}$}]
+$K=\max\abs{\cos x}=1$, $b-a=\frac\pi3$: $\frac{\pi h^4}{540}<5\times10^{-9}\Rightarrow h<0.030448$.
+$M=\frac{\pi/6}{h}>17.20\Rightarrow\mathbf{M=18}$ (36 subintervals), $h=\frac{\pi}{108}=0.029089$.
+\end{examplebox}
+
+\begin{examplebox}[{past exam: trapezoidal, $\int_{2.1}^{3.1}\frac{dx}{x^2}$ with error $<2\times10^{-3}$}]
+$f''=\frac{6}{x^4}$, $K=\frac{6}{2.1^4}=0.3085$: \ $\frac{h^2}{12}(0.3085)<2\times10^{-3}\Rightarrow h<0.2789\Rightarrow M>3.585\Rightarrow\mathbf{M=4}$, $h=0.25$.
+Nodes $2.1,\,2.35,\,2.6,\,2.85,\,3.1$:
+\[
+T=\frac{0.25}{2}\Big(\frac1{2.1^2}+\frac1{3.1^2}\Big)+0.25\Big(\frac1{2.35^2}+\frac1{2.6^2}+\frac1{2.85^2}\Big)=0.041352+0.113030=\mathbf{0.154382}.
+\]
+Exact $\frac1{2.1}-\frac1{3.1}=0.153610$, error $7.7\times10^{-4}$. (The slide/CHAPTER~7 print $0.15437675$; recomputing the five terms gives $0.154382$.)
+\end{examplebox}
+
+\begin{examplebox}[{LMS \textit{exercise.pdf} / past exam: trapezoidal, $\int_0^1(8x^3-3x)\,dx$ with $\varepsilon=5\times10^{-1}$}]
+$f''=48x$, $K=48$: $\frac{(1-0)h^2}{12}(48)=4h^2\le0.5\Rightarrow h\le0.35355\Rightarrow M=\frac1h=2.83\Rightarrow\mathbf{M=3}$, recalculated $h=\frac13$.
+$T=\frac{1/3}{2}\big[f(0)+f(1)\big]+\frac13\big[f(\frac13)+f(\frac23)\big]=\frac16(0+5)+\frac13\big(-\frac{19}{27}+\frac{10}{27}\big)=\frac56-\frac19=\mathbf{0.7222}$.
+Exact $\big[2x^4-\frac32x^2\big]_0^1=0.5$; error $0.2222<0.5$ \checkmark.
+\end{examplebox}
+
+\begin{examplebox}[{LMS \textit{exercise1-2last lecture.pdf} (final exam 2018 fall): trapezoidal, $\int_0^1(16x^3+40x)\,dx$, $\varepsilon\le0.5$}]
+$f''=96x$, $K=96$: $\frac{h^2}{12}\,96\le0.5\Rightarrow h\le0.25\Rightarrow M=4$.
+$T=\frac{0.25}{2}\big[f(0)+f(1)\big]+0.25\big[f(0.25)+f(0.5)+f(0.75)\big]=0.125(56)+0.25(10.25+22+36.75)=\mathbf{24.25}$.
+Exact $\big[4x^4+20x^2\big]_0^1=24$. (The handout prints $24.2575$; the sum is $7+17.25=24.25$.)
+\end{examplebox}
+
+\begin{notebox}[{two more past exam questions (CHAPTER 7), both with $\varepsilon=0.5$ and $M=5$, $h=0.2$}]
+$\frac{25}{2}\int_0^1f(x)f'(x)\,dx$ with $f=x^2+2$: integrand $25x^3+50x$, $K=150$, $12.5h^2\le0.5\Rightarrow h\le0.2$; $T=31.5$ (exact $31.25$).\\
+$25\int_0^1(x^3+x-3)\,dx$: $K=150$, $T=-56$ (exact $-56.25$).
+\end{notebox}
+
+\begin{examplebox}[{class 11 Dec / past exam: for $f(x)=x^3$ on $[0,1]$, approximate $A=2\pi\int_0^1\sqrt{1+[f'(x)]^2}\,dx$ by the composite trapezoidal rule with 5 subintervals}]
+$M=5$, $h=\frac{1-0}{5}=0.2$. \ $f'(x)=3x^2$, so $A=2\pi\int_0^1\sqrt{1+(3x^2)^2}\,dx=2\pi\int_0^1g(x)\,dx$ with $g(x)=\sqrt{1+9x^4}$.
+\begin{center}\small
+\begin{tabular}{c|cccccc}
+$x_i$ & 0 & 0.2 & 0.4 & 0.6 & 0.8 & 1\\\hline
+$g(x_i)$ & 1 & 1.00717426 & 1.10923397 & 1.47186956 & 2.16480946 & 3.16227766
+\end{tabular}
+\end{center}
+\[
+T(g,0.2)=\frac{0.2}{2}\big[g(0)+g(1)\big]+0.2\big[g(0.2)+g(0.4)+g(0.6)+g(0.8)\big]\approx1.566845216966,
+\]
+\[
+A\approx2\pi(1.566845216966)\approx\mathbf{9.84477885}.
+\]
+(Exact $2\pi\int_0^1\sqrt{1+9x^4}\,dx=9.725527$.)
+\end{examplebox}
+\begin{notebox}[{the version on the slides}]
+The integration slides (``E.Q.'') state it as a surface of revolution, $SA=2\pi\int_0^1f(x)\sqrt{1+(f'(x))^2}\,dx=\int_0^1 2\pi x^3\sqrt{1+9x^4}\,dx$.
+With the same 5 subintervals that gives $T=3.8786$ (exact $\frac{\pi}{27}(10^{3/2}-1)=3.5631$). In class (11 Dec) the version
+without the factor $f(x)$ was solved, as above; read the question carefully to see which integrand is meant.
+\end{notebox}
+
+\begin{tipbox}
+\begin{itemize}
+\item Count carefully: $N$ points $=M+1$ for $M$ subintervals. Simpson needs an \emph{even} number of subintervals ($2M$);
+the $\frac38$ rule needs a multiple of 3.
+\item Weights: trapezoidal $1,2,2,\dots,2,1$ (times $\frac h2$); Simpson $1,4,2,4,\dots,2,4,1$ (times $\frac h3$).
+\item In ``find $M$ and $h$'' questions always round $M$ \textbf{up} and recalculate $h$ (as on the boards, 7 and 11 Dec).
+\item Include constant factors (like $25$ or $2\pi$) in the integrand before differentiating for $K$.
+\item Radian mode for trigonometric integrands; tabulate $x_i$ and $f(x_i)$ before summing.
+\end{itemize}
+\end{tipbox}
+
+%======================================================================
+\section{MATLAB}
+\begin{matlabcode}[{composite rules}]
+f = @(x) 2 + sin(2*sqrt(x));
+a = 1; b = 6; M = 10; h = (b - a)/M;  x = a:h:b;  y = f(x);
+T = h/2*(y(1) + y(end)) + h*sum(y(2:end-1))          % 8.19385457
+T2 = trapz(x, y)                                       % same, built-in
+S = h/3*(y(1) + y(end) + 4*sum(y(2:2:end-1)) + 2*sum(y(3:2:end-2)))   % 8.18301550
+I = integral(f, a, b)                                  % 8.18347921 (reference)
+\end{matlabcode}
+(\texttt{y(2:2:end-1)} picks $f_1,f_3,\dots$ because MATLAB indices start at 1.)
+
+\subsection{MATLAB lab (14 Dec 2026): Simpson and trapezoidal files}
+\begin{enumerate}
+\item Input the function in the \texttt{f.m} file.
+\item Copy \texttt{simpson(a,b,M)}, paste it into the command window and change the \texttt{a}, \texttt{b} and \texttt{M} values.
+\item Copy \texttt{trapezoidal(a,b,M)}, paste it into the command window and change the \texttt{a}, \texttt{b} and \texttt{M} values.
+\end{enumerate}
+The files are in this topic's \textit{MATLAB} folder (names in small letters). \textbf{\texttt{M} means different things in them}, exactly as in the lectures:
+\texttt{trapezoidal} uses $M$ subintervals, $h=\frac{b-a}{M}$; \texttt{simpson} uses $\mathbf{2M}$ subintervals, $h=\frac{b-a}{2M}$. So for ``Simpson with
+$N$ points'' type $M=\frac{N-1}{2}$: the 11 Dec example with 5 points is \texttt{simpson(0,2,2)} $\to10.4167$.
+\begin{examplebox}[{lab quiz Q4 (14 Dec): $f(x)=5e^{4x}\cot(\sqrt{3x})-\sqrt{x-2}$, $a=0.2$, $b=0.7$, $M=8$}]
+In \texttt{f.m}: \ \texttt{y = 5*exp(4*x).*cot(sqrt(3*x)) - sqrt(x-2);}
+\begin{center}\small
+\begin{tabular}{l|l|l}
+rule & subintervals & result\\\hline
+trapezoidal, $M=8$ & 8, \ $h=0.0625$ & $6.178005-0.621795\,i$\\
+Simpson, $M=8$ & $2M=16$, \ $h=0.03125$ & $6.193463-0.621817\,i$\\\hline
+reference value & & $6.193471-0.621817\,i$
+\end{tabular}
+\end{center}
+\textbf{Why is the answer complex?} (Here $i$ means $\sqrt{-1}$, not a counter.) On $[0.2,0.7]$ we have $x-2<0$, so $\sqrt{x-2}$ is imaginary. MATLAB does not stop with an error; it
+returns $\sqrt{x-2}=i\sqrt{2-x}$. The real part is $\int5e^{4x}\cot(\sqrt{3x})\,dx$. The question may contain a typo, so ask
+which answer is expected.
+\end{examplebox}
+The lab files print \texttt{6.1935-0.62182i} (Simpson) and \texttt{6.178-0.6218i} (trapezoidal).
+
+
+\section{Past MATH373 exam questions, solved}
+Every final we have from 2015 to 2021 asks for an integral \textbf{with a given error bound}: find $h$, round the number of subintervals up, then evaluate.
+\begin{examplebox}[{Final, Summer 2020--21, Q2: composite Simpson, $\int_2^4\frac{dx}{1-2x}$ with accuracy $9\times10^{-5}$}]
+\textbf{(a)} $f=(1-2x)^{-1}$, $f'=2(1-2x)^{-2}$, $f''=8(1-2x)^{-3}$, $f'''=48(1-2x)^{-4}$, $f^{(4)}=384(1-2x)^{-5}$.
+On $[2,4]$ $\abs{1-2x}$ is smallest at $x=2$, so $K=\frac{384}{3^5}=1.580247$.
+\[
+\frac{(4-2)h^4}{180}(1.580247)\le9\times10^{-5}\ \Rightarrow\ h^4\le5.1258\times10^{-3}\ \Rightarrow\ h\le0.26757 .
+\]
+$2M=\frac{4-2}h=7.47$, up to the next even number: $\mathbf{2M=8}$, $\mathbf{M=4}$, recalculated $\mathbf{h=\frac28=0.25}$.\\
+\textbf{(b)}
+\begin{center}\small
+\begin{tabular}{c|ccccccccc}
+$x_i$ & 2 & 2.25 & 2.5 & 2.75 & 3 & 3.25 & 3.5 & 3.75 & 4\\\hline
+$-f(x_i)$ & 0.333333 & 0.285714 & 0.25 & 0.222222 & 0.2 & 0.181818 & 0.166667 & 0.153846 & 0.142857
+\end{tabular}
+\end{center}
+$S=-\frac{0.25}3\big[0.476190+4(0.843601)+2(0.616667)\big]=\mathbf{-0.423661}$. \ Exact $-\frac12\ln\frac73=-0.423649$, error $1.2\times10^{-5}$ \checkmark.
+\end{examplebox}
+\begin{examplebox}[{Final, Spring 2020--21, Q4: composite Simpson, $\int_2^3\frac{dx}{5-x}$ with accuracy $3\times10^{-6}$}]
+$f^{(4)}=\frac{24}{(5-x)^5}$, largest at $x=3$: $K=\frac{24}{2^5}=0.75$. \ $\frac{(3-2)h^4}{180}(0.75)\le3\times10^{-6}\Rightarrow h^4\le7.2\times10^{-4}\Rightarrow h\le0.16381$.\\
+$2M=\frac1h=6.10\to\mathbf{2M=8}$, $M=4$, $\mathbf{h=0.125}$. With $x_i=2,2.125,\dots,3$:
+\begin{align*}
+S&=\tfrac{0.125}3\big[f(2)+f(3)\big]+\tfrac{2(0.125)}3\big[f(2.25)+f(2.5)+f(2.75)\big]\\
+&\quad+\tfrac{4(0.125)}3\big[f(2.125)+f(2.375)+f(2.625)+f(2.875)\big]=\mathbf{0.405466}.
+\end{align*}
+Exact $\ln3-\ln2=0.405465$. (The model solution writes ``$M$ should be even''. The rule is that the number of subintervals, $2M$, is even;
+$M=3.05$ goes up to 4 simply because it is rounded up.)
+\end{examplebox}
+\begin{examplebox}[{Final make-up, Fall 2008: $\int_{1.2}^{1.7}f(x)f'(x)\,dx$ for $f=e^{x+1}$, ``with less possible error'', using Simpson $\frac13$ and trapezoidal, $h=0.1$}]
+Integrand $g(x)=e^{x+1}e^{x+1}=e^{2x+2}$. There are \textbf{5 subintervals, an odd number}, so Simpson cannot cover all of them: use it on four and the trapezoidal rule on one.
+The trapezoidal error is $-\frac{h^3}{12}g''$ and $g''$ grows with $x$, so put the trapezoid on the \textbf{first} subinterval.
+\begin{center}\small
+\begin{tabular}{c|cccccc}
+$x_i$ & 1.2 & 1.3 & 1.4 & 1.5 & 1.6 & 1.7\\\hline
+$g(x_i)$ & 81.450869 & 99.484316 & 121.510418 & 148.413159 & 181.272242 & 221.406416
+\end{tabular}
+\end{center}
+$\frac{0.1}2[g(1.2)+g(1.3)]=9.046759$, \ $\frac{0.1}3[g(1.3)+4g(1.4)+2g(1.5)+4g(1.6)+g(1.7)]=60.961590$, \ total $\mathbf{70.008349}$.\\
+Exact $\frac12(e^{5.4}-e^{4.4})=69.977774$, error $0.031$. (Trapezoid on the last subinterval instead: $70.0451$, error $0.067$. Trapezoidal everywhere: $70.2109$, error $0.233$.)
+\end{examplebox}
+\begin{examplebox}[{Exercises for the final, Q1: composite trapezoidal, $\int_0^1(8x^4-3x)\,dx$, accurate to $0.5$}]
+$f''=96x^2$, $K=96$: $\frac{96h^2}{12}\le0.5\Rightarrow h\le0.25$, $M=4$. \
+$T=\frac{0.25}2(0+5)+0.25(-0.71875-1+0.28125)=\mathbf{0.265625}$; exact $0.1$, error $0.166<0.5$ \checkmark.
+\end{examplebox}
+\begin{itemize}
+\item \textbf{Final, Fall 2015--16, Q3} is $\int_0^1(8x^3-3x)dx$ with $\varepsilon=0.5$, and \textbf{Final, Fall 2021, Q3} is $\frac{25}2\int_0^1ff'\,dx$ with $f=x^2+2$. Both are solved in Section 4
+($M=3$, $T=0.7222$; and $M=5$, $T=31.5$).
+\item \textbf{Exercises 4, Ex.\,1--3} are the same integrals as items 1 and 2 of the next section. The board solution of Ex.\,3 also gets $M=1633$.
+\item \textbf{Lab practice} with the lab files: $f=(60-2x)^2+(60-x)\cos\sqrt x$, \texttt{simpson(1,3,8)} $\to\mathbf{6294.301}$; \
+$f=(60-2x^2)+(60-x)\cos\sqrt x$, \texttt{trapezoidal(0.6,6,6)} $\to\mathbf{131.1577}$ (accurate value $131.1803$).
+\end{itemize}
+
+\section{Extra practice: older EMU papers (Math252)}
+\begin{enumerate}
+\item \textbf{Exercises 5, Ex.\,12--13:} trapezoidal with $M=10$, and Simpson with 9 points ($2M=8$, so \texttt{simpson(a,b,4)}):
+\begin{center}\small
+\begin{tabular}{l|c|c|c}
+integral & trapezoidal & Simpson & exact\\\hline
+$\int_{-1}^{1}\frac{dx}{1+x^2}$ & 1.567463 & 1.570784 & $\frac\pi2=1.570796$\\
+$\int_0^4x^2e^{-x}\,dx$ & 1.521628 & 1.525693 & $2-26e^{-4}=1.523793$
+\end{tabular}
+\end{center}
+\item \textbf{Exercises 5, Ex.\,14:} $M$ and $h$ for the trapezoidal rule, $\int_0^2xe^{-x}dx$, accuracy $5\times10^{-7}$.
+$f''=(x-2)e^{-x}$, $K=\abs{f''(0)}=2$: $\frac{(2-0)h^2}{12}(2)\le5\times10^{-7}\Rightarrow h\le1.224745\times10^{-3}$, $\frac2h=1632.99$
+$\Rightarrow\mathbf{M=1633}$, $h=\frac2{1633}=1.224740\times10^{-3}$.
+\item \textbf{Lab sheet:} $\int_0^3(x^3+\sin x+7)dx$, $M=10$: \texttt{simpson} $43.2400$, \texttt{trapezoidal} $43.4275$ (exact $43.239992$). \
+$\int_1^2(7x^2+3x+17)dx$, $M=7$: $37.8333$ and $37.8571$ (exact $\frac{227}{6}$; Simpson is exact for quadratics).
+\item \textbf{Lab Quiz 1 (2019), Q2:} $\int_0^6\big[(60-x)^2+(60-x)\tan\sqrt x\,\big]dx$. Careful: $\tan\sqrt x$ blows up at $x=\frac{\pi^2}4\approx2.467$, inside $[0,6]$, so this
+integral does not converge. The programs still print a number, but it changes with $M$ (Simpson: $19732.6$ for $M=10$, $19258.1$ for $M=20$), so it means nothing.
+\end{enumerate}
+
+\section{Calculator steps}
+\input{calc_07}
+
+\section{Formula sheet}
+\begin{formulabox}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}ll@{}}
+Trapezoidal & $\frac h2(f_0+f_1)$, \ $E=-\frac{h^3}{12}f''$\\
+Simpson $\frac13$ & $\frac h3(f_0+4f_1+f_2)$, \ $E=-\frac{h^5}{90}f^{(4)}$\\
+Simpson $\frac38$ & $\frac{3h}{8}(f_0+3f_1+3f_2+f_3)$, \ $E=-\frac{3h^5}{80}f^{(4)}$\\
+Composite $T$ & $h=\frac{b-a}{M}$: $\frac h2(f(a)+f(b))+h\sum_{i=1}^{M-1}f_i$, \ $E_T=-\frac{(b-a)h^2}{12}f''(c)$\\
+Composite $S$ & $h=\frac{b-a}{2M}$: $\frac h3(f(a)+f(b))+\frac{2h}3\sum f_{\text{even}}+\frac{4h}3\sum f_{\text{odd}}$, \ $E_S=-\frac{(b-a)h^4}{180}f^{(4)}(c)$
+\end{tabular}
+\end{formulabox}
+
+\section*{Where to read more (files in this folder)}
+\begin{itemize}
+\item \textit{MATLAB/}: the lab's own M-files (from the Math252 course archive).
+\item \textit{00\_Course\_Info/Past\_Exams/} and \textit{Exercises\_and\_Lab\_Practice/} (in the main folder): the papers behind the past exam section.
+\item \textit{00\_Course\_Info/Math252\_Practice/} (in the main folder): the older papers used in the extra practice section.
+\item \textit{LMS\_Materials/NUMERICAL INTEGRATIONnew(lesson8).pdf}: basic rules and proofs (pp.\,1--5), tabulated example (p.\,6), composite
+rules (pp.\,7--9), error analysis and exam questions (pp.\,10--13).
+\item \textit{LMS\_Materials/CHAPTER 7-1.pdf}: the same in full detail with seven past exam questions.
+\item \textit{LMS\_Materials/exercise1-2last lecture.pdf}, \textit{exercise.pdf}: exam-type exercises (above; the second
+exercise in the first file is solved in the Topic 6 notes).
+\item \textit{Class\_Photos/}: 4 Dec (rules, composite rules), 7 Dec (choosing $M$ and $h$), 11 Dec (Simpson examples, $2\pi\int\sqrt{1+9x^4}\,dx$),
+14 Dec (MATLAB lab; quiz Q3 is solved in Topic 6, Q5 in Topic 4).
+\end{itemize}
+\end{document}

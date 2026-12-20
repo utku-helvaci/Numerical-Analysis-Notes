@@ -1,0 +1,50 @@
+\simplesection
+\simplekey{\textbf{How to read.} \ $i$ counts the steps: $t_i=t_0+ih$, and $y_i$ is your calculated value at $t_i$. \ $f(t,y)$ is the right-hand side of $y'=f(t,y)$. \ A wavy line names the part above it.\\
+\textbf{Exams and the board} write $t_k$, $y_k$ for our $t_i$, $y_i$; for RK4 the board writes $t_n$, $y_n$. In RK4, $k_1,\dots,k_4$ are names of four slopes, not counters.}
+
+\begin{simplebox}[Euler]
+\given{$n=$ number of steps $=\frac{t_{\text{asked}}-t_0}{h}$ \qquad $i=0,1,\dots,n-1$}
+\[
+y_{i+1}=y_i+h\,\squig[0.45cm][0pt][3cm]{f(t_i,\,y_i)}{the slope at the start of the step}
+\]
+\[
+\Err\squig[0.45cm][0pt][3.6cm]{\abs{y_{\text{exact}}(t_n)-y_n}}{absolute error (if the exact solution is given)}
+\qquad\qquad
+\squig[0.45cm][0pt][4.2cm]{\frac{\abs{y_{\text{exact}}(t_n)-y_n}}{\abs{y_{\text{exact}}(t_n)}}\cdot100\%}{percentage relative error (only if they ask for it)}
+\]
+\eg{$y'=1+\frac yt$, $y(1)=1$, $h=0.5$: $y_1=2$, $y_2=3.166667$, $y_3=4.458333\approx y(2.5)$; exact $4.790727$, error $0.33239$, that is $6.94\%$.}
+\end{simplebox}
+
+\begin{simplebox}[Heun]
+\[
+y_{i+1}=y_i+\frac h2\Big[\squig[0.45cm][0pt][2.4cm]{f(t_i,\,y_i)}{slope at the start}+f\big(\squigup[0.35cm][0pt][2.6cm]{t_{i+1}}{the \textbf{new} time},\ \squig[0.45cm][0pt][3.6cm]{y_i+h\,f(t_i,y_i)}{$p_{i+1}$: Euler's guess (predictor)}\big)\Big]
+\]
+\eg{$y'=\frac{t}{y^3}-\frac{y}{2t}$, $y(1)=2$, $h=0.1$: $p_1=1.9125$, $y_1=1.920647$; \ $p_2=1.848870$, $y_2=1.855734\approx y(1.2)$.}
+\end{simplebox}
+
+\begin{simplebox}[Runge--Kutta 4 (RK4)]
+\given{calculate $k_1$ first, then $k_2$, then $k_3$, then $k_4$; the $6$ is $1+2+2+1$}
+\[
+y_{i+1}=y_i+\frac h6\Big[
+\squig[0.45cm][-2mm][2.0cm]{f(t_i,\,y_i)}{$k_1$: slope at the start}
++2\,\squig[0.45cm][0pt][3.3cm]{f\big(t_i{+}\tfrac h2,\ y_i{+}\tfrac h2k_1\big)}{$k_2$: slope in the middle (walk there with $k_1$)}
++2\,\squig[0.45cm][0pt][3.3cm]{f\big(t_i{+}\tfrac h2,\ y_i{+}\tfrac h2k_2\big)}{$k_3$: middle again\\(walk there with $k_2$)}
++\squig[0.45cm][0pt][3.1cm]{f\big(t_i{+}h,\ y_i{+}h\,k_3\big)}{$k_4$: slope at the end (walk there with $k_3$)}\Big]
+\]
+\eg{class 18 Dec, $y'=y-t^2+1$, $y(0)=0.5$, $h=0.2$: $k_1=1.5$, $k_2=1.64$, $k_3=1.654$, $k_4=1.7908$, \ $y_1=0.829293$; \ $y_2=1.214076\approx y(0.4)$, error $1.14\times10^{-5}$.}
+\given{The Lesson 9 slides put the $h$ inside every $k$ and write $\frac16$ in front. The $y$ is the same. Use the formula that the exam prints.}
+\end{simplebox}
+
+\begin{simplebox}[RK2 (any of them): excluded this year, you can skip it]
+\[
+y_{i+1}=y_i+h\Big[(1-a_2)\,f(t_i,y_i)+\squig[0.45cm][0pt][4.6cm]{a_2}{Heun $\frac12$, \ midpoint $1$, \ Ralston $\frac23$}\,
+f\Big(t_i+\frac{h}{2a_2},\ y_i+\frac{h}{2a_2}\,f(t_i,y_i)\Big)\Big]
+\]
+\eg{Ralston ($a_2=\frac23$, so $\frac h{2a_2}=\frac34h$), $y'=1+t-y^2$, $y(0)=1$, $h=0.2$: $y_1=1.02$, $y_2=1.065332\approx y(0.4)$.}
+\end{simplebox}
+
+\begin{simplebox}[How fast the error shrinks]
+\[
+\squig[0.45cm][0pt][3.8cm]{\text{Euler } O(h)\qquad\text{Heun, RK2 } O(h^2)\qquad\text{RK4 } O(h^4)}{half the step: the error gets 2, 4, 16 times smaller}
+\]
+\end{simplebox}

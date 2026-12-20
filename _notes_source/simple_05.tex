@@ -1,0 +1,55 @@
+\simplesection
+\simplekey{\textbf{How to read.} \ $N$ = how many points, $i=1,\dots,N$. \ Every $\sum$ here runs over all points: $\sum x_iy_i=x_1y_1+x_2y_2+\dots+x_Ny_N$.
+\ $\sum x_i^2$: square first, then add. \ $\left(\sum x_i\right)^2$: add first, then square. \ A wavy line names the part above it.\\
+\textbf{Slides and exams} write $k$ for our $i$ ($x_k$, $y_k$, $e_k$). $N$ is the same.}
+
+\begin{simplebox}[Least-squares line $y=Ax+B$]
+\[
+y=\squig[0.45cm][0pt][2.4cm]{\frac{N\sum x_iy_i-\sum x_i\sum y_i}{N\sum x_i^2-\left(\sum x_i\right)^2}}{$A$: the slope}\;x\;+\;
+\squig[0.45cm][0pt][2.8cm]{\frac{\sum x_i^2\sum y_i-\sum x_i\sum x_iy_i}{N\sum x_i^2-\left(\sum x_i\right)^2}}{$B$: the height at $x=0$}
+\]
+\[
+\text{On paper (marks!):}\quad\squig[0.45cm][0pt][6cm]{\Big(\sum x_i^2\Big)A+\Big(\sum x_i\Big)B=\sum x_iy_i,\qquad\Big(\sum x_i\Big)A+N\,B=\sum y_i}{the normal equations; the line above is their solution}
+\]
+\eg{$(1,2),(2,3),(3,5)$: $\sum x_i=6$, $\sum y_i=10$, $\sum x_i^2=14$, $\sum x_iy_i=23$: \ $A=\frac{3\cdot23-6\cdot10}{3\cdot14-36}=1.5$, \ $B=\frac{14\cdot10-6\cdot23}{6}=0.3333$.}
+\end{simplebox}
+
+\begin{simplebox}[The errors of a fitted curve $f$]
+\[
+\Err E_2(f)=\squig[0.45cm][0pt][6cm]{\sqrt{\frac1N\sum_{i=1}^{N}\big(f(x_i)-y_i\big)^2}}{$f(x_i)-y_i$: your final curve minus the data, with the \textbf{original} $x$ and $y$}
+\]
+\[
+E_1(f)=\frac1N\sum_{i=1}^{N}\abs{f(x_i)-y_i}\qquad E_\infty(f)=\max_i\abs{f(x_i)-y_i}
+\]
+\eg{the line $1.5x+0.3333$ above: errors $-0.1667,\ 0.3333,\ -0.1667$, \ $E_2=\sqrt{0.1667/3}=0.2357$.}
+\end{simplebox}
+
+\begin{simplebox}[Curves that are not lines: make them look like $Y=AX+B$]
+\given{use the line formula above with $X_i$ and $Y_i$ in place of $x_i$ and $y_i$, then go back}
+\begin{center}\small\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{l|l|l|l}
+curve & $Y$ & $X$ & back\\\hline
+$y=C\mathrm e^{Ax}$ & $\ln y$ & $x$ & $C=\mathrm e^B$\\
+$y=Cx^A$ & $\ln y$ & $\ln x$ & $C=\mathrm e^B$\\
+$y=Cx\mathrm e^{-Dx}$ & $\ln\frac yx$ & $x$ & $D=-A$, \ $C=\mathrm e^B$\\
+$y=\frac{L}{1+Dx^A}$ \ ($L$ given) & $\ln\big(\frac Ly-1\big)$ & $\ln x$ & $D=\mathrm e^B$\\
+$y=\frac{L}{1+C\mathrm e^{Ax}}$ \ ($L$ given) & $\ln\big(\frac Ly-1\big)$ & $x$ & $C=\mathrm e^B$\\
+$y=\frac1{Ax+B}$ & $\frac1y$ & $x$ & --\\
+$y=\frac x{Ax+B}$ & $\frac xy$ & $x$ & --\\
+$y=(Ax+B)^{-2}$ & $\frac1{\sqrt y}$ & $x$ & --\\
+$y=\frac Ax+B$ & $y$ & $\frac1x$ & --\\
+$y=\frac ax+bx^2$ & $xy$ & $x^3$ & $b=A$, \ $a=B$
+\end{tabular}
+\end{center}
+\eg{$y=C\mathrm e^{Ax}$ for $x=0,\dots,4$, $y=1.5,\,2.5,\,3.5,\,5,\,7.5$: \ $A=0.391202$, $B=0.457367$, $C=\mathrm e^B=1.5799$.}
+\end{simplebox}
+
+\begin{simplebox}[Parabola $y=Ax^2+Bx+C$, and power fit $y=Ax^M$]
+\[
+\squig[0.45cm][0pt][4cm]{\begin{pmatrix}\sum x_i^4&\sum x_i^3&\sum x_i^2\\\sum x_i^3&\sum x_i^2&\sum x_i\\\sum x_i^2&\sum x_i&N\end{pmatrix}}{solve with \textsf{Equation} $\to$ \textsf{3 Unknowns}}
+\begin{pmatrix}A\\B\\C\end{pmatrix}=\begin{pmatrix}\sum x_i^2y_i\\\sum x_iy_i\\\sum y_i\end{pmatrix}
+\qquad\qquad
+y=\squig[0.45cm][0pt][2.6cm]{\frac{\sum x_i^My_i}{\sum x_i^{2M}}}{$A$; the power $M$ is given}\,x^M
+\]
+\eg{parabola through $(-3,3),(0,1),(2,1),(4,3)$: $A=0.178462$, $B=-0.192495$, $C=0.850519$. \ $y=Ax^3$ for the class data: $A=0.590154$.}
+\end{simplebox}

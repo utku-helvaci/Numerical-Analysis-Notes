@@ -1,0 +1,68 @@
+\startsection
+\textbf{The problem.} A differential equation does not give you the curve $y(t)$. It only gives you its \textbf{slope} at every place: $y'=f(t,y)$. And it gives you \textbf{one point} where the curve starts.
+From these two things you have to find the curve. Many such equations cannot be solved by hand, so we walk along the curve in small steps.
+
+\textbf{Picture:} you stand at the start point in the fog. The equation tells you only the slope under your feet. You walk a small step in that direction, ask for the slope again, walk again.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=5.8cm,axis lines=left,xmin=-0.05,xmax=1.35,ymin=0.8,ymax=3.1,xtick={0,0.5,1},xticklabels={$t_0=0$,$t_1=0.5$,$t_2=1$},ytick={1,1.5,2.25,2.718},yticklabels={$1$,$1.5$,$2.25$,$2.718$},clip=false]
+\addplot[domain=0:1.06,samples=50,very thick,c-def]{exp(x)} node[pos=1,right]{\small true curve $\mathrm e^t$};
+\addplot[thick,c-ex,mark=*,mark size=2.4pt] coordinates {(0,1)(0.5,1.5)(1,2.25)} node[pos=1,right]{\small Euler};
+\draw[c-tip,very thick,<->] (axis cs:1,2.28)--(axis cs:1,2.69); \node[c-tip,right] at (axis cs:1.01,2.5){\small error};
+\node[below right,c-ex] at (axis cs:0.2,1.2){\small slope $1$}; \node[below right,c-ex] at (axis cs:0.72,1.8){\small slope $1.5$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{The same picture in numbers: $y'=y$, $y(0)=1$, $h=0.5$, find $y(1)$}
+\textbf{Read the question:} the rule for the slope is $f(t,y)=y$. Start: $t_0=0$, $y_0=1$. Step: $h=0.5$. From $0$ to $1$ that is $\frac{1-0}{0.5}=2$ steps.
+
+\textbf{Euler}, new height $=$ old height $+$ step $\times$ slope:
+\begin{itemize}
+\item Step 1: slope $f(0,1)=1$. \ $y_1=1+0.5\cdot1=\mathbf{1.5}$. \ This is our guess for $y(0.5)$.
+\item Step 2: slope $f(0.5,\,1.5)=1.5$. \ $y_2=1.5+0.5\cdot1.5=\mathbf{2.25}$. \ This is our guess for $y(1)$.
+\end{itemize}
+True: $y=\mathrm e^t$, $y(1)=2.718$. Euler is too low, because the curve gets steeper \emph{during} the step and Euler does not notice.
+
+\textbf{Heun} repairs exactly this. It looks at the slope at the \emph{end} of the step too, and takes the average:
+\begin{itemize}
+\item slope at the start: $1$. \ Go with Euler to a trial point: $p_1=1+0.5\cdot1=1.5$ (``predictor'').
+\item slope at the trial point: $f(0.5,\,1.5)=1.5$.
+\item average slope $\frac{1+1.5}2=1.25$. \ Now really go: $y_1=1+0.5\cdot1.25=\mathbf{1.625}$ (``corrector''). True: $1.6487$. Much better than Euler's $1.5$.
+\end{itemize}
+\textbf{RK4} asks for the slope four times: at the start, in the middle, in the middle again (with a better guess), and at the end. (Here the slope is always equal to the height, because $y'=y$.)
+\begin{itemize}
+\item start: \ $k_1=f(0,\,1)=1$.
+\item middle: go half a step with slope $k_1$: height $1+0.25\cdot1=1.25$. \ Slope there: $k_2=f(0.25,\,1.25)=1.25$.
+\item middle again: go half a step from the start, now with slope $k_2$: $1+0.25\cdot1.25=1.3125$. \ Slope there: $k_3=1.3125$.
+\item end: go the whole step from the start with slope $k_3$: $1+0.5\cdot1.3125=1.65625$. \ Slope there: $k_4=1.65625$.
+\item average slope, the middle ones count double: $\frac{1+2(1.25)+2(1.3125)+1.65625}6=1.296875$. \ Now really go: $y_1=1+0.5\cdot1.296875=\mathbf{1.6484}$. True: $1.6487$. Almost perfect.
+\end{itemize}
+
+\subsection*{Every symbol in this topic}
+\begin{symtab}
+\sym{$y'$ or $\frac{dy}{dt}$}{The slope of the unknown curve.}{$y'=y$}
+\sym{$f(t,y)$}{The right-hand side: the \emph{rule} that gives the slope. Put in $t$ and $y$, get a slope.}{$y'=t-y$: $f(2,3)=2-3=-1$}
+\sym{$y(0)=1$}{The start: at $t=0$ the height is $1$. Called ``initial value''.}{$t_0=0$, $y_0=1$}
+\sym{I.V.P.}{Initial value problem: the equation together with the start.}{$y'=y$, $y(0)=1$}
+\sym{$h$}{Step size in $t$.}{$0.5$}
+\sym{$t_i$}{Time after $i$ steps: $t_{i+1}=t_i+h$.}{$t_0=0,\ t_1=0.5,\ t_2=1$}
+\sym{$y_i$}{Your \emph{calculated} height at $t_i$.}{$y_2=2.25$}
+\sym{$y(t_i)$}{The \emph{true} height at $t_i$. (Brackets: true. Small number: calculated.)}{$y(1)=2.718$}
+\sym{$p_{i+1}$}{Heun's trial point.}{$p_1=1.5$}
+\sym{$k_1,k_2,k_3,k_4$}{The four slopes of RK4. The small numbers are names, not a counter.}{$k_1=f(t_i,y_i)$}
+\sym{exact solution}{The true formula, if the question gives it. Use it only at the end, to calculate the error.}{$y=\mathrm e^t$}
+\sym{error}{$\abs{y_{\text{exact}}-y_{\text{approx.}}}$}{$\abs{2.718-2.25}=0.468$}
+\sym{percentage relative error}{The error compared with the true value, in percent: $\frac{\abs{y_{\text{exact}}-y_{\text{approx.}}}}{\abs{y_{\text{exact}}}}\cdot100\%$.}{$\frac{0.468}{2.718}\cdot100\%=17.2\%$}
+\sym{$O(h)$, $O(h^2)$, $O(h^4)$}{How fast the error gets small. Half the step: 2, 4, 16 times smaller. This number is the \textbf{order} of the method.}{Euler 1, Heun 2, RK4 4}
+\sym{local / global error}{Local: the new mistake made in one step. Global: all mistakes together at the end.}{}
+\sym{$[0,3]$}{The question often gives a long interval but asks for $y(0.4)$ only. Then stop at $0.4$.}{}
+\end{symtab}
+
+\subsection*{How to start every question}
+\begin{enumerate}
+\item Write $f(t,y)=\dots$ \ (the right-hand side of $y'=\dots$; if $y'$ is not alone, solve for it first).
+\item Write $t_0$, $y_0$, $h$. (They give the number of steps $N$ instead of $h$? Then $h=\frac{b-a}N$.)
+\item Count the steps: (the $t$ they ask for $-\ t_0$) $\div\ h$. Draw a line with $t_0,t_1,t_2,\dots$
+\item Do one step completely, write the new $y$, then do the next step with the \emph{new} $t$ and $y$.
+\end{enumerate}

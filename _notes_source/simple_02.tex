@@ -1,0 +1,32 @@
+\simplesection
+\simplekey{\textbf{How to read.} \ $i$ counts the rounds: $(x_0,y_0)$ is the start, $(x_{i+1},y_{i+1})$ the point after $(x_i,y_i)$. \ $\partial_xf_1$ means $\frac{\partial f_1}{\partial x}$ (Section 0).
+\ The small letters $a,\dots,f$ above the parts are the names from your own formula. A wavy line names the part above it.\\
+\textbf{Slides} write $(x_n,y_n)$ in the fixed point method and $P_k=(p_k,q_k)$ in Newton. Both are our $(x_i,y_i)$.}
+
+\begin{simplebox}[Newton for two equations]
+\given{everything at the current point $(x_i,y_i)$}
+\[
+x_{i+1}=x_i+\frac{\nm{b}{\partial_yf_1}\,\nm{f}{f_2}-\nm{d}{\partial_yf_2}\,\nm{e}{f_1}}
+{\squig[0.45cm][0pt][4.2cm]{\nm{a}{\partial_xf_1}\,\nm{d}{\partial_yf_2}-\nm{b}{\partial_yf_1}\,\nm{c}{\partial_xf_2}}{determinant of $J$; if it is $0$, the method stops}}
+\qquad
+y_{i+1}=y_i+\frac{\nm{c}{\partial_xf_2}\,\nm{e}{f_1}-\nm{a}{\partial_xf_1}\,\nm{f}{f_2}}{\nm{a}{\partial_xf_1}\,\nm{d}{\partial_yf_2}-\nm{b}{\partial_yf_1}\,\nm{c}{\partial_xf_2}}
+\]
+\[
+\Err\squig[0.45cm][0pt][4.4cm]{\max\big\{\abs{f_1(x_{i+1},y_{i+1})},\ \abs{f_2(x_{i+1},y_{i+1})}\big\}}{$\norm{\mathbf F}_\infty$: the bigger of the two sizes}
+\]
+\eg{$x^3+y-1=0$, $y^3-x+1=0$ from $(0.75,0.25)$: $(0.998516,\,0.158754)$, then $(0.993474,\,0.019526)$, error $6.53\times10^{-3}$.}
+\end{simplebox}
+
+\begin{simplebox}[Fixed point for two equations ($\alpha,\beta,\gamma,\delta$)]
+\given{$a=\partial_xf_1$, \ $b=\partial_yf_1$, \ $c=\partial_xf_2$, \ $d=\partial_yf_2$: the same four as in Newton, but only at the start $(x_0,y_0)$, calculated once}
+\[
+x_{i+1}=x_i+\squig[0.45cm][0pt][1cm]{\frac{-d}{ad-bc}}{$\alpha$}\,f_1(x_i,y_i)+\squig[0.45cm][0pt][1cm]{\frac{b}{ad-bc}}{$\beta$}\,f_2(x_i,y_i)
+\]
+\[
+y_{i+1}=y_i+\squig[0.45cm][0pt][1cm]{\frac{c}{ad-bc}}{$\gamma$}\,f_1(x_i,y_i)+\squig[0.45cm][0pt][1cm]{\frac{-a}{ad-bc}}{$\delta$}\,f_2(x_i,y_i)
+\]
+\[
+\Err\max\big\{\abs{f_1(x_{i+1},y_{i+1})},\ \abs{f_2(x_{i+1},y_{i+1})}\big\}
+\]
+\eg{$x^2+y^2-3=0$, $xy-1=0$, $(0.5,1.5)$: $a=1$, $b=3$, $c=1.5$, $d=0.5$, so $\alpha=\frac18$, $\beta=-\frac34$, $\gamma=-\frac38$, $\delta=\frac14$; \ $(x_1,y_1)=(0.625,\,1.625)$.}
+\end{simplebox}

@@ -1,0 +1,82 @@
+\calclegend
+
+The calculator's $\mem{x}$ plays the role of $t$, and $\mem{y}$ is $y$. Type the right-hand side $f(t,y)$ \textbf{one time} with the $\mem{x}$ and $\mem{y}$ keys. The steps move $\mem{x}$ and $\mem{y}$ to the right place,
+so you always run \textbf{the same line} again (scroll up to it). You never substitute numbers.
+
+\begin{calcbox}[{Euler}]
+Example: class 14 Dec, $y'=1+\frac yt$, $y(1)=1$, $h=0.5$. Type $f$ as $1+\mem{y}\div\mem{x}$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{3.1cm}rrr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{step 1} & \textbf{step 2} & \textbf{step 3}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{t_0}$ & \sto{x} & $t_0$ & $1$ &  & \\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{y_0}$ & \sto{y} & $y_0$ & $1$ &  & \\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{h}$ & \sto{A} & step size & $0.5$ &  & \\
+\rowcolor{c-calc!9}4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f}(\mem{x},\mem{y})$ & \sto{B} & slope & $2$ & $2.333333$ & $2.583333$\\
+\rowcolor{c-calc!9}5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{y}+\mem{A}\,\mem{B}$ & \sto{y} & \textbf{new} $y$ & $2$ & $3.166667$ & $4.458333$\\
+\rowcolor{c-calc!9}6 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{x}+\mem{A}$ & \sto{x} & new $t$ & $1.5$ & $2$ & $2.5$\\
+\end{tabular}\end{center}
+\textbf{Repeat lines 4--6.}
+\end{calcbox}
+
+\begin{calcbox}[{Heun}]
+Example: Final, Spring 2020--21, $y'=\frac t{y^3}-\frac y{2t}$, $y(1)=2$, $h=0.1$, find $y(1.2)$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.4cm}rr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{step 1} & \textbf{step 2}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{t_0}$ & \sto{x} & $t_0$ & $1$ & \\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{y_0}$ & \sto{y} & $y_0$ & $2$ & \\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{h}$ & \sto{A} & step size & $0.1$ & \\
+\rowcolor{c-calc!9}4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f}(\mem{x},\mem{y})$ & \sto{B} & first slope & $-0.875$ & $-0.717764$\\
+\rowcolor{c-calc!9}5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{y}$ & \sto{z} & keep the old $y$ & $2$ & $1.920647$\\
+\rowcolor{c-calc!9}6 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{x}+\mem{A}$ & \sto{x} & new $t$ & $1.1$ & $1.2$\\
+\rowcolor{c-calc!9}7 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{z}+\mem{A}\,\mem{B}$ & \sto{y} & predictor $p_{i+1}$ & $1.9125$ & $1.84887$\\
+\rowcolor{c-calc!9}8 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f}(\mem{x},\mem{y})$ & \sto{C} & second slope (same line as 4) & $-0.712069$ & $-0.58049$\\
+\rowcolor{c-calc!9}9 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{z}+\frac{\mem{A}}{2}\,\left(\mem{B}+\mem{C}\right)$ & \sto{y} & \textbf{new} $y$ & $1.920647$ & $1.855734$\\
+\end{tabular}\end{center}
+\textbf{Repeat lines 4--9.} Write down lines 4, 7, 8 and 9 for each step: these are $f(t_i,y_i)$, $p_{i+1}$, $f(t_{i+1},p_{i+1})$ and $y_{i+1}$.
+\end{calcbox}
+
+\begin{calcbox}[{Runge--Kutta 4 (RK4), as in class: no $h$ inside the $k$'s}]
+Example: class 18 Dec, $y'=y-t^2+1$, $y(0)=0.5$, $h=0.2$, find $y(0.4)$. Type $f$ as $\mem{y}-\mem{x}^2+1$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.4cm}rr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{step 1} & \textbf{step 2}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{t_0}$ & \sto{x} & $t_0$ & $0$ & \\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{y_0}$ & \sto{y} & $y_0$ & $0.5$ & \\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{h}$ & \sto{A} & step size & $0.2$ & \\
+\rowcolor{c-calc!9}4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f}(\mem{x},\mem{y})$ & \sto{B} & $\mathbf{k_1}$ & $1.5$ & $1.789293$\\
+\rowcolor{c-calc!9}5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{y}$ & \sto{z} & keep the old $y$ & $0.5$ & $0.829293$\\
+\rowcolor{c-calc!9}6 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{x}+\frac{\mem{A}}{2}$ & \sto{x} & half a step & $0.1$ & $0.3$\\
+\rowcolor{c-calc!9}7 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{z}+\frac{\mem{A}\,\mem{B}}{2}$ & \sto{y} & walk there with $k_1$ & $0.65$ & $1.008223$\\
+\rowcolor{c-calc!9}8 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f}(\mem{x},\mem{y})$ & \sto{C} & $\mathbf{k_2}$ (same line as 4) & $1.64$ & $1.918223$\\
+\rowcolor{c-calc!9}9 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{z}+\frac{\mem{A}\,\mem{C}}{2}$ & \sto{y} & walk there with $k_2$ & $0.664$ & $1.021116$\\
+\rowcolor{c-calc!9}10 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f}(\mem{x},\mem{y})$ & \sto{D} & $\mathbf{k_3}$ (same line) & $1.654$ & $1.931116$\\
+\rowcolor{c-calc!9}11 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{x}+\frac{\mem{A}}{2}$ & \sto{x} & the other half step & $0.2$ & $0.4$\\
+\rowcolor{c-calc!9}12 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{z}+\mem{A}\,\mem{D}$ & \sto{y} & walk there with $k_3$ & $0.8308$ & $1.215516$\\
+\rowcolor{c-calc!9}13 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f}(\mem{x},\mem{y})$ & \sto{E} & $\mathbf{k_4}$ (same line) & $1.7908$ & $2.055516$\\
+\rowcolor{c-calc!9}14 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{z}+\frac{\mem{A}}{6}\left(\mem{B}+2\,\mem{C}+2\,\mem{D}+\mem{E}\right)$ & \sto{y} & \textbf{new} $y$ & $0.829293$ & $1.214076$\\
+\end{tabular}\end{center}
+\textbf{Repeat lines 4--14.} Lines 4, 8, 10 and 13 are the \emph{same} line: scroll up to it. Nothing to do with $\mem{x}$ at the end: it is already the new $t$.\\
+$\mem{B},\mem{C},\mem{D},\mem{E}$ are $k_1,k_2,k_3,k_4$. Write them down in every step: the exam wants to see them.\\
+If the exam prints the version with $h$ inside every $k$ (as on the Lesson 9 slides), write down $\mem{A}\mem{B}$, $\mem{A}\mem{C}$, $\mem{A}\mem{D}$, $\mem{A}\mem{E}$ as your $k$'s. The $y$ is the same.
+\end{calcbox}
+
+\begin{calcbox}[{RK2: Ralston and midpoint (excluded this year)}]
+Example: exam question in last year's handout, $y'=1+t-y^2$, $y(0)=1$, $h=0.2$, Ralston, find $y(0.4)$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.4cm}rr@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{step 1} & \textbf{step 2}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{t_0}$ & \sto{x} & $t_0$ & $0$ & \\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{y_0}$ & \sto{y} & $y_0$ & $1$ & \\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{h}$ & \sto{A} & step size & $0.2$ & \\
+\rowcolor{c-calc!9}4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f}(\mem{x},\mem{y})$ & \sto{B} & $k_1$ & $0$ & $0.1596$\\
+\rowcolor{c-calc!9}5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{y}$ & \sto{z} & keep the old $y$ & $1$ & $1.02$\\
+\rowcolor{c-calc!9}6 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{x}+\frac{3\,\mem{A}}{4}$ & \sto{x} & Ralston: $\frac34$ of a step & $0.15$ & $0.35$\\
+\rowcolor{c-calc!9}7 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{z}+\frac{3\,\mem{A}\,\mem{B}}{4}$ & \sto{y} &  & $1$ & $1.04394$\\
+\rowcolor{c-calc!9}8 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{f}(\mem{x},\mem{y})$ & \sto{C} & $k_2$ (same line as 4) & $0.15$ & $0.260189$\\
+\rowcolor{c-calc!9}9 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{z}+\frac{\mem{A}\,\left(\mem{B}+2\,\mem{C}\right)}{3}$ & \sto{y} & \textbf{new} $y$ & $1.02$ & $1.065332$\\
+\rowcolor{c-calc!9}10 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \mem{x}+\frac{\mem{A}}{4}$ & \sto{x} & finish the step: new $t$ & $0.2$ & $0.4$\\
+\end{tabular}\end{center}
+\textbf{Repeat lines 4--10.}\\
+\textbf{Midpoint instead:} line 6 $\mem{x}+\frac{\mem{A}}2\to\sto{x}$, \ line 7 $\mem{z}+\frac{\mem{A}\,\mem{B}}2\to\sto{y}$, \ line 9 $\mem{z}+\mem{A}\,\mem{C}\to\sto{y}$, \ line 10 $\mem{x}+\frac{\mem{A}}2\to\sto{x}$.
+\end{calcbox}

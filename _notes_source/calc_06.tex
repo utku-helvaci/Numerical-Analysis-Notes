@@ -1,0 +1,66 @@
+\calclegend
+
+\begin{calcbox}[{Store the function values once}]
+Define $\fkey{f}(x)$. Store only the lines your formula needs. \ Example: Final, Fall 2021, $f=x-4x^2$, $x=1$, $h=0.04$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.9cm}r@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{example}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{p}$ & \sto{x} & the point & $1$\\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{h}$ & \sto{A} & step size & $0.04$\\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{x})$ & \sto{B} & $f_0$ & $-3$\\
+4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{x}+\mem{A})$ & \sto{C} & $f_1$ & $-3.2864$\\
+5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{x}-\mem{A})$ & \sto{D} & $f_{-1}$ & $-2.7264$\\
+6 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{x}+2\,\mem{A})$ & \sto{E} & $f_2$ & $-3.5856$\\
+7 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{x}-2\,\mem{A})$ & \sto{F} & $f_{-2}$ & $-2.4656$\\
+8 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \fkey{f}(\mem{x}-3\,\mem{A})$ & \sto{y} & $f_{-3}$ & $-2.2176$\\
+\end{tabular}\end{center}
+Then the formulas are short:
+\end{calcbox}
+
+\begin{calcbox}[{Every difference formula in letters}]
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l|l|r}
+\textbf{formula} & \textbf{type} & \textbf{example}\\\hline
+forward $f'$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{C}-\mem{B}}{\mem{A}}$ & $-7.16$\\
+backward $f'$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{B}-\mem{D}}{\mem{A}}$ & $-6.84$\\
+central $f'$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{C}-\mem{D}}{2\,\mem{A}}$ & $-7$\\
+3-point forward $f'$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{4\,\mem{C}-3\,\mem{B}-\mem{E}}{2\,\mem{A}}$ & $-7$\\
+3-point backward $f'$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{3\,\mem{B}-4\,\mem{D}+\mem{F}}{2\,\mem{A}}$ & $-7$\\
+5-point $f'$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{8\,\mem{C}-8\,\mem{D}-\mem{E}+\mem{F}}{12\,\mem{A}}$ & $-7$\\
+central $f''$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{C}-2\,\mem{B}+\mem{D}}{\mem{A}^{2}}$ & $-8$\\
+5-point $f''$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{16\,\mem{C}-30\,\mem{B}+16\,\mem{D}-\mem{E}-\mem{F}}{12\,\mem{A}^{2}}$ & $-8$\\
+4-point backward $f''$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{2\,\mem{B}-5\,\mem{D}+4\,\mem{F}-\mem{y}}{\mem{A}^{2}}$ & $-8$\\
+\end{tabular}\end{center}
+Exact for the example: $f'(1)=1-8=-7$, \ $f''(1)=-8$. \ Forward versions of the 4-point formula: use $f(\mem{x}+\mem{A})$, $f(\mem{x}+2\mem{A})$, $f(\mem{x}+3\mem{A})$ in $\mem{D},\mem{F},\mem{y}$.\\
+\textbf{Check:} \textsf{CATALOG} $\to$ \textsf{Func Analysis} $\to$ \textsf{Derivative(d/dx)} gives $f'$ at a point. Set the angle unit to \textbf{Radian}.
+\end{calcbox}
+
+\begin{calcbox}[{Best step size $h$}]
+Store $\qn\varepsilon\to\sto{E}$ and $\qn M\to\sto{F}$. Then type one line. Example column: $\varepsilon=8\times10^{-6}$, $M=1$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l|l|r}
+\textbf{formula} & \textbf{type} & \textbf{example $h$}\\\hline
+central $f'$, \ $M=\max\abs{f'''}$ & \rule[-3.4ex]{0pt}{8.4ex}$\displaystyle \left(\frac{3\,\mem{E}}{\mem{F}}\right)^{1/3}$ & $0.028845$\\
+3-point forward/backward $f'$, \ $M=\max\abs{f'''}$ & \rule[-3.4ex]{0pt}{8.4ex}$\displaystyle \left(\frac{6\,\mem{E}}{\mem{F}}\right)^{1/3}$ & $0.036342$\\
+5-point $f'$, \ $M=\max\abs{f^{(5)}}$ & \rule[-3.4ex]{0pt}{8.4ex}$\displaystyle \left(\frac{45\,\mem{E}}{4\,\mem{F}}\right)^{1/5}$ & $0.155185$\\
+central $f''$, \ $M=\max\abs{f^{(4)}}$ & \rule[-3.4ex]{0pt}{8.4ex}$\displaystyle \left(\frac{48\,\mem{E}}{\mem{F}}\right)^{1/4}$ & $0.139985$\\
+4-point $f''$, \ $M=\max\abs{f^{(4)}}$ & \rule[-3.4ex]{0pt}{8.4ex}$\displaystyle \left(\frac{144\,\mem{E}}{11\,\mem{F}}\right)^{1/4}$ & $0.101161$\\
+5-point $f''$, \ $M=\max\abs{f^{(6)}}$ & \rule[-3.4ex]{0pt}{8.4ex}$\displaystyle \left(\frac{240\,\mem{E}}{\mem{F}}\right)^{1/6}$ & $0.352547$\\
+\end{tabular}\end{center}
+\textbf{$M=0$} (polynomial of low degree) and a total error $\qn{\varepsilon_1}$ is given: 3-point formulas $h=4\qn\varepsilon\div\qn{\varepsilon_1}$, 5-point $f'$: $h=3\qn\varepsilon\div(2\qn{\varepsilon_1})$.
+\end{calcbox}
+
+\begin{calcbox}[{How big is the total error? (the bound $\Psi(h)$)}]
+Store $\qn h\to\sto{A}$, $\qn\varepsilon\to\sto{E}$, $\qn M\to\sto{F}$. Then type one line. Example: 3-point forward, $\sin x$, $h=0.03634$, $\varepsilon=8\times10^{-6}$, $M=1$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l|l|r}
+\textbf{formula} & \textbf{type} & \textbf{example}\\\hline
+central $f'$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{E}}{\mem{A}}+\frac{\mem{F}\,\mem{A}^{2}}{6}$ & --\\
+3-point forward/backward $f'$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{4\,\mem{E}}{\mem{A}}+\frac{\mem{F}\,\mem{A}^{2}}{3}$ & $0.001321$\\
+5-point $f'$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{3\,\mem{E}}{2\,\mem{A}}+\frac{\mem{F}\,\mem{A}^{4}}{30}$ & --\\
+central $f''$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{4\,\mem{E}}{\mem{A}^{2}}+\frac{\mem{F}\,\mem{A}^{2}}{12}$ & --\\
+4-point $f''$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{12\,\mem{E}}{\mem{A}^{2}}+\frac{11\,\mem{F}\,\mem{A}^{2}}{12}$ & --\\
+5-point $f''$ & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{16\,\mem{E}}{3\,\mem{A}^{2}}+\frac{\mem{F}\,\mem{A}^{4}}{90}$ & --\\
+\end{tabular}\end{center}
+The first part is the rounding error, the second part is the truncation error. Use it to check that your $h$ really gives a total error below the allowed one.
+\end{calcbox}

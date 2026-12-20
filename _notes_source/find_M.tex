@@ -1,0 +1,25 @@
+\begin{methodbox}[{how to find $M$, the biggest value of a derivative}]
+$M$ looks scary but it is only \textbf{one number}: the biggest size of some derivative on the interval. ``Size'' means: ignore a minus sign.
+\begin{enumerate}
+\item Read in the error formula \textbf{which} derivative you need ($f''$, $f'''$, $f^{(4)}$, \dots).
+\item Differentiate that many times, one step at a time.
+\item Put the \textbf{left end} and the \textbf{right end} of the interval into that derivative.
+\item $M$ is the bigger of the two numbers, without the minus sign.
+\end{enumerate}
+For $\mathrm e^x$, $\ln x$, $\frac1x$, $\sqrt x$, $2^x$, $x^n$ the biggest value is at one of the two ends. For $\sin$ and $\cos$: if the interval contains a point where it is $1$ or $-1$, then that
+part is $1$; if not, check the ends. Not sure (for example $x\mathrm e^{-x}$)? Make a table of the derivative on the calculator (\textsf{Table} app) and take the biggest number.
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{l|l|l|l|l}
+$f$ & $f'$ & $f''$ & $f'''$ & $f^{(4)}$\\\hline
+$\mathrm e^x$ & $\mathrm e^x$ & $\mathrm e^x$ & $\mathrm e^x$ & $\mathrm e^x$\\
+$\mathrm e^{-x}$ & $-\mathrm e^{-x}$ & $\mathrm e^{-x}$ & $-\mathrm e^{-x}$ & $\mathrm e^{-x}$\\
+$\ln x$ & $\frac1x$ & $-\frac1{x^2}$ & $\frac2{x^3}$ & $-\frac6{x^4}$\\
+$\frac1x$ & $-\frac1{x^2}$ & $\frac2{x^3}$ & $-\frac6{x^4}$ & $\frac{24}{x^5}$\\
+$\sin x$ & $\cos x$ & $-\sin x$ & $-\cos x$ & $\sin x$\\
+$\cos x$ & $-\sin x$ & $-\cos x$ & $\sin x$ & $\cos x$\\
+$2^x$ & $2^x\ln2$ & $2^x(\ln2)^2$ & $2^x(\ln2)^3$ & $2^x(\ln2)^4$\\
+$x^4$ & $4x^3$ & $12x^2$ & $24x$ & $24$
+\end{tabular}
+\end{center}
+\textbf{Example.} $f=\ln x$ on $[1,4]$, third derivative: $f'''=\frac2{x^3}$. Left end: $\frac2{1}=2$. Right end: $\frac2{64}=0.031$. The bigger one is $2$, so $M=2$.
+\end{methodbox}

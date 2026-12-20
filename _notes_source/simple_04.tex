@@ -1,0 +1,43 @@
+\simplesection
+\simplekey{\textbf{How to read.} \ $\sum_{i=0}^{n}a_i=a_0+a_1+\dots+a_n$ (add them all), \quad $\prod_{j=0}^{n}a_j=a_0\cdot a_1\cdots a_n$ (multiply them all), \quad
+$j\ne i$ under the sign: skip $j=i$. \quad $n!=1\cdot2\cdots n$. \quad $\abs{\ }$: drop the minus. \quad A wavy line names the part above it.\\
+\textbf{Slides and exams} write $N$ for our $n$ and $k$ for our $i$.}
+
+\begin{simplebox}[Lagrange polynomial and its error]
+\given{$n=$ number of points $-1$ \quad (3 points: $n=2$) \qquad points $(x_0,y_0),\dots,(x_n,y_n)$}
+\[
+P_n(x)=\sum_{i=0}^{n}y_i\,\squig[0.45cm][0pt][5cm]{\prod_{\substack{j=0\\j\ne i}}^{n}\frac{x-x_j}{x_i-x_j}}{is $1$ at $x_i$ and $0$ at every other node\\(slides: $L_{n,i}(x)$)}
+\]
+\[
+\Err\squig[0.45cm][-4mm][2.6cm]{\abs{E_n(x)}\le{}}{true error is at most this}
+\frac{\displaystyle\abs{\prod_{i=0}^{n}(x-x_i)}}{\squig[0.45cm][0pt][2cm]{(n+1)!}{3 points: $3!=6$}}\;
+\squig[0.45cm][7mm][4.6cm]{\max_{t\,\in\,[x_0,\,x_n]}\abs{f^{(n+1)}(t)}}{$M$: biggest size of $f^{(n+1)}$ on $[a,b]=[x_0,x_n]$, first to last node (calculator Table)}
+\]
+\eg{$(0,1),(2,6),(3,11)$, $x=1$: \ $P_2(1)=0.3333+6-3.6667=2.6667$. \ $\sin x$ at $0,\frac\pi4,\frac\pi2$, $x=\frac\pi6$, $M=1$: \ $\abs{E_2}\le\frac{0.143548}{6}=0.0239$.}
+\end{simplebox}
+
+\begin{simplebox}[Newton polynomial (divided differences)]
+\given{table: row $i$ belongs to $x_i$; column $0$ holds the $y$-values, $D_{i,0}=y_i$}
+\[
+P_n(x)=\sum_{i=0}^{n}\squig[0.45cm][-9mm][2.6cm]{D_{i,i}}{the diagonal of the table ($a_i$)}\ \squig[0.45cm][8mm][2.6cm]{\prod_{j=0}^{i-1}(x-x_j)}{for $i=0$: nothing to multiply, $=1$}
+\qquad\qquad
+D_{i,j}=\frac{D_{i,j-1}-D_{i-1,j-1}}{\squig[0.45cm][0pt][3.6cm]{x_i-x_{i-j}}{this row's $x$ minus the $x$ that is $j$ rows up}}
+\]
+\[
+\Err\text{the same as Lagrange}
+\]
+\eg{$2^x$ at $0,1,2,3$: diagonal $1,\ 1,\ 0.5,\ 0.166667$; \ $P_3(2.5)=1+2.5+1.875+0.3125=5.6875$.}
+\end{simplebox}
+
+\begin{simplebox}[Error for the whole interval (``uniform''), only for equal distances $h$]
+\[
+\Err\abs{E_n(x)}\le
+\begin{cases}
+\dfrac{h^2}{8}\,\max\abs{f''} & n=1\ \ (2\text{ points})\\[1.1em]
+\dfrac{h^3}{9\sqrt3}\,\max\abs{f'''} & n=2\ \ (3\text{ points})\\[1.1em]
+\dfrac{h^4}{24}\,\max\abs{f^{(4)}} & n=3\ \ (4\text{ points})
+\end{cases}
+\qquad\squig[0.45cm][0pt][3.6cm]{\max\text{ on }[x_0,x_n]}{the same $M$ as above}
+\]
+\eg{$\sin x$, $h=\frac\pi4$, 3 points, $M=1$: \ $\frac{(\pi/4)^3}{9\sqrt3}=0.0311$.}
+\end{simplebox}

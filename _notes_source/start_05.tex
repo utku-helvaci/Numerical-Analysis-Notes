@@ -1,0 +1,98 @@
+\startsection
+\textbf{The problem.} You measured some points. Measurements are never perfect, so the points do not lie exactly on a nice curve. \textbf{Curve fitting} means: find the simple curve that passes
+\emph{as close as possible} to all points. It does not have to go through any of them.
+
+\textbf{Difference to Topic 4:} interpolation goes exactly \emph{through} the points. Curve fitting goes \emph{between} them.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=5.4cm,axis lines=left,xmin=0.4,xmax=3.8,ymin=0.9,ymax=6,xtick={1,2,3},ytick={2,3,5},xlabel={$x$},clip=false]
+\addplot[domain=0.6:3.5,thick,c-def]{1.5*x+0.33333} node[pos=0.98,above left]{\small the line $f(x)=1.5x+0.333$};
+\addplot[only marks,mark=*,mark size=2.6pt,black] coordinates {(1,2)(2,3)(3,5)};
+\draw[c-tip,very thick] (axis cs:1,2)--(axis cs:1,1.8333); \draw[c-tip,very thick] (axis cs:2,3)--(axis cs:2,3.3333); \draw[c-tip,very thick] (axis cs:3,5)--(axis cs:3,4.8333);
+\node[c-tip,right] at (axis cs:2.03,3.03){\small error $e_2$};
+\node[above left] at (axis cs:1,2){\small $(1,2)$}; \node[below right] at (axis cs:3.02,4.75){\small $(3,5)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+The red pieces are the errors: how far the curve is from each point, measured \textbf{up and down}. ``Least squares'' means: choose the line so that the sum of the \emph{squared} errors is as small
+as possible. Why squared? So that $+$ and $-$ errors cannot cancel each other, and big errors count more.
+
+\subsection*{Every symbol in this topic}
+\begin{symtab}
+\sym{$(x_i,y_i)$}{Point number $i$ from the table.}{$(1,2),(2,3),(3,5)$}
+\sym{$N$}{How many points. (Here it \emph{is} the number of points, not minus 1 as in Topic 4.)}{$N=3$}
+\sym{$y=Ax+B$}{A straight line. $A$ = slope, $B$ = height at $x=0$. Both are unknown: you have to find them.}{$y=1.5x+0.333$}
+\sym{$\sum x_i$}{Add the whole $x$ column.}{$1+2+3=6$}
+\sym{$\sum x_i^2$}{Square first, \emph{then} add.}{$1+4+9=14$ (not $6^2=36$)}
+\sym{$\sum x_iy_i$}{Multiply in every row, then add.}{$1\cdot2+2\cdot3+3\cdot5=23$}
+\sym{$f(x_i)$}{The value of \emph{your} curve at $x_i$.}{$f(2)=1.5(2)+0.333=3.333$}
+\sym{$e_i=f(x_i)-y_i$}{The error at one point (also called residual).}{$3.333-3=0.333$}
+\sym{$E_2(f)$}{``RMS error'': square the errors, add, divide by $N$, take the root. One number that says how good the curve is. Small is good.}{$\sqrt{0.16667/3}=0.2357$}
+\sym{$E_1(f)$, \ $E_\infty(f)$}{Average size of the errors; biggest size of the errors.}{$0.2222$; \ $0.3333$}
+\sym{$\hat y(7)$}{An estimate: put $x=7$ into your curve.}{$1.5(7)+0.333=10.83$}
+\sym{normal equations}{The two equations that give $A$ and $B$. ``Normal'' is only a name.}{see below}
+\sym{$\ln$}{The natural logarithm, the opposite of $\mathrm e^x$.}{$\ln(\mathrm e^3)=3$, \ $\mathrm e^{\ln5}=5$}
+\sym{linearize}{Change a curved formula into the form $Y=AX+B$, so that you can use the straight-line method.}{$y=C\mathrm e^{Ax}\to\ln y=Ax+\ln C$}
+\sym{$X,\ Y$ (capital)}{The new columns after linearizing. $x,y$ (small) are the original data.}{$X=x$, \ $Y=\ln y$}
+\end{symtab}
+
+\subsection*{A tiny example, very slowly: the best line for $(1,2),(2,3),(3,5)$}
+\textbf{Step 1. Table with sums.}
+\begin{center}\small
+\begin{tabular}{c|c|c|c}
+$x_i$ & $y_i$ & $x_i^2$ & $x_iy_i$\\\hline
+1 & 2 & 1 & 2\\ 2 & 3 & 4 & 6\\ 3 & 5 & 9 & 15\\\hline
+$\sum=6$ & $\sum=10$ & $\sum=14$ & $\sum=23$
+\end{tabular}
+\end{center}
+\textbf{Step 2. Put the sums into the two normal equations:}
+\begin{align*}
+\Big(\sum x_i^2\Big)A+\Big(\sum x_i\Big)B&=\sum x_iy_i & &\to & 14A+6B&=23\\
+\Big(\sum x_i\Big)A+N\,B&=\sum y_i & &\to & 6A+3B&=10
+\end{align*}
+\textbf{Step 3. Solve them.} Multiply the second equation by $2$: $12A+6B=20$. Subtract it from the first: $2A=3$, so $A=1.5$. Put it back: $6(1.5)+3B=10\Rightarrow B=\frac13$.\\
+So the line is $\mathbf{f(x)=1.5x+0.3333}$.
+
+\textbf{Step 4. Error.}
+\begin{center}\small
+\begin{tabular}{c|c|c|c|c}
+$x_i$ & $y_i$ & $f(x_i)$ & $e_i=f(x_i)-y_i$ & $e_i^2$\\\hline
+1 & 2 & 1.8333 & $-0.1667$ & 0.0278\\ 2 & 3 & 3.3333 & $0.3333$ & 0.1111\\ 3 & 5 & 4.8333 & $-0.1667$ & 0.0278\\\hline
+& & & & $\sum=0.1667$
+\end{tabular}
+\end{center}
+$E_2=\sqrt{\frac{0.1667}3}=\mathbf{0.2357}$. Finished. Every curve fitting question is these four steps, sometimes with a trick before step 1 (linearizing).
+
+\subsection*{Solving two or three equations (Cramer's rule)}
+For \ $aA+bB=e$, \ $cA+dB=f$ you can always use: \quad
+$\Delta=ad-bc$, \qquad $A=\dfrac{ed-bf}{\Delta}$, \qquad $B=\dfrac{af-ec}{\Delta}$.\\
+$\Delta$ (``delta'') is the \textbf{determinant}. Above: $\Delta=14\cdot3-6\cdot6=6$, \ $A=\frac{23\cdot3-6\cdot10}6=1.5$, \ $B=\frac{14\cdot10-23\cdot6}6=\frac13$ \checkmark.\\
+Three equations (parabola): use the calculator (\textsf{Equation} $\to$ \textsf{3 Unknowns}). By hand, a $3\times3$ determinant is
+\[
+\begin{vmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{vmatrix}=a_1(b_2c_3-b_3c_2)-b_1(a_2c_3-a_3c_2)+c_1(a_2b_3-a_3b_2),
+\]
+and for the first unknown you replace the \emph{first} column by the right-hand sides, for the second unknown the second column, and so on. Then divide by $\Delta$.
+
+\subsection*{Linearizing: why, and how}
+The normal equations only work for a straight line. But the exam gives curves like $y=C\mathrm e^{Ax}$. The trick: take $\ln$ or turn the fraction around until the formula looks like
+\[
+(\text{something you can calculate})\;=\;A\cdot(\text{something you can calculate})\;+\;B .
+\]
+The left something is $Y$. The something next to $A$ is $X$. Then do steps 1--3 with $X$ and $Y$.
+
+\textbf{The only logarithm rules you need:}
+\[
+\ln(ab)=\ln a+\ln b,\quad\ \ln\frac ab=\ln a-\ln b,\quad\ \ln(a^n)=n\ln a,\quad\ \ln(\mathrm e^u)=u,\quad\ \ln C=B\ \Leftrightarrow\ C=\mathrm e^B .
+\]
+\textbf{The usual exam curves, line by line:}
+\begin{itemize}
+\item $y=C\mathrm e^{Ax}$. \ Take $\ln$: $\ln y=\ln C+\ln\mathrm e^{Ax}=\ln C+Ax$. \ So $Y=\ln y$, $X=x$, $B=\ln C$. At the end $C=\mathrm e^B$.
+\item $y=Cx^A$. \ Take $\ln$: $\ln y=\ln C+A\ln x$. \ So $Y=\ln y$, $X=\ln x$, $C=\mathrm e^B$.
+\item $y=Cx\mathrm e^{-Dx}$. \ First divide by $x$: $\frac yx=C\mathrm e^{-Dx}$. Then $\ln$: $\ln\frac yx=\ln C-Dx$. \ So $Y=\ln\frac yx$, $X=x$, slope $A=-D$, $C=\mathrm e^B$.
+\item $y=\frac{30}{1+Dx^A}$. \ Turn it around: $\frac{30}y=1+Dx^A$. Move the 1: $\frac{30}y-1=Dx^A$. Then $\ln$: $\ln\big(\frac{30}y-1\big)=\ln D+A\ln x$.
+\item $y=\frac1{Ax+B}$. \ Turn it around: $\frac1y=Ax+B$. \ So $Y=\frac1y$, $X=x$. No logarithm needed.
+\item $y=\frac x{Ax+B}$. \ Turn it around and multiply by $x$: $\frac xy=Ax+B$. \ So $Y=\frac xy$, $X=x$.
+\item $y=(Ax+B)^{-2}$. \ This is $\frac1{(Ax+B)^2}$. Turn around and take the root: $\frac1{\sqrt y}=Ax+B$.
+\end{itemize}
+\textbf{Two mistakes almost everybody makes:} (1) forgetting to go back from $B$ to $C=\mathrm e^B$; (2) calculating $E_2$ with $X$ and $Y$. The error is always calculated with the \emph{original} $x,y$ and the final curve.

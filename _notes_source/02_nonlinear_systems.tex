@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage{math373notes}
+
+\begin{document}
+\maketopic{2}{Iterative Solution of Nonlinear Systems}
+{Fixed-point iteration for systems (the $\alpha,\beta,\gamma,\delta$ construction) \textbullet{} Newton's method with the Jacobian}
+{\textbf{Built from:} LMS \textit{3-NONLINEAR SYSTEMS.pdf} (slides), \textit{NON syst.pdf} (handwritten fixed-point example; its pages 4--6 are
+blank in the original upload, nothing is missing), \textit{newton.pdf} (Newton example), and Exercises 8--10 of the midterm exercise sheet.
+All iterations were recomputed; small differences from the slides come from their intermediate rounding (pointed out where it matters).}
+
+\tableofcontents
+
+\input{start_02}
+\input{simple_02}
+
+%======================================================================
+\section{The problem}
+Find $(x^*,y^*)$ such that
+\[
+f_1(x,y)=0,\qquad f_2(x,y)=0 \qquad\Longleftrightarrow\qquad \mathbf F(\mathbf X)=\mathbf 0,\quad
+\mathbf X=\begin{pmatrix}x\\y\end{pmatrix},\ \mathbf F=\begin{pmatrix}f_1\\f_2\end{pmatrix}.
+\]
+Geometrically $(x^*,y^*)$ is an intersection point of the two curves $f_1=0$ and $f_2=0$, so a sketch gives the starting point $(x_0,y_0)$
+(in exams the starting point is usually given).
+
+\begin{defbox}[{Jacobian matrix and the error used in this course}]
+\[
+J(x,y)=\begin{pmatrix}\dfrac{\partial f_1}{\partial x}&\dfrac{\partial f_1}{\partial y}\\[8pt]
+\dfrac{\partial f_2}{\partial x}&\dfrac{\partial f_2}{\partial y}\end{pmatrix}
+\qquad\qquad
+\varepsilon=\norm{\mathbf F(x_i,y_i)}_\infty=\max\{\abs{f_1(x_i,y_i)},\ \abs{f_2(x_i,y_i)}\}.
+\]
+(The residual error in the $\infty$-norm. Also possible: $\norm{\mathbf X_{i}-\mathbf X_{i-1}}_\infty=\max\{\abs{x_i-x_{i-1}},\abs{y_i-y_{i-1}}\}$.)
+\end{defbox}
+
+%======================================================================
+\section{Fixed-point iteration for systems}
+Rewrite the system as $x=g_1(x,y)$, $y=g_2(x,y)$ and iterate
+\[
+\boxed{\;x_{i+1}=g_1(x_i,y_i),\qquad y_{i+1}=g_2(x_i,y_i)\;}\qquad i=0,1,2,\dots
+\]
+(both new values are computed from the \emph{old} pair).
+
+\begin{thmbox}[{convergence}]
+Let $R=\{a\le x\le A,\ b\le y\le B\}$ contain exactly one solution $(\xi,\eta)$. If
+\begin{enumerate}
+\item $g_1,g_2$ are defined and continuously differentiable in $R$,
+\item $(x_0,y_0)$ and all iterates $(x_i,y_i)$ stay in $R$,
+\item in $R$:\qquad $\abs{\dfrac{\partial g_1}{\partial x}}+\abs{\dfrac{\partial g_1}{\partial y}}<1$\quad and\quad
+$\abs{\dfrac{\partial g_2}{\partial x}}+\abs{\dfrac{\partial g_2}{\partial y}}<1$\qquad (i.e.\ $\norm{J(\mathbf G)}<1$),
+\end{enumerate}
+then $x_i\to\xi$, $y_i\to\eta$.
+\end{thmbox}
+\begin{plainbox}
+$R$ is a rectangle around the solution, and $(\xi,\eta)$ (``xi'' and ``eta'') is the true solution. Number 3 is the important one. It is the same rule as $\abs{g'}<1$ in Topic 1, but now each formula has two derivatives, so you add
+their sizes. In the exam you do not have to find such $g_1,g_2$ by trying: the $\alpha,\beta,\gamma,\delta$ method below builds them so that all these derivatives are about $0$.
+\end{plainbox}
+
+\subsection{Constructing a convergent iteration ($\alpha,\beta,\gamma,\delta$ method)}
+A random rearrangement rarely satisfies condition 3. The course uses
+\begin{methodbox}[{building $g_1,g_2$}]
+\[
+g_1(x,y)=x+\alpha f_1(x,y)+\beta f_2(x,y),\qquad
+g_2(x,y)=y+\gamma f_1(x,y)+\delta f_2(x,y),\qquad \alpha\delta\ne\beta\gamma .
+\]
+Choose the constants so that all four partial derivatives of $g_1,g_2$ \textbf{vanish at the starting point} $(x_0,y_0)$:
+\[
+\left.\begin{aligned}
+\frac{\partial g_1}{\partial x}=0:&\quad 1+\alpha\frac{\partial f_1}{\partial x}+\beta\frac{\partial f_2}{\partial x}=0\\
+\frac{\partial g_1}{\partial y}=0:&\quad \alpha\frac{\partial f_1}{\partial y}+\beta\frac{\partial f_2}{\partial y}=0
+\end{aligned}\right\}\ 2\times2\text{ for }\alpha,\beta
+\]
+\[
+\left.\begin{aligned}
+\frac{\partial g_2}{\partial x}=0:&\quad \gamma\frac{\partial f_1}{\partial x}+\delta\frac{\partial f_2}{\partial x}=0\\
+\frac{\partial g_2}{\partial y}=0:&\quad 1+\gamma\frac{\partial f_1}{\partial y}+\delta\frac{\partial f_2}{\partial y}=0
+\end{aligned}\right\}\ 2\times2\text{ for }\gamma,\delta
+\]
+(all partial derivatives evaluated at $(x_0,y_0)$). Solve each $2\times2$ system by elimination/substitution or a calculator,
+then iterate. Near $(x_0,y_0)$ the partial derivatives of $g_1,g_2$ are $\approx0$, so the convergence condition holds.
+\end{methodbox}
+\begin{notebox}[{Why this works}]
+In matrix form the four conditions read $I+AJ(\mathbf X_0)=0$ with $A=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}$, so
+$A=-J(\mathbf X_0)^{-1}$ and $\mathbf X_{i+1}=\mathbf X_i-J(\mathbf X_0)^{-1}\mathbf F(\mathbf X_i)$: it is Newton's method with the Jacobian
+frozen at the starting point. Hence the first step equals the first Newton step; after that it converges linearly instead of quadratically.
+\end{notebox}
+
+\begin{examplebox}[{handout: $x^2+y^2-3=0$, $xy-1=0$, $(x_0,y_0)=(0.5,1.5)$; find $(x_1,y_1)$ and the error}]
+$g_1=x+\alpha(x^2+y^2-3)+\beta(xy-1)$, $g_2=y+\gamma(x^2+y^2-3)+\delta(xy-1)$.
+\[
+\frac{\partial g_1}{\partial x}=1+\alpha(2x)+\beta y,\ \ \frac{\partial g_1}{\partial y}=\alpha(2y)+\beta x
+\ \Rightarrow\
+\begin{cases}1+\alpha(1)+\beta(1.5)=0\\ \alpha(3)+\beta(0.5)=0\end{cases}
+\Rightarrow\ \alpha=\tfrac18,\ \beta=-\tfrac34 ,
+\]
+\[
+\frac{\partial g_2}{\partial x}=\gamma(2x)+\delta y,\ \ \frac{\partial g_2}{\partial y}=1+\gamma(2y)+\delta x
+\ \Rightarrow\
+\begin{cases}\gamma(1)+\delta(1.5)=0\\ 1+\gamma(3)+\delta(0.5)=0\end{cases}
+\Rightarrow\ \gamma=-\tfrac38,\ \delta=\tfrac14 .
+\]
+So $x_{i+1}=x_i+\frac18(x_i^2+y_i^2-3)-\frac34(x_iy_i-1)$,\quad $y_{i+1}=y_i-\frac38(x_i^2+y_i^2-3)+\frac14(x_iy_i-1)$.\\
+With $f_1(0.5,1.5)=-0.5$, $f_2(0.5,1.5)=-0.25$:\quad $x_1=0.5-0.0625+0.1875=\mathbf{5/8}$,\quad $y_1=1.5+0.1875-0.0625=\mathbf{13/8}$.\\
+Error: $\max\{\abs{f_1(\frac58,\frac{13}8)},\abs{f_2(\frac58,\frac{13}8)}\}=\max\{\frac1{32},\frac1{64}\}=\mathbf{3.125\times10^{-2}}$.
+(Continuing: $(0.617188,1.617188)$, error $3.8\times10^{-3}$; exact solution $(0.618034,\,1.618034)$.)
+\end{examplebox}
+
+\begin{examplebox}[{slides: $\sqrt{x+y}+xy-2.3=0$, $x^3-y^3-9xy=0$, $(x_0,y_0)=(1.92,0.44)$, 2 iterations}]
+Partial derivatives at $(1.92,0.44)$: $\frac{\partial f_1}{\partial x}=\frac1{2\sqrt{x+y}}+y=0.765$, $\frac{\partial f_1}{\partial y}=\frac1{2\sqrt{x+y}}+x=2.245$,
+$\frac{\partial f_2}{\partial x}=3x^2-9y=7.0992$, $\frac{\partial f_2}{\partial y}=-3y^2-9x=-17.86$.
+\[
+\begin{cases}1+0.765\alpha+7.0992\beta=0\\ 2.245\alpha-17.86\beta=0\end{cases}\Rightarrow \alpha=-0.603,\ \beta=-0.0758;
+\]
+\[
+\begin{cases}0.765\gamma+7.0992\delta=0\\ 1+2.245\gamma-17.86\delta=0\end{cases}\Rightarrow \gamma=-0.240,\ \delta=0.0258.
+\]
+$g_1=x-0.603(\sqrt{x+y}+xy-2.3)-0.0758(x^3-y^3-9xy)$,\\ $g_2=y-0.240(\sqrt{x+y}+xy-2.3)+0.0258(x^3-y^3-9xy)$.
+\begin{center}\small
+\begin{tabular}{c|cc|ccc}
+$i$ & $x_i$ & $y_i$ & $\abs{f_1}$ & $\abs{f_2}$ & $\norm{\mathbf F}_\infty$\\\hline
+0 & 1.92 & 0.44 & 0.08103 & 0.61050 & 0.61050\\
+1 & 1.917420 & 0.404794 & $4.1\times10^{-5}$ & $2.4\times10^{-3}$ & $2.4\times10^{-3}$\\
+2 & 1.917575 & 0.404723 & $5.1\times10^{-6}$ & $3.7\times10^{-5}$ & $\mathbf{3.7\times10^{-5}}$
+\end{tabular}
+\end{center}
+The slides round to $(1.91757,\,0.4047)$ and therefore report $\varepsilon=\max\{5.98\times10^{-5},\,4\times10^{-4}\}=4\times10^{-4}$.
+\end{examplebox}
+
+\begin{examplebox}[{slides: $\cos(x+5y)-(x+y^2)+2.46=0$, $y^2(2-x)-x^3=0$, $(x_0,y_0)=(0.9,1.5)$}]
+\textbf{Calculator in radians!} From the four conditions at $(0.9,1.5)$:
+$\alpha=0.0822$, $\beta=0.1811$, $\gamma=0.1165$, $\delta=-0.0462$, so
+\[
+x_{i+1}=x_i+0.082\big[\cos(x_i+5y_i)-(x_i+y_i^2)+2.46\big]+0.1811\big[y_i^2(2-x_i)-x_i^3\big],
+\]
+\[
+y_{i+1}=y_i+0.1166\big[\cos(x_i+5y_i)-(x_i+y_i^2)+2.46\big]-0.0461\big[y_i^2(2-x_i)-x_i^3\big].
+\]
+$(x_1,y_1)=(1.117,\,1.278)$,\quad $(x_2,y_2)=(1.130,\,1.282)$,\quad
+$\norm{\mathbf F(x_2,y_2)}_\infty=\max\{1.2\times10^{-3},\,1.30\times10^{-2}\}\approx1.3\times10^{-2}$
+(at the rounded point $(1.129,1.281)$ the slides get $\max\{4.6\times10^{-3},9.8\times10^{-3}\}$).
+\end{examplebox}
+
+%======================================================================
+\section{Newton's method for nonlinear systems}
+\textbf{Idea.} Near your point, replace both curves by straight lines (``linearize''), and go to the place where the two \emph{lines} cross. The current point is called $(p_i,q_i)$:
+\[
+f_j(p_i+\Delta p,\,q_i+\Delta q)\approx f_j(p_i,q_i)+\frac{\partial f_j}{\partial x}\Delta p+\frac{\partial f_j}{\partial y}\Delta q=0,\quad j=1,2
+\quad\Longrightarrow\quad J(P_i)\,\Delta P=-\mathbf F(P_i).
+\]
+\begin{methodbox}[{Newton's method in two dimensions (outline)}]
+Given $P_i=(p_i,q_i)$:
+\begin{enumerate}
+\item \textbf{Evaluate the function:} $\mathbf F(P_i)=\begin{pmatrix}f_1(p_i,q_i)\\f_2(p_i,q_i)\end{pmatrix}$.
+\item \textbf{Evaluate the Jacobian} $J(P_i)$.
+\item \textbf{Solve} the $2\times2$ linear system $J(P_i)\,\Delta P=-\mathbf F(P_i)$ for $\Delta P=\begin{pmatrix}\Delta p\\\Delta q\end{pmatrix}$
+\quad (``Way 1'': $\Delta P=-J^{-1}\mathbf F$; ``Way 2'': elimination/Cramer).
+\item \textbf{Next point:} $P_{i+1}=P_i+\Delta P$, i.e.\ $\Delta p=p_{i+1}-p_i$, $\Delta q=q_{i+1}-q_i$. Repeat.
+\end{enumerate}
+For $J=\begin{pmatrix}a&b\\c&d\end{pmatrix}$:\quad
+$\Delta p=\dfrac{-f_1d+bf_2}{ad-bc}$,\qquad $\Delta q=\dfrac{-af_2+cf_1}{ad-bc}$.
+\end{methodbox}
+Near the solution this is very fast (the number of correct digits doubles each step), if the determinant $ad-bc$ is not $0$ there. The price: new derivatives in every step.
+
+\begin{examplebox}[{\textit{newton.pdf}: circle $x^2+y^2=3$ and hyperbola $xy=1$, start $(0.5,1.5)$}]
+$\mathbf F=\begin{pmatrix}x^2+y^2-3\\xy-1\end{pmatrix}$, \ $J=\begin{pmatrix}2x&2y\\y&x\end{pmatrix}$, \ system
+$\begin{pmatrix}2x&2y\\y&x\end{pmatrix}\begin{pmatrix}\Delta x\\\Delta y\end{pmatrix}=\begin{pmatrix}-x^2-y^2+3\\-xy+1\end{pmatrix}$.
+\begin{center}\small
+\begin{tabular}{c|c|c|c|c}
+$i$ & $J(P_i)$ & $-\mathbf F(P_i)$ & $\Delta x=\Delta y$ & $P_{i+1}$\\\hline
+0 & $\begin{pmatrix}1&3\\1.5&0.5\end{pmatrix}$ & $\begin{pmatrix}0.5\\0.25\end{pmatrix}$ & $0.125$ & $(0.625,\ 1.625)$\\[8pt]
+1 & $\begin{pmatrix}1.25&3.25\\1.625&0.625\end{pmatrix}$ & $\begin{pmatrix}-0.03125\\-0.015625\end{pmatrix}$ & $-0.00694$ & $(0.61806,\ 1.61806)$\\[8pt]
+2 & $\begin{pmatrix}1.23612&3.23612\\1.61806&0.61806\end{pmatrix}$ & $\begin{pmatrix}-0.000096\\-0.000048\end{pmatrix}$ & $-0.0000216$ & $(0.61803,\ 1.61803)$
+\end{tabular}
+\end{center}
+Error $\norm{\mathbf F(x_3,y_3)}_\infty\approx10^{-9}$ (the handout, rounding to 5 d.p., quotes $2\times10^{-5}$).
+The other three intersection points follow by symmetry: $(\pm0.61803,\pm1.61803)$, $(\pm1.61803,\pm0.61803)$ with equal signs.
+\end{examplebox}
+
+\begin{examplebox}[{slides: $x^2-\frac23y^2-\frac13=0$, $\frac{x^2}{2}-x+y-8=0$, start $(3.795,4.594)$}]
+$J=\begin{pmatrix}2x&-\frac43y\\x-1&1\end{pmatrix}$. \ At $P_0$: $\mathbf F=\begin{pmatrix}-1.199\times10^{-3}\\1.25\times10^{-5}\end{pmatrix}$,
+$J=\begin{pmatrix}7.59&-6.1253\\2.795&1\end{pmatrix}$.
+\[
+\begin{cases}7.59\,\Delta p-6.1253\,\Delta q=1.199\times10^{-3}\\ 2.795\,\Delta p+\Delta q=-1.25\times10^{-5}\end{cases}
+\Rightarrow\ \Delta p=4.542\times10^{-5},\ \ \Delta q=-1.395\times10^{-4}
+\]
+$P_1=(3.795045,\ 4.593861)$ with $\norm{\mathbf F(P_1)}_\infty\approx1.1\times10^{-8}$: already converged.
+\begin{notebox}[{Watch your rounding}]
+The slides round $x_1=3.795045$ to $3.7951$ (should be $3.7950$); the second iteration then starts from a worse point and the error
+is reported as $1.86\times10^{-3}$. Keep at least 5--6 significant digits in Newton's method, otherwise rounding, not the method,
+determines the error.
+\end{notebox}
+\end{examplebox}
+
+%======================================================================
+\section{Fixed point vs.\ Newton on the same system}
+For $x^2+y^2=3$, $xy=1$ from $(0.5,1.5)$ (exact $0.618034$, $1.618034$):
+\begin{center}\small
+\begin{tabular}{c|cc|cc}
+& \multicolumn{2}{c|}{fixed point ($\alpha,\beta,\gamma,\delta$)} & \multicolumn{2}{c}{Newton}\\
+$i$ & $(x_i,y_i)$ & $\norm{\mathbf F}_\infty$ & $(x_i,y_i)$ & $\norm{\mathbf F}_\infty$\\\hline
+1 & $(0.625000,\ 1.625000)$ & $3.1\times10^{-2}$ & $(0.625000,\ 1.625000)$ & $3.1\times10^{-2}$\\
+2 & $(0.617188,\ 1.617188)$ & $3.8\times10^{-3}$ & $(0.618056,\ 1.618056)$ & $9.6\times10^{-5}$\\
+3 & $(0.618134,\ 1.618134)$ & $4.5\times10^{-4}$ & $(0.618034,\ 1.618034)$ & $9.3\times10^{-10}$
+\end{tabular}
+\end{center}
+Same first step, then linear vs.\ quadratic convergence.
+
+%======================================================================
+\section{Practice: midterm exercise sheet, Exercises 8--10 (2 iterations)}
+\begin{enumerate}[leftmargin=*,label=\textbf{Ex \arabic*.},start=8]
+\item $x^2+y-3=0$, $x+y^2-5=0$, $(p_0,q_0)=(0.6,1.5)$. \ $J(P_0)=\begin{pmatrix}1.2&1\\1&3\end{pmatrix}$ gives
+$\alpha=-1.15385$, $\beta=0.38462$, $\gamma=0.38462$, $\delta=-0.46154$.\\
+Fixed point: $(1.088462,\ 2.053846)$, $(0.931139,\ 2.004038)$, $\norm{\mathbf F}_\infty=0.129$ (slow: the start is far from the root).\\
+Newton: $(1.088462,2.053846)$, $(1.003682,1.999809)$, $(1.000008,1.999998)\to$ exact solution $(1,2)$.
+\item $x^2-y-0.2=0$, $-x+y^2-0.3=0$, $(p_0,q_0)=(1.2,1.2)$. \ $\alpha=\delta=-0.50420$, $\beta=\gamma=-0.21008$.\\
+Fixed point: $(1.192437,\ 1.221849)$, $(1.192308,\ 1.221596)$, $\norm{\mathbf F}_\infty=1.1\times10^{-5}$. \ (Newton limit $(1.192309,\,1.221601)$.)
+\item $(x-1)^3-y=0$, $(x-1)^2+(y-\frac12)^2-4=0$, $(p_0,q_0)=(2.3,1.9)$ (also the exercise at the end of the slides).
+$J(P_0)=\begin{pmatrix}5.07&-1\\2.6&2.8\end{pmatrix}$, $\alpha=-0.16671$, $\beta=-0.05954$, $\gamma=0.15480$, $\delta=-0.30186$.\\
+Fixed point: $(2.271327,\ 2.051625)$, $(2.269378,\ 2.044930)$, $\norm{\mathbf F}_\infty=1.9\times10^{-3}$. \ (Newton limit $(2.269406,\,2.045512)$.)
+\end{enumerate}
+
+\begin{tipbox}
+\begin{itemize}
+\item Write the four partial derivatives symbolically first, then substitute $(x_0,y_0)$; the two $2\times2$ systems are
+``$\alpha,\beta$ from $\partial g_1$'' and ``$\gamma,\delta$ from $\partial g_2$''.
+\item The $\alpha,\beta,\gamma,\delta$ are computed \textbf{once} (at $(x_0,y_0)$) and then kept fixed for all iterations.
+\item Newton: recompute $\mathbf F$ \emph{and} $J$ at every new point. Present each step as ``$J\,\Delta P=-\mathbf F$'' with numbers.
+\item Finish with the error $\varepsilon=\max\{\abs{f_1},\abs{f_2}\}$ at the last point. Trigonometric functions: radians.
+\end{itemize}
+\end{tipbox}
+
+%======================================================================
+\section{MATLAB}
+\begin{matlabcode}[{Newton's method for a 2x2 system}]
+F = @(X) [X(1)^2 + X(2)^2 - 3;  X(1)*X(2) - 1];
+J = @(X) [2*X(1), 2*X(2);  X(2), X(1)];
+X = [0.5; 1.5];
+for i = 1:10
+    dP = J(X) \ (-F(X));          % solve J*dP = -F  (never invert J explicitly)
+    X  = X + dP;
+    fprintf('%d  %.6f  %.6f  %.2e\n', i, X(1), X(2), norm(F(X), inf));
+    if norm(dP, inf) < 1e-8, break, end
+end
+fsolve(F, [0.5; 1.5])            % Optimization Toolbox check
+\end{matlabcode}
+
+\subsection{The lab files (folder \textit{MATLAB})}
+\begin{enumerate}
+\item Type $f_1,f_2$ into \texttt{g2.m} (there $x$ is \texttt{x1} and $y$ is \texttt{x2}) and the four partial derivatives into \texttt{jf2.m}.
+\item Call \texttt{newtonsystem2(x0,y0)} or \texttt{fixedpointsystem2(x0,y0)}. \texttt{valuesx.m} computes $\alpha,\beta,\gamma,\delta$ exactly as in
+Section 2.1, and \texttt{valuesy.m} solves $J\Delta P=-\mathbf F$; leave these two unchanged.
+\end{enumerate}
+Both stop at $10^{-3}$ or after 10 iterations. Row 1 of the table is the starting point, so $(x_1,y_1)$ is in row 2. The last iterate is
+computed but \emph{not printed}, and if there is no ``converged'' message, the method failed.
+
+\section{Past MATH373 exam questions, solved}
+\begin{examplebox}[{Midterm, Fall 2021--22, Q4: $x^3+y-1=0$, \ $y^3-x+1=0$, two Newton iterations from $(0.75,0.25)$, and $\norm{\mathbf F(x_2,y_2)}_\infty$}]
+$J=\begin{pmatrix}3x^2&1\\-1&3y^2\end{pmatrix}$.\\
+\textbf{Step 1:} $\mathbf F=\begin{pmatrix}-0.328125\\0.265625\end{pmatrix}$, $J=\begin{pmatrix}1.6875&1\\-1&0.1875\end{pmatrix}$, $\Delta P=(0.248516,\,-0.091246)$, $(x_1,y_1)=\mathbf{(0.998516,\,0.158754)}$.\\
+\textbf{Step 2:} $\mathbf F=\begin{pmatrix}0.154309\\0.005485\end{pmatrix}$, $J=\begin{pmatrix}2.991104&1\\-1&0.075608\end{pmatrix}$, $\Delta P=(-0.005042,\,-0.139228)$, $(x_2,y_2)=\mathbf{(0.993474,\,0.019526)}$.\\
+$\norm{\mathbf F(x_2,y_2)}_\infty=\max\{7.6\times10^{-5},\,6.53\times10^{-3}\}=\mathbf{6.53\times10^{-3}}$. \ Exact root $(1,0)$.
+\end{examplebox}
+\begin{examplebox}[{Midterm 1 make-up, Fall 2008, Q2: $e^{x-3y}-y^2+x^2+3=0$, \ $x^2+2y^2-9=0$, root with $0.5\le x\le1.3$, $1.5\le y\le2.2$, two Newton iterations}]
+No starting point is given: take the middle of the box, $(0.9,1.85)$.\\ $J=\begin{pmatrix}e^{x-3y}+2x&-3e^{x-3y}-2y\\2x&4y\end{pmatrix}$.\\
+$(x_1,y_1)=(1.003312,\,2.006627)$, \ $(x_2,y_2)=\mathbf{(0.997776,\,2.000568)}$ with $\norm{\mathbf F}_\infty=1.0\times10^{-4}$. \ Root $(0.997760,\,2.000559)$.
+\end{examplebox}
+\begin{notebox}[{Correction: Exercises for the midterm, Q2 ($y=x^3$, $4x^2+9y^2=36$, start $(1.2,1.8)$)}]
+The solved sheet has a decimal slip in $J^{-1}$ ($0.0216624$ instead of $0.216624$), so its $\Delta P=(0.008781,\dots)$ and $(x_1,y_1)=(1.208781,1.826515)$ are wrong. Correct:
+$\det J=149.568$, $\Delta P=(0.022818,\,0.026573)$, $(x_1,y_1)=\mathbf{(1.222818,\,1.826573)}$; second step $(x_2,y_2)=\mathbf{(1.222370,\,1.826449)}$ with $\norm{\mathbf F}_\infty\approx10^{-6}$.
+A check that catches it: solve $J\Delta P=-\mathbf F$ and substitute $\Delta P$ back.
+\end{notebox}
+\begin{itemize}
+\item \textbf{Lab Quiz 1-A, Q2:} $2x^2-x-3y+1=0$, $3x-3y-1=0$ from $(0.9,0.9)$. \texttt{fixedpointsystem2}: \textbf{6} iterations, converges; \texttt{newtonsystem2}: \textbf{7}, converges.
+Why is Newton slow here? Eliminating $y$ gives $2(x-1)^2=0$, a \emph{double} root $(1,\frac23)$, so $\det J=0$ at the root and the error only halves in each step.
+\item \textbf{Lab Quiz 1-B, Q2:} $5x-y+4=0$, $3x^2-2y-5=0$ from $(0.6,0.6)$. Fixed point: \textbf{10} iterations, does \emph{not} converge; Newton: \textbf{5}, converges to $(-1,-1)$.
+\end{itemize}
+
+\section{Extra practice: older EMU papers (Math252)}
+\textbf{Quiz 2, Spring 2018--19, Q2:} $y+x^2-x-0.5=0$, $y+5xy-x^3=0$, $(x_0,y_0)=(1,1)$, two Newton iterations.
+$J=\begin{pmatrix}2x-1&1\\5y-3x^2&1+5x\end{pmatrix}$.\\
+Step 1: $\mathbf F=\begin{pmatrix}0.5\\5\end{pmatrix}$, $J=\begin{pmatrix}1&1\\2&6\end{pmatrix}$, $\Delta P=(0.5,-1)$ $\Rightarrow$ $(x_1,y_1)=\mathbf{(1.5,\,0)}$.\\
+Step 2: $\mathbf F=\begin{pmatrix}0.25\\-3.375\end{pmatrix}$, $J=\begin{pmatrix}2&1\\-6.75&8.5\end{pmatrix}$, $\Delta P=(-0.231579,\,0.213158)$,\\
+so $(x_2,y_2)=\mathbf{(1.268421,\,0.213158)}$ with $\norm{\mathbf F}_\infty=0.476$.\\
+Newton converges to $(1.207107,\,0.25)$. The fixed-point method with constants from $(1,1)$ does \emph{not} converge here:
+the starting point is too far away.
+
+\section{Calculator steps}
+\input{calc_02}
+
+\section{Formula sheet}
+\begin{formulabox}
+\begin{tabular}{@{}ll@{}}
+Fixed point & $x_{i+1}=g_1(x_i,y_i)$, $y_{i+1}=g_2(x_i,y_i)$; \ need $\abs{\partial_x g_j}+\abs{\partial_y g_j}<1$ ($j=1,2$)\\[3pt]
+Construction & $g_1=x+\alpha f_1+\beta f_2$, \ $g_2=y+\gamma f_1+\delta f_2$, \ all $\partial g_i=0$ at $(x_0,y_0)$ \ ($A=-J(\mathbf X_0)^{-1}$)\\[3pt]
+Newton & $J(P_i)\Delta P=-\mathbf F(P_i)$, \ $P_{i+1}=P_i+\Delta P$\\[3pt]
+$2\times2$ solve & $\Delta p=\frac{-f_1d+bf_2}{ad-bc}$, \ $\Delta q=\frac{-af_2+cf_1}{ad-bc}$ \ for $J=\begin{pmatrix}a&b\\c&d\end{pmatrix}$\\[6pt]
+Error & $\varepsilon=\norm{\mathbf F(x_i,y_i)}_\infty=\max\{\abs{f_1},\abs{f_2}\}$
+\end{tabular}
+\end{formulabox}
+
+\section*{Where to read more (files in this folder)}
+\begin{itemize}
+\item \textit{MATLAB/}: the lab's own M-files (from the Math252 course archive).
+\item \textit{00\_Course\_Info/Past\_Exams/} and \textit{Exercises\_and\_Lab\_Practice/} (in the main folder): the papers behind the past exam section.
+\item \textit{00\_Course\_Info/Math252\_Practice/} (in the main folder): the older papers used in the extra practice section.
+\item \textit{LMS\_Materials/3-NONLINEAR SYSTEMS.pdf}: pp.\,1--2 theory, pp.\,2--5 fixed-point construction with two worked examples,
+pp.\,6--9 Newton's method (derivation, outline, example).
+\item \textit{LMS\_Materials/NON syst.pdf}: handwritten $\alpha,\beta,\gamma,\delta$ example (pages 1--3; pages 4--6 are empty in the original).
+\item \textit{LMS\_Materials/newton.pdf}: circle/hyperbola Newton example.
+\end{itemize}
+\end{document}

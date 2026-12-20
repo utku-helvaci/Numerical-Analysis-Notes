@@ -1,0 +1,59 @@
+\calclegend
+
+\textbf{Watch out:} the course writes $Y=AX+B$, but $A$ and $B$ are also memories. Here the \emph{slope} ends up in $\mem{x}$ and the \emph{intercept} in $\mem{y}$.
+
+\begin{calcbox}[{Line $Y=AX+B$ from the four sums}]
+Example: Final, Spring 2020--21, $y=Cx\mathrm e^{-Dx}$ with $X=x$, $Y=\ln\frac yx$.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{\,}c@{\ \ }l@{\ \ }c@{\ \ }>{\raggedright\arraybackslash}p{4.9cm}r@{\,}}
+& \textbf{type} & \textbf{store in} & \textbf{what it is} & \textbf{example}\\\hline
+1 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\textstyle\sum X}$ & \sto{A} & sum of the $X$ column & $1.4$\\
+2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\textstyle\sum Y}$ & \sto{B} & sum of the $Y$ column & $6.672173$\\
+3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\textstyle\sum X^2}$ & \sto{C} & sum of the $X^2$ column & $0.54$\\
+4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\textstyle\sum XY}$ & \sto{D} & sum of the $XY$ column & $2.474318$\\
+5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{N}$ & \sto{E} & how many points & $4$\\
+6 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{C}\,\mem{E}-\mem{A}^{2}$ & \sto{z} & determinant & $0.2$\\
+7 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{D}\,\mem{E}-\mem{A}\,\mem{B}}{\mem{z}}$ & \sto{x} & \textbf{slope} (the course calls it $A$) & $2.781158$\\
+8 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{B}-\mem{x}\,\mem{A}}{\mem{E}}$ & \sto{y} & \textbf{intercept} (the course calls it $B$) & $0.694638$\\
+\end{tabular}\end{center}
+Then go back to the original constants with the table below. Here $D=-\mem{x}=-2.7812$ and $C=\mathrm e^{\mem{y}}=2.0030$.
+\end{calcbox}
+
+\begin{calcbox}[{Which $X$ and $Y$? And how to get the constants back}]
+\begin{center}\small\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{l|l|l|l}
+\textbf{curve} & \textbf{$X$ column} & \textbf{$Y$ column} & \textbf{at the end}\\\hline
+$y=Ax+B$ & $x$ & $y$ & $A=\mem{x}$, \ $B=\mem{y}$\\
+$y=C\mathrm e^{Ax}$ & $x$ & $\ln y$ & $A=\mem{x}$, \ $C=\mathrm e^{\mem{y}}$\\
+$y=Cx^A$ & $\ln x$ & $\ln y$ & $A=\mem{x}$, \ $C=\mathrm e^{\mem{y}}$\\
+$y=Cx\mathrm e^{-Dx}$ & $x$ & $\ln(y\div x)$ & $D=-\mem{x}$, \ $C=\mathrm e^{\mem{y}}$\\
+$y=\frac{L}{1+Dx^A}$ & $\ln x$ & $\ln(L\div y-1)$ & $A=\mem{x}$, \ $D=\mathrm e^{\mem{y}}$\\
+$y=\frac{L}{1+C\mathrm e^{At}}$ & $t$ & $\ln(L\div y-1)$ & $A=\mem{x}$, \ $C=\mathrm e^{\mem{y}}$\\
+$y=\frac{1}{Ax+B}$ & $x$ & $1\div y$ & $A=\mem{x}$, \ $B=\mem{y}$\\
+$y=\frac{x}{Ax+B}$ & $x$ & $x\div y$ & $A=\mem{x}$, \ $B=\mem{y}$\\
+$y=(Ax+B)^{-2}$ & $x$ & $1\div\sqrt y$ & $A=\mem{x}$, \ $B=\mem{y}$\\
+$y=(Ax+B)^{-3}$ & $x$ & $y^{-1/3}$ & $A=\mem{x}$, \ $B=\mem{y}$\\
+$y=\frac Ax+B$ & $1\div x$ & $y$ & $A=\mem{x}$, \ $B=\mem{y}$
+\end{tabular}
+\end{center}
+\end{calcbox}
+
+\begin{calcbox}[{$E_2$ in one line}]
+Define $\fkey{f}(x)=$ your \textbf{final} curve (here $2.0030\,x\,\mathrm e^{2.7812x}$), then type
+\[
+\sqrt{\frac{(\fkey{f}(\qn{x_1})-\qn{y_1})^2+(\fkey{f}(\qn{x_2})-\qn{y_2})^2+(\fkey{f}(\qn{x_3})-\qn{y_3})^2+(\fkey{f}(\qn{x_4})-\qn{y_4})^2}{\qn N}}
+\]
+Use the \emph{original} $x,y$, not $X,Y$. \ Example: $(0.2,0.72),(0.3,1.38),(0.4,2.24),(0.5,4.26)$ gives $\mathbf{0.1544}$.
+\end{calcbox}
+
+\begin{calcbox}[{Let the calculator do the sums and check you}]
+\textsf{HOME} $\to$ \textsf{Statistics} $\to$ \textsf{2-Variable}. Type the $X$ column, then the $Y$ column, then \textsf{OK}.
+\begin{itemize}
+\item \textsf{2-Var Results}: shows $\sum x$, $\sum x^2$, $\sum y$, $\sum xy$: the four sums for lines 1--4.
+\item \textsf{Reg Results} $\to$ \textsf{y=a+bx}: \textbf{$b$ is the slope} (course: $A$), \textbf{$a$ is the intercept} (course: $B$). The letters are swapped!
+\item \textsf{y=a$\cdot$e\^{}(bx)} with the original $x,y$ checks $y=C\mathrm e^{Ax}$ directly, and \textsf{y=a$\cdot$x\^{}b} checks $y=Cx^A$.
+\item \textbf{Parabola} $y=Ax^2+Bx+C$: \textsf{Reg Results} $\to$ \textsf{y=a+bx+cx$^2$}, where $c=A$, $b=B$, $a=C$. By hand: put the sums into the $3\times3$ system and solve it with
+\textsf{Equation} $\to$ \textsf{3 Unknowns} (or the Doolittle steps of Topic 3).
+\end{itemize}
+You still have to write the table and the normal equations on paper.
+\end{calcbox}

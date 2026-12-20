@@ -1,0 +1,58 @@
+\startsection
+\textbf{The problem.} You have an equation like $x^2-2=0$ or $\mathrm e^x-1-2x=0$ and you want the $x$ that makes it true. For most equations there is no formula. So we \textbf{guess, check, and improve the guess}
+until it is good enough. The wanted $x$ is called the \textbf{root}. In a picture it is the place where the curve crosses the $x$-axis.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=5.4cm,axis lines=middle,xmin=0.7,xmax=2.3,ymin=-1.6,ymax=2.9,xtick={1,1.5,2},ytick=\empty,xlabel={$x$},clip=false,xticklabel style={below,yshift=-1pt}]
+\addplot[domain=0.8:2.15,samples=50,very thick,c-def]{x^2-2} node[pos=0.97,left]{\small $f(x)=x^2-2$};
+\addplot[only marks,mark=*,mark size=2.6pt,c-tip] coordinates {(1.41421,0)}; \node[c-tip,above left] at (axis cs:1.41,0.05){\small root};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {(1,-1)(2,2)};
+\node[right] at (axis cs:1.02,-1.1){\small $f(1)=-1$, below}; \node[right] at (axis cs:2.03,1.8){\small $f(2)=2$, above};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+At $x=1$ the curve is \emph{below} the axis, at $x=2$ it is \emph{above}. It has no jumps, so somewhere between $1$ and $2$ it must cross. That is the whole idea of ``locating the root''.
+
+\subsection*{The five methods, each with the same tiny example $x^2-2=0$}
+The true answer is $\sqrt2=1.41421$.
+\begin{itemize}
+\item \textbf{Bisection} (cut in half). The root is in $[1,2]$. Take the middle, $1.5$: $f(1.5)=0.25$, above. So the root is in $[1,1.5]$. Middle $1.25$: $f=-0.4375$, below. So it is in $[1.25,1.5]$.
+Middle $1.375$: below, so $[1.375,1.5]$. The interval gets half as long every time. Safe, but slow.
+\item \textbf{False position.} Like bisection, but you do not take the middle. You draw a straight line between the two end points of the curve and take the place where \emph{the line} crosses the axis.
+\item \textbf{Fixed point.} Rewrite the equation as ``$x=$ something'', put your guess into the something, and you get the next guess. Repeat. This only works for a \emph{good} something (see below).
+\item \textbf{Newton.} Stand on the curve at your guess and slide down along the tangent line until you hit the axis. Start $x_0=2$: \ $2-\frac{f(2)}{f'(2)}=2-\frac24=1.5$; \ then
+$1.5-\frac{0.25}{3}=1.41667$; \ then $1.41422$. Very fast, but you need the derivative.
+\item \textbf{Secant.} Newton without the derivative: use the line through your last two points instead of the tangent.
+\end{itemize}
+
+\subsection*{Every symbol in this topic}
+\begin{symtab}
+\sym{$f(x)=0$}{Move everything to one side. $f$ is that side.}{$x^2=2\ \to\ f(x)=x^2-2$}
+\sym{$r$}{The true root (unknown).}{$1.41421$}
+\sym{$x_0,x_1,x_2,\dots$}{Your guesses, one after the other. $x_0$ is the start. $x_{i+1}$ means ``the next one''. One round is called an \textbf{iteration}.}{$2,\ 1.5,\ 1.41667$}
+\sym{$[a,b]$}{An interval that contains the root.}{$[1,2]$}
+\sym{$f(a)f(b)<0$}{One value is negative and the other is positive: the curve crosses the axis in between.}{$f(1)f(2)=(-1)(2)=-2<0$}
+\sym{continuous, \ $f\in C[a,b]$}{The curve has no jumps and no holes. You can draw it without lifting the pen. Almost always true here.}{$\frac1x$ has a jump at $0$: careful}
+\sym{critical value}{A place where $f'(x)=0$: the curve turns around (top or bottom).}{$f=x^2-2$: $2x=0$, $x=0$}
+\sym{monotone}{The curve only goes up or only goes down, without turning. Then it can cross the axis only once.}{$x^2-2$ on $[1,2]$ only goes up}
+\sym{$\varepsilon$}{``Epsilon'': how small the error must be before you stop. Also called accuracy or tolerance.}{$\varepsilon=0.01$}
+\sym{successive error}{Distance between the last two guesses: $\abs{x_{i+1}-x_i}$.}{$\abs{1.5-2}=0.5$}
+\sym{residual error}{How far $f$ is from $0$ at your guess: $\abs{f(x_i)}$.}{$\abs{f(1.5)}=0.25$}
+\sym{converge / diverge}{The guesses get closer to the root / they run away.}{}
+\sym{$f''$}{Second derivative. Positive: the curve bends up like a cup. Negative: it bends down.}{$f=x^2-2$: $f''=2$, a cup}
+\sym{$\max$}{The biggest one.}{$\max\{2,4\}=4$}
+\sym{$M$ (Way 2)}{Biggest size of $f'$ on $[a,b]$. Check the two ends.}{$f'=2x$ on $[1,2]$: $M=4$}
+\end{symtab}
+
+\subsection*{Which stopping test?}
+The question tells you. ``Absolute successive error'': compare the last two guesses. ``Absolute residual error'': look at $\abs{f(x_i)}$. Write the column for it in your table, stop in the first row where it is smaller than
+$\varepsilon$, and write one sentence: ``since $0.0039<0.005$, stop; the root is about \dots''.
+
+\subsection*{The condition $\abs{g'(x)}<1$, without magic}
+In fixed point iteration the distance to the root is multiplied by about $g'$ in every round. If $g'=0.5$, the distance becomes half: good. If $g'=2$, it doubles: the guesses run away. So before you start, differentiate $g$ and
+check that its size is \textbf{smaller than 1} on your interval. If not, rewrite the equation in another way. Example: $\mathrm e^x-1-2x=0$ near $1.5$.
+\begin{itemize}
+\item $x=\frac{\mathrm e^x-1}2$: \ $g'=\frac{\mathrm e^x}2$, at $1.5$ this is $2.24$. Bigger than 1: \textbf{bad}.
+\item $x=\ln(1+2x)$: \ $g'=\frac2{1+2x}$, at $1.5$ this is $0.5$. Smaller than 1: \textbf{good}.
+\end{itemize}

@@ -1,0 +1,58 @@
+\startsection
+\textbf{The problem.} Now you have \textbf{two} equations with \textbf{two} unknowns, for example
+\[
+x^2+y^2=3\qquad\text{and}\qquad xy=1 .
+\]
+Each equation is a curve. You want the point $(x,y)$ where the two curves cross. Again there is usually no formula, so you start with a guess and improve it.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7.4cm,height=6.2cm,axis lines=middle,xmin=-0.1,xmax=2.2,ymin=-0.1,ymax=2.2,xtick={1,2},ytick={1,2},xlabel={$x$},ylabel={$y$},clip=false]
+\addplot[domain=0:90,samples=60,very thick,c-def]({sqrt(3)*cos(x)},{sqrt(3)*sin(x)}); \node[c-def,right] at (axis cs:1.5,0.95){\small $x^2+y^2=3$};
+\addplot[domain=0.47:2.15,samples=60,very thick,c-ex]{1/x}; \node[c-ex,right] at (axis cs:1.95,0.62){\small $xy=1$};
+\addplot[only marks,mark=*,mark size=2.6pt,c-tip] coordinates {(0.618,1.618)}; \node[c-tip,above right] at (axis cs:0.62,1.64){\small solution};
+\addplot[only marks,mark=*,mark size=2.4pt,black] coordinates {(0.5,1.5)}; \node[below] at (axis cs:0.45,1.45){\small start};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{You need one tool: the partial derivative}
+$\dfrac{\partial f}{\partial x}$ means: differentiate by $x$ and pretend that $y$ is a normal number. $\dfrac{\partial f}{\partial y}$: differentiate by $y$ and pretend that $x$ is a number.
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{l|l|l}
+$f$ & $\partial f/\partial x$ \ ($y$ is a number) & $\partial f/\partial y$ \ ($x$ is a number)\\\hline
+$x^2+y^2-3$ & $2x$ \ ($y^2$ and $3$ are numbers, they disappear) & $2y$\\
+$xy-1$ & $y$ \ (like $5x\to5$) & $x$\\
+$x^2+3xy+y^3$ & $2x+3y$ & $3x+3y^2$\\
+$\mathrm e^{x-3y}$ & $\mathrm e^{x-3y}$ & $-3\,\mathrm e^{x-3y}$
+\end{tabular}
+\end{center}
+
+\subsection*{Every symbol in this topic}
+\begin{symtab}
+\sym{$f_1(x,y)$, \ $f_2(x,y)$}{The two equations with everything moved to one side.}{$f_1=x^2+y^2-3$, \ $f_2=xy-1$}
+\sym{$(x_0,y_0)$ or $(p_0,q_0)$}{The starting point. In exams it is usually given.}{$(0.5,1.5)$}
+\sym{$\begin{pmatrix}x\\y\end{pmatrix}$, \ $\mathbf X$, \ $\mathbf F$}{A vector: two numbers written on top of each other. Fat letters are vectors. $\mathbf F$ contains $f_1$ and $f_2$.}{$\mathbf F=\begin{pmatrix}-0.5\\-0.25\end{pmatrix}$}
+\sym{$J$, Jacobian}{A $2\times2$ table with the four partial derivatives. Row 1 belongs to $f_1$, row 2 to $f_2$. Left column: by $x$. Right column: by $y$.}{$\begin{pmatrix}2x&2y\\y&x\end{pmatrix}$}
+\sym{$\begin{pmatrix}a&b\\c&d\end{pmatrix}$}{Short names for the four numbers in $J$.}{at $(0.5,1.5)$: $a=1$, $b=3$, $c=1.5$, $d=0.5$}
+\sym{determinant}{The number $ad-bc$. If it is $0$, the method cannot continue.}{$1\cdot0.5-3\cdot1.5=-4$}
+\sym{$\Delta p,\ \Delta q$}{How far you move in $x$ and in $y$. ``$\Delta$'' = change.}{$0.125$ and $0.125$}
+\sym{$\norm{\mathbf F}_\infty$}{Take the sizes of $f_1$ and $f_2$, keep the bigger one. This is the error.}{$\max\{0.5,\ 0.25\}=0.5$}
+\sym{$g_1,\ g_2$}{In the fixed point method: the formulas that give the next $x$ and the next $y$.}{$x_{i+1}=g_1(x_i,y_i)$}
+\sym{$\alpha,\beta,\gamma,\delta$}{Alpha, beta, gamma, delta: just four numbers that you calculate once.}{$\frac18,\ -\frac34,\ -\frac38,\ \frac14$}
+\sym{$(\xi,\eta)$ or $(x^*,y^*)$}{The true solution (unknown).}{$(0.618,1.618)$}
+\end{symtab}
+
+\subsection*{One Newton step, very slowly}
+$f_1=x^2+y^2-3$, \ $f_2=xy-1$, \ start $x=0.5$, $y=1.5$.
+\begin{enumerate}
+\item \textbf{Put the point into the functions.} $e=f_1=0.25+2.25-3=-0.5$, \quad $f=f_2=0.75-1=-0.25$.
+\item \textbf{Put the point into the four derivatives.} $a=2x=1$, \ $b=2y=3$, \ $c=y=1.5$, \ $d=x=0.5$.
+\item \textbf{Determinant.} $ad-bc=0.5-4.5=-4$.
+\item \textbf{New $x$:} $x+\dfrac{bf-de}{ad-bc}=0.5+\dfrac{3(-0.25)-0.5(-0.5)}{-4}=0.5+\dfrac{-0.5}{-4}=\mathbf{0.625}$.
+\item \textbf{New $y$:} $y+\dfrac{ce-af}{ad-bc}=1.5+\dfrac{1.5(-0.5)-1(-0.25)}{-4}=1.5+\dfrac{-0.5}{-4}=\mathbf{1.625}$.
+\item \textbf{Error:} $f_1(0.625,1.625)=0.03125$, $f_2=0.015625$. The bigger one is $0.03125$. Before it was $0.5$, so we are much closer.
+\end{enumerate}
+The next step is the same again, with the new $x$ and $y$.
+
+\textbf{Newton or fixed point?} In this course both use the same first step. Newton calculates the four derivatives again in every round (more work, much faster). The fixed point method ($\alpha,\beta,\gamma,\delta$) calculates them
+only once at the start and keeps them.

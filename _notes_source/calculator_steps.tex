@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage{math373notes}
+\fancyhead[R]{\small\color{c-note} Calculator steps}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{tcolorbox}[enhanced,colback=c-head,colframe=c-head,coltext=white,arc=2mm,boxrule=0pt,left=5mm,right=5mm,top=4mm,bottom=4mm]
+  {\small MATH373 \,$\cdot$\, Numerical Analysis for Engineers \,$\cdot$\, EMU \,$\cdot$\, 2026--27 Fall}\par\smallskip
+  {\LARGE\bfseries Calculator steps for every method}\par\smallskip
+  {\normalsize Nine memories, one line at a time. Type the line, store it, go to the next line.}
+\end{tcolorbox}
+\calclegend
+\renewcommand{\calclegend}{}
+
+\begin{tipbox}[Set up once (Casio fx-991CW / fx-570CW)]
+\begin{itemize}
+\item \textbf{Angle unit: Radian.} \ \textsf{SETTINGS} $\to$ \textsf{Calc Settings} $\to$ \textsf{Angle Unit}. Every $\sin$, $\cos$, $\tan$ in this course is in radians.
+\item \textbf{Type a memory:} \textsf{SHIFT} and the key with that letter (\textsf{SHIFT} \textsf{4} is $\mem{A}$). $\mem{x}$ has its own key.
+\item \textbf{Save your function:} the $f(x)$ key $\to$ \textsf{Define f(x)}. Then $\fkey{f}(2)$, $\fkey{f}(\mem{A})$, $\fkey{f}(\mem{x}+\mem{A})$ all work. The same for $\fkey{g}$.
+\item \textbf{Run an old line again:} scroll up to it, press the left arrow, then \textsf{EXE}. It uses the new memory values. This saves most of the typing.
+\item \textbf{What gets deleted:} \textsf{ON} deletes $\fkey{f}(x)$, $\fkey{g}(x)$ and the old lines. \textsf{HOME} deletes the old lines. So if the calculator switches itself off, define $\fkey{f}(x)$ again. The nine memories always stay.
+\item The \textbf{Table} app changes $\mem{x}$. Store $\mem{x}$ again after using it.
+\item Write every stored number on paper too: the marks are for the steps. Ask which calculators are allowed in the exam.
+\end{itemize}
+\end{tipbox}
+
+\tableofcontents
+\clearpage
+
+\section{Topic 1: one equation, $f(x)=0$}
+\input{calc_01}
+\clearpage
+\section{Topic 2: two equations}
+\input{calc_02}
+\clearpage
+\section{Topic 3: linear systems}
+\input{calc_03}
+\clearpage
+\section{Topic 4: interpolation}
+\input{calc_04}
+\clearpage
+\section{Topic 5: curve fitting}
+\input{calc_05}
+\clearpage
+\section{Topic 6: differentiation}
+\input{calc_06}
+\clearpage
+\section{Topic 7: integration}
+\input{calc_07}
+\clearpage
+\section{Topic 8: differential equations}
+\input{calc_08}
+\end{document}
