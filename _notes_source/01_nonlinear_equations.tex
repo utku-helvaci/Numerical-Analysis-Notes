@@ -534,6 +534,32 @@ $f(5)f''(5)>0\Rightarrow x_0=5$: $x_1=4.933333$ (error $0.0667$), $x_2=\mathbf{4
 $x_3=\mathbf{4.160172}$ (errors $0.7067$, $0.1291$, $0.0041$).
 \end{enumerate}
 
+\subsection*{Your own homework from 2022, with correct answers}
+These come from your file \textit{all hw so far.txt} (old folder \textit{pastpapers \& questions}). HW4 and HW6 are about linear systems, so they are in the Topic 3 notes. The file has no HW5.
+\begin{enumerate}[leftmargin=*,label=\textbf{HW\arabic*.}]
+\item \textbf{Separate the roots of $x^3-3x-1=0$} (the file says $x^2$, but your solution uses $x^3$). It is the example in Section 2.1: roots in $[-2,-1]$, $[-1,0]$ and $[1,2]$. Your answer is right.
+\item \textbf{Newton for $x-\sin x=0.25$ on $[0.982,\ 1.178]$, accuracy $0.0001$} (radians!). \ $f=x-\sin x-0.25$, \ $f'=1-\cos x$, \ $f''=\sin x$.
+$f(0.982)=-0.0996$ and $f(1.178)=0.0042$: the root is inside. Start where $f$ and $f''$ have the same sign: $f(1.178)>0$ and $f''(1.178)=0.924>0$, so $x_0=1.178$.
+\begin{center}\small
+\begin{tabular}{c|cccc}
+$i$ & $x_i$ & $f(x_i)$ & $f'(x_i)$ & $\abs{x_{i+1}-x_i}$\\\hline
+0 & 1.178 & 0.0041577 & 0.6172267 & 0.0067361\\
+1 & 1.1712639 & 0.0000209 & 0.6110124 & 0.0000343\\
+2 & \textbf{1.1712297} & & &
+\end{tabular}
+\end{center}
+$\abs{x_2-x_1}=3.4\times10^{-5}<0.0001$: stop. Root $\approx\mathbf{1.17123}$. Your answer is right.
+\item \textbf{Fixed point for $x^3+3x^2-3=0$ on $[-2.75,\ -2.5]$, accuracy $0.001$.} \ $f(-2.75)=-1.109$ and $f(-2.5)=0.125$: the root is inside.
+\begin{itemize}
+\item \textbf{Your $g(x)=\sqrt[3]{3-3x^2}$ works}, but slowly: $g'(x)=\frac{-2x}{(3-3x^2)^{2/3}}$ is $0.754$ at $-2.75$ and $0.796$ at $-2.5$. That is below 1, but close to it.
+From $x_0=-2.625$: \ $-2.60472$, \ $-2.58899$, \ $-2.57675$, \ \dots, \ $x_{13}=-2.53622$, \ $x_{14}=-2.53535$. Since $\abs{x_{14}-x_{13}}=0.00087<0.001$, stop at $x_{14}$. (Your table goes on for two more rows.)
+\item \textbf{Careful:} the true root is $-2.53209$, so $x_{14}$ is still $0.0033$ away. When $\abs{g'}$ is near 1, a small step does not mean a small error. The theorem in Section 5 says the error can be up to
+$\frac K{1-K}$ times the last step; with $K\approx0.8$ that is 4 times.
+\item \textbf{A better $g$:} $x^3+3x^2=3$ means $x^2(x+3)=3$, so $x=\frac3{x^2}-3$. Now $g'(x)=-\frac6{x^3}$ is only $0.29$ to $0.38$ on the interval. From $x_0=-2.625$: \ $-2.56463$, \ $-2.54389$, \ $-2.53642$, \ $-2.53369$, \
+$-2.53268$, \ $\mathbf{-2.53231}$. Six iterations, and the error is only $0.0002$.
+\end{itemize}
+\end{enumerate}
+
 \section{Calculator steps}
 \input{calc_01}
 

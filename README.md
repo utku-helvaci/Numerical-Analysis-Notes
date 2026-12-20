@@ -90,6 +90,7 @@ Copied from `Documents/okul genel/373` (the originals there are unchanged; some 
 
 - The 2024-25 LMS slides are the same as this year's, word for word, so they were not copied. The exception is the differential equations handout, in `08_Initial_Value_Problems/Earlier_Years/`: its pages 1–7 are this year's Lesson 9 slides, and pages 8–10 are RK2, which is excluded this year.
 - Ten board photos from April 2024 (from `imgs/`) were added on 20 Dec: the change-of-variables table in `05_Curve_Fitting/Earlier_Years/`, and nine photos of two complete "derive the formula, find the best h" answers (central f′ and central f″) in `06_Numerical_Differentiation/Earlier_Years/`. Both answers are written out in the Topic 6 notes. A short description was added to each file name.
+- Your 2022 homework (`pastpapers & questions/all hw so far.txt`) is solved in the "Extra practice" sections: HW1–HW3 in Topic 1, HW4 and HW6 in Topic 3. The `.txt` files themselves were not copied.
 - Not copied: `extra/`. It holds four PDFs from other universities (MIT, NIT Durgapur, METU, MCS 471) and two pages of your own handwritten notes (RK4 from 24 May 2024, Newton interpolation).
 - The 2022-23 slide decks cover the same theory and examples as this year's slides and were also left out.
 - The official lab quiz answers (Lab Quiz 1-A and 1-B) are reproduced exactly by the files in the `MATLAB/` folders.

@@ -359,6 +359,28 @@ $\mathbf x=(0.6418,\,0.8284,\,0.4254)$. \ (2) $x_1-6x_2+4x_3=13$, $-12x_1+x_2-8x
 $\mathbf x=(-11.1689,\,0.5172,\,6.8179)$.
 \end{enumerate}
 
+\subsection*{Your own homework from 2022, with correct answers}
+These come from your file \textit{all hw so far.txt} (old folder \textit{pastpapers \& questions}). HW1--HW3 are in the Topic 1 notes. The file has no HW5.
+\begin{enumerate}[leftmargin=*,label=\textbf{HW\arabic*.},start=4]
+\item \textbf{LU for $2x_1+x_2-3x_3=7$, \ $2x_1-x_2-x_3=-1$, \ $3x_1+4x_2-5x_3=-14$} (the file has no solution). Crout ($u_{ii}=1$):
+\[
+L=\begin{pmatrix}2&0&0\\2&-2&0\\3&\frac52&2\end{pmatrix},\qquad U=\begin{pmatrix}1&\frac12&-\frac32\\0&1&-1\\0&0&1\end{pmatrix},
+\]
+\[
+\mathbf y=(3.5,\ 4,\ -17.25),\qquad \mathbf x=\mathbf{(-15.75,\ -13.25,\ -17.25)}.
+\]
+Check with the first equation: $2(-15.75)+(-13.25)-3(-17.25)=7$ \checkmark. These are unusual numbers for homework. If the first equation was really $2x_1+x_2+4x_3=7$, this is the online midterm Q2 above,
+with the nicer answer $(0,-1,2)$.
+\item[\textbf{HW6.}] \textbf{Jacobi, 4 iterations from $P_0=(1,2,2)$} for $4x-8y+z=-21$, \ $4x-y+z=7$, \ $-2x+y+5z=15$. (Your file says ``$4x-y+z=z$''; $7$ is the textbook's version of this example.)
+\begin{itemize}
+\item Dominant order: first $4x-y+z=7$ ($4>1+1$), then $4x-8y+z=-21$ ($8>4+1$), then $-2x+y+5z=15$ ($5>2+1$).
+\item $x^{\text{new}}=\frac{7+y^{\text{old}}-z^{\text{old}}}4$, \quad $y^{\text{new}}=\frac{21+4x^{\text{old}}+z^{\text{old}}}8$, \quad $z^{\text{new}}=\frac{15+2x^{\text{old}}-y^{\text{old}}}5$.
+\item The start stays $P_0=(x,y,z)=(1,2,2)$. Swapping \emph{equations} does not swap the starting values.
+\end{itemize}
+$P_1=(1.75,\ 3.375,\ 3)$, \ $P_2=(1.84375,\ 3.875,\ 3.025)$, \ $P_3=(1.9625,\ 3.925,\ 2.9625)$, \ $P_4=\mathbf{(1.990625,\ 3.976563,\ 3)}$. \ Exact $(2,4,3)$; after four rounds $\norm{R}_\infty=0.15$.\\
+\textbf{Three things went wrong in your old solution:} the right side $1$ instead of $7$, the start moved to $(2,1,2)$, and a sign slip: with your own numbers $y_1$ is $+3.875$, not $-3.875$.
+\end{enumerate}
+
 \section{Calculator steps}
 \input{calc_03}
 
