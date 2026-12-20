@@ -4,196 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MATH373 Numerical Analysis – study notes</title>
-<meta name="description" content="Unofficial student study notes for MATH373 Numerical Analysis for Engineers: lecture notes for every topic, simple formulas, calculator steps and solved past exam questions.">
-<style>
-  :root {
-    --bg: #f5f7fa; --card: #ffffff; --ink: #1b2430; --muted: #556270; --line: #dbe2ea;
-    --navy: #14365d; --navy-ink: #ffffff; --link: #1f5fa8; --btn: #14365d;
-    --magenta: #a8186f; --teal: #00798c; --gold: #8c6a00; --soft: #eef3f9;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0e151d; --card: #16202b; --ink: #e6edf3; --muted: #a3b3c2; --line: #2a3747;
-      --navy: #0b2440; --navy-ink: #ffffff; --link: #8cc4ff; --btn: #2f6db3;
-      --magenta: #f28cc6; --teal: #63cddb; --gold: #e4c35b; --soft: #1b2733;
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  a { color: var(--link); }
-  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  body > header { background: var(--navy); color: var(--navy-ink); padding: 36px 0 30px; }
-  body > header .course { margin: 0; font-size: .95rem; opacity: .85; letter-spacing: .02em; }
-  body > header h1 { margin: 6px 0 8px; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; }
-  body > header p { margin: 0; max-width: 46em; opacity: .92; }
-  .tag { display: inline-block; margin-top: 14px; padding: 3px 10px; border: 1px solid rgba(255,255,255,.5);
-         border-radius: 999px; font-size: .82rem; }
-  main.wrap { padding-top: 28px; padding-bottom: 10px; }
-  section { margin: 0 0 34px; }
-  h2 { font-size: 1.35rem; margin: 0 0 14px; }
-  .start { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--gold);
-           border-radius: 10px; padding: 18px 22px; }
-  .start ol { margin: 6px 0 0; padding-left: 1.3em; }
-  .start li { margin: 4px 0; }
-  .sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .sheet { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px;
-           display: flex; flex-direction: column; gap: 8px; }
-  .sheet h3 { margin: 0; font-size: 1.1rem; }
-  .sheet p { margin: 0; color: var(--muted); }
-  .sheet.formulas { border-top: 4px solid var(--magenta); }
-  .sheet.calc { border-top: 4px solid var(--teal); }
-  .btn { display: inline-block; align-self: flex-start; margin-top: auto; padding: 8px 14px; border-radius: 8px;
-         background: var(--btn); color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; }
-  .btn:hover { filter: brightness(1.15); }
-  .btn.ghost { background: transparent; color: var(--link); border: 1px solid var(--line); font-weight: 500; }
-  .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-  .topic { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
-           display: flex; flex-direction: column; gap: 8px; }
-  .topic .head { display: flex; align-items: center; gap: 10px; }
-  .num { flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--soft); color: var(--ink);
-         display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
-  .topic h3 { margin: 0; font-size: 1.06rem; line-height: 1.3; }
-  .topic p { margin: 0; color: var(--muted); font-size: .95rem; }
-  .final { font-size: .75rem; font-weight: 700; color: var(--gold); border: 1px solid currentColor; border-radius: 999px;
-           padding: 1px 8px; margin-left: auto; white-space: nowrap; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
-  .exam { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; }
-  .exam ul { margin: 8px 0 0; padding-left: 1.2em; }
-  .exam li { margin: 5px 0; }
-  .countdown { font-weight: 600; }
-  .note { color: var(--muted); font-size: .92rem; }
-  footer { border-top: 1px solid var(--line); padding: 18px 0 34px; color: var(--muted); font-size: .9rem; }
-  footer p { margin: 6px 0; }
-</style>
+<meta name="description" content="Study notes for MATH373 Numerical Analysis for Engineers: every topic explained from zero, simple formulas, calculator steps and solved past exam questions. Read them in your browser.">
+<meta property="og:title" content="MATH373 Numerical Analysis – study notes">
+<meta property="og:description" content="Study notes for MATH373 Numerical Analysis for Engineers: every topic explained from zero, simple formulas, calculator steps and solved past exam questions. Read them in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Ctext x='32' y='47' font-size='40' text-anchor='middle' fill='white' font-family='Georgia,serif' font-style='italic'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="notes/style.css">
 </head>
 <body>
 
-<header>
+<header class="top">
   <div class="wrap">
     <p class="course">MATH373 · Numerical Analysis for Engineers · 2026–27 Fall</p>
-    <h1>Study notes for every topic</h1>
-    <p>Lecture notes that explain each method from zero, every method as one simple formula,
-       calculator steps, and solved past exam questions.</p>
+    <h1>Study notes</h1>
+    <p>Every topic explained from zero, with simple formulas, calculator steps and solved past exam questions.
+       Tap a topic to read it here. You don’t need an account or an app.</p>
     <span class="tag">Unofficial student notes, not an official course page</span>
   </div>
 </header>
 
 <main class="wrap">
 
+  <section aria-labelledby="topics">
+    <h2 id="topics">Topics</h2>
+    <div class="grid">
+      <a class="card" href="notes/01-nonlinear-equations.html">
+        <div class="head"><span class="num">1</span><h3>Nonlinear equations f(x) = 0</h3></div>
+        <p>Locating roots, bisection, false position, fixed point, Newton, secant.</p>
+        <div class="foot"><span>20 pages</span><span class="read">Read</span></div>
+      </a>
+      <a class="card" href="notes/02-nonlinear-systems.html">
+        <div class="head"><span class="num">2</span><h3>Nonlinear systems</h3></div>
+        <p>Fixed point (α, β, γ, δ) and Newton’s method for two equations.</p>
+        <div class="foot"><span>14 pages</span><span class="read">Read</span></div>
+      </a>
+      <a class="card" href="notes/03-linear-systems.html">
+        <div class="head"><span class="num">3</span><h3>Linear systems Ax = b</h3></div>
+        <p>LU (Crout, Doolittle), Cholesky, Jacobi, Gauss–Seidel.</p>
+        <div class="foot"><span>19 pages</span><span class="read">Read</span></div>
+      </a>
+      <a class="card" href="notes/04-interpolation.html">
+        <div class="head"><span class="num">4</span><h3>Interpolation</h3></div>
+        <p>Lagrange polynomial and its error, Newton’s divided differences.</p>
+        <div class="foot"><span>20 pages</span><span class="read">Read</span></div>
+      </a>
+      <a class="card" href="notes/05-curve-fitting.html">
+        <div class="head"><span class="num">5</span><h3>Curve fitting</h3><span class="final">final focus</span></div>
+        <p>Least-squares line and parabola, power fit, data linearization, the error E₂.</p>
+        <div class="foot"><span>17 pages</span><span class="read">Read</span></div>
+      </a>
+      <a class="card" href="notes/06-numerical-differentiation.html">
+        <div class="head"><span class="num">6</span><h3>Numerical differentiation</h3><span class="final">final focus</span></div>
+        <p>Difference formulas from Taylor series, truncation and rounding error, the best step size h.</p>
+        <div class="foot"><span>18 pages</span><span class="read">Read</span></div>
+      </a>
+      <a class="card" href="notes/07-numerical-integration.html">
+        <div class="head"><span class="num">7</span><h3>Numerical integration</h3><span class="final">final focus</span></div>
+        <p>Trapezoidal rule, Simpson ⅓ and ⅜, composite rules, choosing M and h for a given error.</p>
+        <div class="foot"><span>16 pages</span><span class="read">Read</span></div>
+      </a>
+      <a class="card" href="notes/08-initial-value-problems.html">
+        <div class="head"><span class="num">8</span><h3>Initial value problems</h3><span class="final">final focus</span></div>
+        <p>Euler, Heun, Runge–Kutta 4. RK2 is excluded this year.</p>
+        <div class="foot"><span>18 pages</span><span class="read">Read</span></div>
+      </a>
+    </div>
+    <p class="note">“Final focus”: the 2024–25 final covered only Topics 5–8. Check this year’s announcement.</p>
+  </section>
+
+  <section aria-labelledby="sheets">
+    <h2 id="sheets">All topics in one file</h2>
+    <div class="grid">
+      <a class="card formulas" href="notes/simple-formulas.html">
+        <div class="head"><h3>Simple formulas</h3></div>
+        <p>Every method of all eight topics as one formula. A wavy line names each important part, and Err: marks the error formula. Each formula has one example with its answer.</p>
+        <div class="foot"><span>13 pages</span><span class="read">Read</span></div>
+      </a>
+      <a class="card calc" href="notes/calculator-steps.html">
+        <div class="head"><h3>Calculator steps</h3></div>
+        <p>Every method as short lines for a calculator with the memories A–F, x, y, z (Casio fx-991CW / fx-570CW): what to type, where to store it, and what the screen should show.</p>
+        <div class="foot"><span>24 pages</span><span class="read">Read</span></div>
+      </a>
+    </div>
+  </section>
+
   <section aria-labelledby="how">
-    <div class="start">
-      <h2 id="how">How to use these notes</h2>
+    <div class="box tips">
+      <h2 id="how">How to study with these notes</h2>
       <ol>
-        <li>Open the notes of your topic and read <strong>Section 0, “Start here”</strong> first:
-            the idea with a picture, every symbol explained, and a tiny slow example.</li>
+        <li>Open a topic and read <strong>Section 0, “Start here”</strong> first: the idea with a picture,
+            every symbol explained, and a tiny slow example.</li>
         <li>Then read <strong>“Simple formulas”</strong>: every method as one formula, with the important parts named.</li>
         <li>Practise the <strong>past exam questions</strong> near the end of each topic. They are solved step by step.</li>
       </ol>
     </div>
   </section>
 
-  <section aria-labelledby="sheets">
-    <h2 id="sheets">All topics in one file</h2>
-    <div class="sheets">
-      <div class="sheet formulas">
-        <h3>Simple formulas</h3>
-        <p>Every method as one formula. A wavy line names each important part, and <strong>Err:</strong> marks the error formula.
-           Each formula has one example with its answer.</p>
-        <a class="btn" href="00_Course_Info/Simple_Formulas.pdf">Open Simple formulas (PDF)</a>
-      </div>
-      <div class="sheet calc">
-        <h3>Calculator steps</h3>
-        <p>Every method as short lines for a calculator with the memories A–F, x, y, z
-           (Casio fx-991CW / fx-570CW): what to type, where to store it, and what the screen should show.</p>
-        <a class="btn" href="00_Course_Info/Calculator_Steps.pdf">Open Calculator steps (PDF)</a>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="topics">
-    <h2 id="topics">Topics</h2>
-    <div class="topics">
-
-      <article class="topic">
-        <div class="head"><span class="num">1</span><h3>Nonlinear equations f(x) = 0</h3></div>
-        <p>Locating roots, bisection, false position, fixed point, Newton, secant.</p>
-        <div class="links">
-          <a class="btn" href="01_Nonlinear_Equations/01_Nonlinear_Equations_Lecture_Notes.pdf">Notes (PDF)</a>
-          <a class="btn ghost" href="https://github.com/utku-helvaci/Numerical-Analysis-Notes/tree/main/01_Nonlinear_Equations">All files</a>
-        </div>
-      </article>
-
-      <article class="topic">
-        <div class="head"><span class="num">2</span><h3>Nonlinear systems</h3></div>
-        <p>Fixed point (α, β, γ, δ) and Newton’s method for two equations.</p>
-        <div class="links">
-          <a class="btn" href="02_Nonlinear_Systems/02_Nonlinear_Systems_Lecture_Notes.pdf">Notes (PDF)</a>
-          <a class="btn ghost" href="https://github.com/utku-helvaci/Numerical-Analysis-Notes/tree/main/02_Nonlinear_Systems">All files</a>
-        </div>
-      </article>
-
-      <article class="topic">
-        <div class="head"><span class="num">3</span><h3>Linear systems Ax = b</h3></div>
-        <p>LU (Crout, Doolittle), Cholesky, Jacobi, Gauss–Seidel.</p>
-        <div class="links">
-          <a class="btn" href="03_Linear_Systems/03_Linear_Systems_Lecture_Notes.pdf">Notes (PDF)</a>
-          <a class="btn ghost" href="https://github.com/utku-helvaci/Numerical-Analysis-Notes/tree/main/03_Linear_Systems">All files</a>
-        </div>
-      </article>
-
-      <article class="topic">
-        <div class="head"><span class="num">4</span><h3>Interpolation</h3></div>
-        <p>Lagrange polynomial and its error, Newton’s divided differences.</p>
-        <div class="links">
-          <a class="btn" href="04_Interpolation/04_Interpolation_Lecture_Notes.pdf">Notes (PDF)</a>
-          <a class="btn ghost" href="https://github.com/utku-helvaci/Numerical-Analysis-Notes/tree/main/04_Interpolation">All files</a>
-        </div>
-      </article>
-
-      <article class="topic">
-        <div class="head"><span class="num">5</span><h3>Curve fitting</h3><span class="final">final focus</span></div>
-        <p>Least-squares line and parabola, power fit, data linearization, the error E₂.</p>
-        <div class="links">
-          <a class="btn" href="05_Curve_Fitting/05_Curve_Fitting_Lecture_Notes.pdf">Notes (PDF)</a>
-          <a class="btn ghost" href="https://github.com/utku-helvaci/Numerical-Analysis-Notes/tree/main/05_Curve_Fitting">All files</a>
-        </div>
-      </article>
-
-      <article class="topic">
-        <div class="head"><span class="num">6</span><h3>Numerical differentiation</h3><span class="final">final focus</span></div>
-        <p>Difference formulas from Taylor series, truncation and rounding error, the best step size h.</p>
-        <div class="links">
-          <a class="btn" href="06_Numerical_Differentiation/06_Numerical_Differentiation_Lecture_Notes.pdf">Notes (PDF)</a>
-          <a class="btn ghost" href="https://github.com/utku-helvaci/Numerical-Analysis-Notes/tree/main/06_Numerical_Differentiation">All files</a>
-        </div>
-      </article>
-
-      <article class="topic">
-        <div class="head"><span class="num">7</span><h3>Numerical integration</h3><span class="final">final focus</span></div>
-        <p>Trapezoidal rule, Simpson ⅓ and ⅜, composite rules, choosing M and h for a given error.</p>
-        <div class="links">
-          <a class="btn" href="07_Numerical_Integration/07_Numerical_Integration_Lecture_Notes.pdf">Notes (PDF)</a>
-          <a class="btn ghost" href="https://github.com/utku-helvaci/Numerical-Analysis-Notes/tree/main/07_Numerical_Integration">All files</a>
-        </div>
-      </article>
-
-      <article class="topic">
-        <div class="head"><span class="num">8</span><h3>Initial value problems</h3><span class="final">final focus</span></div>
-        <p>Euler, Heun, Runge–Kutta 4. RK2 is excluded this year.</p>
-        <div class="links">
-          <a class="btn" href="08_Initial_Value_Problems/08_Initial_Value_Problems_Lecture_Notes.pdf">Notes (PDF)</a>
-          <a class="btn ghost" href="https://github.com/utku-helvaci/Numerical-Analysis-Notes/tree/main/08_Initial_Value_Problems">All files</a>
-        </div>
-      </article>
-
-    </div>
-    <p class="note">“Final focus”: the 2024–25 final covered only Topics 5–8. Check this year’s announcement.</p>
-  </section>
-
   <section aria-labelledby="final">
-    <div class="exam">
+    <div class="box">
       <h2 id="final">The final exam</h2>
       <p>4–12 January 2027<span class="countdown" id="countdown"></span></p>
       <p>Every past final we have asks one question of each of these kinds:</p>
@@ -203,9 +111,7 @@
         <li><strong>Integration:</strong> find M and h for a given error, then calculate the integral. <span class="note">(Topic 7)</span></li>
         <li><strong>Initial value problem:</strong> Heun (all three finals of 2021); practise RK4 too. <span class="note">(Topic 8)</span></li>
       </ul>
-      <p>The past exams themselves are in
-        <a href="https://github.com/utku-helvaci/Numerical-Analysis-Notes/tree/main/00_Course_Info/Past_Exams">00_Course_Info/Past_Exams</a>,
-        and every question is solved in the notes of its topic.</p>
+      <p>These past questions are solved step by step in the notes of each topic.</p>
     </div>
   </section>
 
@@ -213,10 +119,8 @@
 
 <footer>
   <div class="wrap">
-    <p>Unofficial study notes written by a student from the course slides, the class boards and past exams.
-       Every number was recalculated; slips found in the class material are listed in the
-       <a href="https://github.com/utku-helvaci/Numerical-Analysis-Notes#readme">README</a>.</p>
-    <p>Source files and everything else: <a href="https://github.com/utku-helvaci/Numerical-Analysis-Notes">github.com/utku-helvaci/Numerical-Analysis-Notes</a></p>
+    <p>Unofficial study notes, written by a student from the course slides, the class boards and past exams.
+       Every number was recalculated.</p>
   </div>
 </footer>
 

@@ -1,6 +1,6 @@
 # MATH373 – Numerical Analysis for Engineers (EMU, 2026-27 Fall)
 
-**Website:** https://utku-helvaci.github.io/Numerical-Analysis-Notes/ (all notes in one place; works on a phone)
+**Website:** https://utku-helvaci.github.io/Numerical-Analysis-Notes/: read the notes of every topic in the browser, on a phone too. No GitHub account is needed, so this is the link to share with classmates.
 
 Everything for the course, one folder per topic. Each topic folder contains:
 
@@ -111,3 +111,5 @@ Copied from `Documents/okul genel/373` (the originals there are unchanged; some 
 The LaTeX sources are in `_notes_source/` (one `.tex` per topic plus the shared style `math373notes.sty`). The calculator steps are in `calc_01.tex` to `calc_08.tex`; both the topic notes and `calculator_steps.tex` use them, so after editing one, rebuild everything. The "Start here" sections are `start_01.tex` to `start_08.tex`, and the "Simple formulas" sections are `simple_01.tex` to `simple_08.tex` (also used by `simple_formulas.tex`); `find_M.tex` (how to find the maximum of a derivative) is shared by Topics 4, 6 and 7.
 To rebuild after an edit (needs TeX Live), run `./build.sh` for all topics, the calculator sheet and the formula sheet or `./build.sh 05_curve_fitting.tex` for one; the PDF is copied into the topic folder.
 `fix_titles.py` wraps box titles in braces, which you need if a title contains `]`.
+
+The website is `index.html` plus the folder `notes/` (one reading page per PDF, each page as a picture). `_notes_source/make_site.py` makes them from the PDFs (needs PyMuPDF), and `build.sh` runs it after building. After rebuilding, commit `index.html` and `notes/` together with the PDFs.

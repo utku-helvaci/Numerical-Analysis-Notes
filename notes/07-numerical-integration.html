@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 7 · Numerical integration – MATH373 notes</title>
+<meta name="description" content="MATH373 Numerical Analysis study notes: Numerical integration. Trapezoidal rule, Simpson ⅓ and ⅜, composite rules, choosing M and h for a given error.">
+<meta property="og:title" content="Topic 7 · Numerical integration – MATH373 notes">
+<meta property="og:description" content="MATH373 Numerical Analysis study notes: Numerical integration. Trapezoidal rule, Simpson ⅓ and ⅜, composite rules, choosing M and h for a given error.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Ctext x='32' y='47' font-size='40' text-anchor='middle' fill='white' font-family='Georgia,serif' font-style='italic'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All notes</a>
+  <span class="title">7 · Numerical integration</span>
+  <a class="btn" href="#p1">Contents</a>
+  <a class="btn" href="../07_Numerical_Integration/07_Numerical_Integration_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>Topic 7 · Numerical integration</h1>
+  <p>16 pages. Tap a line in the contents to jump there. On a phone, turn it sideways or pinch to zoom.
+     The PDF button saves the notes.</p>
+</div>
+<main class="pages">
+  <div class="pg" id="p1"><img src="img/07-numerical-integration/p01.webp" width="1401" height="2028" alt="Page 1 of 16" decoding="async"><a href="#p1-769" style="left:2.66%;top:33.76%;width:36.52%;height:1.82%" aria-label="0 Start here: the idea from zero"></a><a href="#p3-679" style="left:2.66%;top:37.57%;width:21.45%;height:2.10%" aria-label="Simple formulas"></a><a href="#p5-319" style="left:2.66%;top:41.38%;width:16.66%;height:2.10%" aria-label="1 Quadrature"></a><a href="#p6-59" style="left:2.66%;top:45.20%;width:15.89%;height:1.82%" aria-label="2 Basic rules"></a><a href="#p7-59" style="left:2.66%;top:49.01%;width:21.60%;height:2.10%" aria-label="3 Composite rules"></a><a href="#p8-351" style="left:2.66%;top:52.82%;width:49.54%;height:2.10%" aria-label="4 Choosing M and h for a required accuracy"></a><a href="#p11-364" style="left:2.66%;top:56.65%;width:15.02%;height:1.81%" aria-label="5 MATLAB"></a><a href="#p11-587" style="left:5.83%;top:58.90%;width:61.14%;height:2.27%" aria-label="5.1 MATLAB lab (14 Dec 2026): Simpson and trapezoidal files"></a><a href="#p12-181" style="left:2.66%;top:62.80%;width:46.17%;height:2.10%" aria-label="6 Past MATH373 exam questions, solved"></a><a href="#p13-425" style="left:2.66%;top:66.53%;width:53.33%;height:2.27%" aria-label="7 Extra practice: older EMU papers (Math252)"></a><a href="#p14-59" style="left:2.66%;top:70.42%;width:21.57%;height:2.10%" aria-label="8 Calculator steps"></a><a href="#p16-349" style="left:2.66%;top:74.24%;width:19.36%;height:1.82%" aria-label="9 Formula sheet"></a><span class="t" id="p1-769" style="top:76.94%"></span></div>
+  <div class="pg" id="p2"><img src="img/07-numerical-integration/p02.webp" width="1401" height="2028" alt="Page 2 of 16" decoding="async"></div>
+  <div class="pg" id="p3"><img src="img/07-numerical-integration/p03.webp" width="1401" height="2028" alt="Page 3 of 16" loading="lazy" decoding="async"><span class="t" id="p3-679" style="top:67.88%"></span></div>
+  <div class="pg" id="p4"><img src="img/07-numerical-integration/p04.webp" width="1401" height="2028" alt="Page 4 of 16" loading="lazy" decoding="async"></div>
+  <div class="pg" id="p5"><img src="img/07-numerical-integration/p05.webp" width="1401" height="2028" alt="Page 5 of 16" loading="lazy" decoding="async"><span class="t" id="p5-319" style="top:31.92%"></span></div>
+  <div class="pg" id="p6"><img src="img/07-numerical-integration/p06.webp" width="1401" height="2028" alt="Page 6 of 16" loading="lazy" decoding="async"><span class="t" id="p6-59" style="top:5.91%"></span></div>
+  <div class="pg" id="p7"><img src="img/07-numerical-integration/p07.webp" width="1401" height="2028" alt="Page 7 of 16" loading="lazy" decoding="async"><span class="t" id="p7-59" style="top:5.91%"></span></div>
+  <div class="pg" id="p8"><img src="img/07-numerical-integration/p08.webp" width="1401" height="2028" alt="Page 8 of 16" loading="lazy" decoding="async"><span class="t" id="p8-351" style="top:35.10%"></span></div>
+  <div class="pg" id="p9"><img src="img/07-numerical-integration/p09.webp" width="1401" height="2028" alt="Page 9 of 16" loading="lazy" decoding="async"></div>
+  <div class="pg" id="p10"><img src="img/07-numerical-integration/p10.webp" width="1401" height="2028" alt="Page 10 of 16" loading="lazy" decoding="async"></div>
+  <div class="pg" id="p11"><img src="img/07-numerical-integration/p11.webp" width="1401" height="2028" alt="Page 11 of 16" loading="lazy" decoding="async"><span class="t" id="p11-364" style="top:36.39%"></span><span class="t" id="p11-587" style="top:58.67%"></span></div>
+  <div class="pg" id="p12"><img src="img/07-numerical-integration/p12.webp" width="1401" height="2028" alt="Page 12 of 16" loading="lazy" decoding="async"><span class="t" id="p12-181" style="top:18.10%"></span></div>
+  <div class="pg" id="p13"><img src="img/07-numerical-integration/p13.webp" width="1401" height="2028" alt="Page 13 of 16" loading="lazy" decoding="async"><span class="t" id="p13-425" style="top:42.54%"></span></div>
+  <div class="pg" id="p14"><img src="img/07-numerical-integration/p14.webp" width="1401" height="2028" alt="Page 14 of 16" loading="lazy" decoding="async"><span class="t" id="p14-59" style="top:5.91%"></span></div>
+  <div class="pg" id="p15"><img src="img/07-numerical-integration/p15.webp" width="1401" height="2028" alt="Page 15 of 16" loading="lazy" decoding="async"></div>
+  <div class="pg" id="p16"><img src="img/07-numerical-integration/p16.webp" width="1401" height="2028" alt="Page 16 of 16" loading="lazy" decoding="async"><span class="t" id="p16-349" style="top:34.86%"></span></div>
+</main>
+<nav class="pn">
+  <a href="06-numerical-differentiation.html"><small>‹ Previous</small>6 · Numerical differentiation</a>
+  <a href="../index.html"><small>Back to</small>All notes</a>
+  <a class="next" href="08-initial-value-problems.html"><small>Next ›</small>8 · Initial value problems</a>
+</nav>
+</body>
+</html>

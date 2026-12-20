@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 2 · Nonlinear systems – MATH373 notes</title>
+<meta name="description" content="MATH373 Numerical Analysis study notes: Nonlinear systems. Fixed point (α, β, γ, δ) and Newton’s method for two equations.">
+<meta property="og:title" content="Topic 2 · Nonlinear systems – MATH373 notes">
+<meta property="og:description" content="MATH373 Numerical Analysis study notes: Nonlinear systems. Fixed point (α, β, γ, δ) and Newton’s method for two equations.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Ctext x='32' y='47' font-size='40' text-anchor='middle' fill='white' font-family='Georgia,serif' font-style='italic'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All notes</a>
+  <span class="title">2 · Nonlinear systems</span>
+  <a class="btn" href="#p1">Contents</a>
+  <a class="btn" href="../02_Nonlinear_Systems/02_Nonlinear_Systems_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>Topic 2 · Nonlinear systems</h1>
+  <p>14 pages. Tap a line in the contents to jump there. On a phone, turn it sideways or pinch to zoom.
+     The PDF button saves the notes.</p>
+</div>
+<main class="pages">
+  <div class="pg" id="p1"><img src="img/02-nonlinear-systems/p01.webp" width="1401" height="2028" alt="Page 1 of 14" decoding="async"><a href="#p2-59" style="left:2.66%;top:33.81%;width:36.52%;height:1.82%" aria-label="0 Start here: the idea from zero"></a><a href="#p4-50" style="left:2.66%;top:37.62%;width:21.45%;height:2.10%" aria-label="Simple formulas"></a><a href="#p5-59" style="left:2.66%;top:41.43%;width:17.97%;height:2.10%" aria-label="1 The problem"></a><a href="#p5-378" style="left:2.66%;top:45.24%;width:39.43%;height:2.10%" aria-label="2 Fixed-point iteration for systems"></a><a href="#p5-795" style="left:5.83%;top:47.51%;width:56.78%;height:2.27%" aria-label="2.1 Constructing a convergent iteration (α, β, γ, δ method)"></a><a href="#p7-520" style="left:2.66%;top:51.41%;width:46.75%;height:2.10%" aria-label="3 Newton’s method for nonlinear systems"></a><a href="#p8-666" style="left:2.66%;top:55.22%;width:51.32%;height:2.10%" aria-label="4 Fixed point vs. Newton on the same system"></a><a href="#p9-59" style="left:2.66%;top:58.95%;width:71.25%;height:2.27%" aria-label="5 Practice: midterm exercise sheet, Exercises 8–10 (2 iterations)"></a><a href="#p9-563" style="left:2.66%;top:62.86%;width:15.02%;height:1.81%" aria-label="6 MATLAB"></a><a href="#p9-828" style="left:5.83%;top:65.12%;width:35.11%;height:2.27%" aria-label="6.1 The lab files (folder MATLAB)"></a><a href="#p10-111" style="left:2.66%;top:69.01%;width:46.17%;height:2.10%" aria-label="7 Past MATH373 exam questions, solved"></a><a href="#p11-59" style="left:2.66%;top:72.74%;width:53.33%;height:2.27%" aria-label="8 Extra practice: older EMU papers (Math252)"></a><a href="#p11-316" style="left:2.66%;top:76.63%;width:21.57%;height:2.10%" aria-label="9 Calculator steps"></a><a href="#p13-669" style="left:2.66%;top:80.45%;width:19.36%;height:1.82%" aria-label="10 Formula sheet"></a></div>
+  <div class="pg" id="p2"><img src="img/02-nonlinear-systems/p02.webp" width="1401" height="2028" alt="Page 2 of 14" decoding="async"><span class="t" id="p2-59" style="top:5.91%"></span></div>
+  <div class="pg" id="p3"><img src="img/02-nonlinear-systems/p03.webp" width="1401" height="2028" alt="Page 3 of 14" loading="lazy" decoding="async"></div>
+  <div class="pg" id="p4"><img src="img/02-nonlinear-systems/p04.webp" width="1401" height="2028" alt="Page 4 of 14" loading="lazy" decoding="async"><span class="t" id="p4-50" style="top:4.97%"></span></div>
+  <div class="pg" id="p5"><img src="img/02-nonlinear-systems/p05.webp" width="1401" height="2028" alt="Page 5 of 14" loading="lazy" decoding="async"><span class="t" id="p5-59" style="top:5.91%"></span><span class="t" id="p5-378" style="top:37.83%"></span><span class="t" id="p5-795" style="top:79.54%"></span></div>
+  <div class="pg" id="p6"><img src="img/02-nonlinear-systems/p06.webp" width="1401" height="2028" alt="Page 6 of 14" loading="lazy" decoding="async"></div>
+  <div class="pg" id="p7"><img src="img/02-nonlinear-systems/p07.webp" width="1401" height="2028" alt="Page 7 of 14" loading="lazy" decoding="async"><span class="t" id="p7-520" style="top:52.03%"></span></div>
+  <div class="pg" id="p8"><img src="img/02-nonlinear-systems/p08.webp" width="1401" height="2028" alt="Page 8 of 14" loading="lazy" decoding="async"><span class="t" id="p8-666" style="top:66.56%"></span></div>
+  <div class="pg" id="p9"><img src="img/02-nonlinear-systems/p09.webp" width="1401" height="2028" alt="Page 9 of 14" loading="lazy" decoding="async"><span class="t" id="p9-59" style="top:5.91%"></span><span class="t" id="p9-563" style="top:56.34%"></span><span class="t" id="p9-828" style="top:82.76%"></span></div>
+  <div class="pg" id="p10"><img src="img/02-nonlinear-systems/p10.webp" width="1401" height="2028" alt="Page 10 of 14" loading="lazy" decoding="async"><span class="t" id="p10-111" style="top:11.08%"></span></div>
+  <div class="pg" id="p11"><img src="img/02-nonlinear-systems/p11.webp" width="1401" height="2028" alt="Page 11 of 14" loading="lazy" decoding="async"><span class="t" id="p11-59" style="top:5.91%"></span><span class="t" id="p11-316" style="top:31.57%"></span></div>
+  <div class="pg" id="p12"><img src="img/02-nonlinear-systems/p12.webp" width="1401" height="2028" alt="Page 12 of 14" loading="lazy" decoding="async"></div>
+  <div class="pg" id="p13"><img src="img/02-nonlinear-systems/p13.webp" width="1401" height="2028" alt="Page 13 of 14" loading="lazy" decoding="async"><span class="t" id="p13-669" style="top:66.94%"></span></div>
+  <div class="pg" id="p14"><img src="img/02-nonlinear-systems/p14.webp" width="1401" height="2028" alt="Page 14 of 14" loading="lazy" decoding="async"></div>
+</main>
+<nav class="pn">
+  <a href="01-nonlinear-equations.html"><small>‹ Previous</small>1 · Nonlinear equations f(x) = 0</a>
+  <a href="../index.html"><small>Back to</small>All notes</a>
+  <a class="next" href="03-linear-systems.html"><small>Next ›</small>3 · Linear systems Ax = b</a>
+</nav>
+</body>
+</html>

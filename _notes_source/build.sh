@@ -35,3 +35,11 @@ for tex in "${files[@]}"; do
   cp "$BUILD/$name.pdf" "../$dest/$out"
   echo "OK  $name -> $dest/$out ($(pdfinfo "$BUILD/$name.pdf" | awk '/^Pages:/{print $2}') pages)"
 done
+
+# The website (index.html and notes/) shows the PDFs as pictures: redraw the ones just built.
+names=(); for tex in "${files[@]}"; do names+=("$(basename "${tex%.tex}")"); done
+if python3 -c 'import pymupdf' 2>/dev/null; then
+  python3 make_site.py "${names[@]}"
+else
+  echo "Website not updated: make_site.py needs PyMuPDF (pip install pymupdf)"
+fi
