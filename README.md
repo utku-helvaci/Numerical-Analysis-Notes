@@ -1,5 +1,7 @@
 # MATH373 – Numerical Analysis for Engineers (EMU, 2026-27 Fall)
 
+**Website:** https://utku-helvaci.github.io/Numerical-Analysis-Notes/ (all notes in one place; works on a phone)
+
 Everything for the course, one folder per topic. Each topic folder contains:
 
 - `NN_<Topic>_Lecture_Notes.pdf`: lecture notes written for this topic. **Begin with Section 0, "Start here"**: the idea with a picture, a table of every symbol, and a tiny slow example. Right after it comes **"Simple formulas"**: every method as one formula, with wavy lines naming the important parts and **Err:** for the error. Yellow "In plain words" boxes explain the hard formulas. (Contents: theory, step-by-step methods, the worked examples from class and the LMS with every number re-computed, exam tips, MATLAB, calculator steps, and a formula sheet)
