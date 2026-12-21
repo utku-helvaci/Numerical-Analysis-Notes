@@ -15,12 +15,12 @@ Everything for the course, one folder per topic. Each topic folder contains:
 | `00_Course_Info` | Course outline (`.doc` and a `.pdf` copy), midterm announcement, midterm exercise sheet, `Past_Exams/` (MATH373 finals, midterms, lab quizzes), `Exercises_and_Lab_Practice/`, and `Math252_Practice/` (older EMU papers that cover this course's topics) | 3 | – |
 | `01_Nonlinear_Equations` | Locating roots, bisection, false position, fixed point, Newton, secant | 4 | 6 (10 Nov) |
 | `02_Nonlinear_Systems` | Fixed-point (α, β, γ, δ) and Newton's method for systems | 3 | – |
-| `03_Linear_Systems` | LU (Crout/Doolittle), Cholesky, Jacobi, Gauss–Seidel | 3 | 1 (9 Nov lab) |
-| `04_Interpolation` | Lagrange, error bounds, Newton divided differences, MATLAB lab | 2 | 4 (9 Nov, 23 Nov lab) |
+| `03_Linear_Systems` | LU (Crout/Doolittle), Cholesky, Jacobi, Gauss–Seidel | 3 | 2 (9 Nov lab, 21 Dec lab revision) |
+| `04_Interpolation` | Lagrange, error bounds, Newton divided differences, MATLAB lab | 2 | 6 (9 Nov, 23 Nov lab, 21 Dec lab revision) |
 | `05_Curve_Fitting` | Least squares line/parabola, power fit, data linearization | 6 | 27 (16, 20, 23 Nov) |
-| `06_Numerical_Differentiation` | Difference formulas, truncation/round-off error, optimum h, MATLAB lab | 4 | 33 (27, 30 Nov) |
-| `07_Numerical_Integration` | Trapezoidal, Simpson 1/3 and 3/8, composite rules, choosing M and h, MATLAB lab | 4 | 21 (4, 7, 11, 14 Dec, including the 14 Dec lab quiz) |
-| `08_Initial_Value_Problems` | Euler (taught 14 Dec); Heun and RK4 (taught 18 Dec); RK2 is excluded this year | 2 (added 20 Dec) | 14 (14, 18 Dec) |
+| `06_Numerical_Differentiation` | Difference formulas, truncation/round-off error, optimum h, MATLAB lab | 4 | 35 (27, 30 Nov, 21 Dec lab revision) |
+| `07_Numerical_Integration` | Trapezoidal, Simpson 1/3 and 3/8, composite rules, choosing M and h, MATLAB lab | 4 | 22 (4, 7, 11, 14 Dec, including the 14 Dec lab quiz; 21 Dec lab revision) |
+| `08_Initial_Value_Problems` | Euler (taught 14 Dec); Heun and RK4 (taught 18 Dec); revision 21 Dec; RK2 is excluded this year | 2 (added 20 Dec) | 17 (14, 18, 21 Dec) |
 
 The "Student Friendly" PDF from course 3129 is entirely Chapter 1, so it is in `01_Nonlinear_Equations/LMS_Materials/`.
 The course outline and the midterm exercise sheet were posted in both LMS courses as identical files, so one copy of each is kept.
@@ -105,6 +105,7 @@ Copied from `Documents/okul genel/373` (the originals there are unchanged; some 
 - **RK2 is excluded this year**: the slide file is named "rk2exclude", and Chapter 8 has no RK2 part. Section 5 of the Topic 8 notes is kept only for older exam questions.
 - **Two versions of RK4 are in use, both official this year.** Board (18 Dec), Chapter 8 and Exercises 4: the k's are plain slopes and h/6 is in front. Lesson 9 slides and the solved "Exercises for the final" (Q4): h is inside every k and 1/6 is in front. Both give the same y. The notes, formula sheet and calculator steps use the board/Chapter 8 version and show the other one in a box.
 - The photos from 18 Dec are the files named `WhatsApp Image 2026-12-20 …` in `08_Initial_Value_Problems/Class_Photos/`. They were sent on 20 Dec; the projector clock in them shows 18 Dec.
+- The photos from 21 Dec (`IMG_20261221_…`) are from the revision. The lecture revised one Heun and one RK4 question, each with the exact solution and the error, and the board wrote c₁…c₄ for the RK4 slopes (Topic 8). The lab went through the lab revision sheet for Quiz II (Labs 3–7). Each lab question is solved in its topic's notes (Topics 3, 4, 6 and 7). The data of the Lab 5 question (a degree-5 least-squares fit) is not on the photos.
 
 ## Editing or rebuilding the notes
 
