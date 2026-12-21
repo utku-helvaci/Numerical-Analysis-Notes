@@ -17,16 +17,62 @@ P_n(x)=\sum_{i=0}^{n}y_i\,\squig[0.45cm][0pt][5cm]{\prod_{\substack{j=0\\j\ne i}
 \end{simplebox}
 
 \begin{simplebox}[Newton polynomial (divided differences)]
-\given{table: row $i$ belongs to $x_i$; column $0$ holds the $y$-values, $D_{i,0}=y_i$}
+\given{$D_{i,j}$: the entry in column $j$ that ends at point $i$ (it uses the points $x_{i-j},\dots,x_i$); \ column $0$ holds the $y$-values, $D_{i,0}=y_i$}
 \[
-P_n(x)=\sum_{i=0}^{n}\squig[0.45cm][-9mm][2.6cm]{D_{i,i}}{the diagonal of the table ($a_i$)}\ \squig[0.45cm][8mm][2.6cm]{\prod_{j=0}^{i-1}(x-x_j)}{for $i=0$: nothing to multiply, $=1$}
+P_n(x)=\sum_{i=0}^{n}\squig[0.45cm][-9mm][2.6cm]{D_{i,i}}{the top edge of the table below ($a_i$)}\ \squig[0.45cm][8mm][2.6cm]{\prod_{j=0}^{i-1}(x-x_j)}{for $i=0$: nothing to multiply, $=1$}
 \qquad\qquad
-D_{i,j}=\frac{D_{i,j-1}-D_{i-1,j-1}}{\squig[0.45cm][0pt][3.6cm]{x_i-x_{i-j}}{this row's $x$ minus the $x$ that is $j$ rows up}}
+D_{i,j}=\frac{D_{i,j-1}-D_{i-1,j-1}}{\squig[0.45cm][0pt][3.6cm]{x_i-x_{i-j}}{last $x$ minus first $x$ of the points it uses}}
 \]
 \[
 \Err\text{the same as Lagrange}
 \]
-\eg{$2^x$ at $0,1,2,3$: diagonal $1,\ 1,\ 0.5,\ 0.166667$; \ $P_3(2.5)=1+2.5+1.875+0.3125=5.6875$.}
+\end{simplebox}
+
+\begin{simplebox}[Newton's table, drawn for 4 points ($n=3$)]
+\given{Each entry comes from the two entries on its left: the lower one minus the upper one,
+divided by the last $x$ minus the first $x$ of the points it uses.}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  dd/.style={inner sep=1.5pt},
+  wire/.style={draw=black!45,semithick,shorten <=1.5pt,shorten >=1.5pt},
+  hd/.style={font=\footnotesize\sffamily,align=center,anchor=south,inner sep=1pt}]
+% the top edge D_{i,i} (drawn first, so it lies behind the entries)
+\draw[line width=1.15cm,line cap=round,c-simple!10] (1.4,0)--($(1.4,0)!1.06!(10.1,-2.25)$);
+% column headers
+\node[hd] at (0,0.8) {$x_i$};
+\node[hd] at (1.4,0.8) {$y_i$};
+\node[hd,text width=2.7cm] at (4.3,0.8) {1st divided\\difference $D_{i,1}$};
+\node[hd,text width=2.7cm] at (7.2,0.8) {2nd divided\\difference $D_{i,2}$};
+\node[hd,text width=2.7cm] at (10.1,0.8) {3rd ($n$th) divided\\difference $D_{i,3}$};
+\draw[black!30] (-0.5,0.75)--(11.3,0.75);
+\draw[black!30] (0.7,1.55)--(0.7,-4.95);
+\draw[black!30] (2.1,1.55)--(2.1,-4.95);
+% the points
+\foreach \i/\yy in {0/0,1/-1.5,2/-3,3/-4.5}{
+  \node[dd] at (0,\yy) {$x_\i$};
+  \node[dd] (y\i) at (1.4,\yy) {$y_\i$};}
+% 1st, 2nd and 3rd divided differences
+\node[dd] (a) at (4.3,-0.75) {$\textcolor{c-simple}{a}=\dfrac{y_1-y_0}{x_1-x_0}$};
+\node[dd] (b) at (4.3,-2.25) {$\textcolor{c-simple}{b}=\dfrac{y_2-y_1}{x_2-x_1}$};
+\node[dd] (c) at (4.3,-3.75) {$\textcolor{c-simple}{c}=\dfrac{y_3-y_2}{x_3-x_2}$};
+\node[dd] (d) at (7.2,-1.5) {$\textcolor{c-simple}{d}=\dfrac{b-a}{x_2-x_0}$};
+\node[dd] (e) at (7.2,-3.0) {$\textcolor{c-simple}{e}=\dfrac{c-b}{x_3-x_1}$};
+\node[dd] (f) at (10.1,-2.25) {$\textcolor{c-simple}{f}=\dfrac{e-d}{x_3-x_0}$};
+% each entry is made from the two entries on its left
+\foreach \u/\l/\t in {y0/y1/a, y1/y2/b, y2/y3/c, a/b/d, b/c/e, d/e/f}{
+  \draw[wire] (\u.east)--(\t.west);
+  \draw[wire] (\l.east)--(\t.west);}
+% name of the top edge
+\node[font=\footnotesize\sffamily,text=c-simple,align=center] (lab) at (8.55,0.15)
+  {$D_{i,i}$ = the top edge: $y_0,\ a,\ d,\ f$\\these are the numbers in the formula};
+\draw[c-simple,-{Stealth[length=1.5mm]}] (lab.south -| 9.05,0)--(9.05,-1.32);
+\end{tikzpicture}
+\end{center}
+\[
+P_3(x)=\sum_{i=0}^{3}D_{i,i}\prod_{j=0}^{i-1}(x-x_j)
+=\nm{i=0}{y_0}+\nm{i=1}{a(x-x_0)}+\nm{i=2}{d(x-x_0)(x-x_1)}+\nm{i=3}{f(x-x_0)(x-x_1)(x-x_2)}
+\]
+\eg{$2^x$ at $0,1,2,3$ ($y=1,2,4,8$): \ $a,b,c=1,2,4$; \ $d,e=0.5,1$; \ $f=0.166667$; \ $P_3(2.5)=1+1(2.5)+0.5(2.5)(1.5)+0.166667(2.5)(1.5)(0.5)=1+2.5+1.875+0.3125=5.6875$.}
 \end{simplebox}
 
 \begin{simplebox}[Error for the whole interval (``uniform''), only for equal distances $h$]
