@@ -262,6 +262,8 @@ $7\tan(2x+3x^2)$ & \texttt{7*tan(2*x+3*(x\^{}2))}
 A whole \texttt{f.m} from the 21 Dec screen:\\
 \hspace*{2em}\texttt{function y=f(x)}\\
 \hspace*{2em}\texttt{y=6*sqrt(2*x+1)-7*tan(2*x+3*(x\^{}2))-9*x*exp(2*x);}\par\smallskip
+Here \textbf{no dots} are needed (\texttt{x\^{}3} is fine), because \texttt{numericalDiff} gives \texttt{f} one number at a time.
+Only Topic 4's \texttt{funcx.m} needs dots (\texttt{x.\^{}3}); a box there explains where.\par\smallskip
 \textbf{Step 2:} copy \texttt{numericalDiff(h,x0)} into the command window and change \texttt{h} and \texttt{x0} as the question asks (capital
 \texttt{D}: the name must match the file \texttt{numericalDiff.m}). It then asks for a number:
 \begin{center}\small\renewcommand{\arraystretch}{1.45}

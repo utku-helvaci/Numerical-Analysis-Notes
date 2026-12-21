@@ -331,11 +331,33 @@ The lab used three prepared M-files: \texttt{funcx} (the function), \texttt{Lagr
 The steps on the board:
 \begin{enumerate}
 \item \textbf{Input} the nodes and values in the \emph{command window}: \texttt{X = [ ... ]}, \texttt{Y = [ ... ]}.
-\item Go to the \texttt{funcx} file and enter the function. Use element-wise operators: \texttt{x.\^{}2}, \texttt{x./y}, \texttt{x.*cos(x)}.
+\item Go to the \texttt{funcx} file and enter the function. Use element-wise operators (the box below says where): \texttt{x.\^{}2}, \texttt{x./y}, \texttt{x.*cos(x)}.
 E.g.\ $y=x^3+4x\ \to$ \texttt{y = x.\^{}3 + 4*x}; \ $f(x)=9x^2\sin(\frac{3x}4)\ \to$ \texttt{y = 9*(x.\^{}2).*sin((3/4)*x)};
 \ $\sin(\frac x2)\to$ \texttt{sin(x/2)}.
 \item Copy \texttt{Lagrange(X,Y)} into the command window and run it. Repeat with \texttt{newinterpol(X)}.
 \end{enumerate}
+\begin{plainbox}[{When does MATLAB need a dot? (\texttt{.\^{}} \ \texttt{.*} \ \texttt{./})}]
+In \texttt{funcx.m}, \texttt{x} is not one number. It is the whole list of nodes, e.g.\ \texttt{x = [0 0.5 1]}, because \texttt{newinterpol} sends all of them at once.
+Without a dot, \texttt{\^{}}, \texttt{*} and \texttt{/} are \emph{matrix} operations (as in Topic 3), and they do not work on a list.
+With a dot, MATLAB does the operation to each number separately: \texttt{[0 0.5 1].\^{}3} gives \texttt{[0 0.125 1]}.
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{5.3cm}|>{\raggedright\arraybackslash}p{5.6cm}}
+formula & write & rule\\\hline
+$x^3$, \ $(2x+1)^2$, \ $2^x$ & \texttt{x.\^{}3}, \ \texttt{(2*x+1).\^{}2}, \ \texttt{2.\^{}x} & a power with $x$ in it: always \texttt{.\^{}}\\
+$x\sin x$, \ $xe^{2x}$ & \texttt{x.*sin(x)}, \ \texttt{x.*exp(2*x)} & $x$ on both sides of a times: \texttt{.*}\\
+$\frac1x$, \ $\frac x{x+1}$ & \texttt{1./x}, \ \texttt{x./(x+1)} & $x$ in the bottom: \texttt{./}\\
+$2x$, \ $\frac x2$, \ $5x^3$ & \texttt{2*x}, \ \texttt{x/2}, \ \texttt{5*x.\^{}3} & times or divided by a plain number: write a plain \texttt{*} or \texttt{/}\\
+$x+1$, \ $x-2$ & \texttt{x+1}, \ \texttt{x-2} & \texttt{+} and \texttt{-}: never a dot\\
+$\sin x$, \ $e^{2x}$, \ $\sqrt{2x+1}$, \ $\ln x$ & \texttt{sin(x)}, \ \texttt{exp(2*x)}, \ \texttt{sqrt(2*x+1)}, \ \texttt{log(x)} & no dot after the name; inside the brackets the rules above apply: \texttt{sin(x.\^{}2)}
+\end{tabular}
+\end{center}
+\textbf{Example:} $x^3+2x\ \to$ \ \texttt{y = x.\^{}3 + 2*x;} \ Always write the \texttt{*}: \texttt{2x} is an error.\\
+\textbf{A missing dot:} \texttt{x\^{}3} stops with an error that tells you to use \texttt{.\^{}}. \ \texttt{x/(x+1)} is worse: that line gives no error,
+but one number instead of a list, and \texttt{newinterpol} then fails with an error about an index.\\
+\textbf{Only \texttt{funcx.m} (Newton, \texttt{newinterpol}) needs the dots.} \texttt{Lagrange(X,Y)} reads no formula: you type the numbers yourself.
+The \texttt{f.m} files of Topics 6 and 7 get one number at a time, so there \texttt{x\^{}3} and \texttt{x.\^{}3} give the same result.\\
+If MATLAB says \emph{Unrecognized function or variable 'x'} in the command window, the dot is not the problem: give \texttt{x} its values first, e.g.\ \texttt{x = [0 0.5 1]}.
+\end{plainbox}
 The files are in this topic's \textit{MATLAB} folder. \texttt{Lagrange(X,Y)} prints the coefficients of $P_n$, highest power first.
 \texttt{newinterpol(X)} prints the divided-difference table; $a_0,\dots,a_n$ are on its \emph{diagonal}. It takes its values from
 \texttt{funcx.m} and \textbf{ignores your \texttt{Y}}. If only a table is given, use \texttt{newton\_coeffs} below:
