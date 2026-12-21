@@ -5,8 +5,8 @@
 \maketopic{6}{Numerical Differentiation}
 {Difference formulas from Taylor series \textbullet{} truncation error and order \textbullet{} round-off vs.\ truncation: total error and optimum step size \textbullet{} MATLAB lab}
 {\textbf{Built from:} LMS \textit{7-NUMERICAL DIFFERENTIATION.pdf} (slides), \textit{CHAPTER 6 Numerical Differentiation.pdf} (with past exam
-questions), \textit{exercise 2.jpg}, \textit{exercise 3.jpg}, and the whiteboard photos of 27 and 30 Nov (\textit{Class\_Photos}, incl.\ the
-MATLAB lab and lab quiz). Numbers recomputed; where a slide and the board disagree, the verified value is used and the difference noted.}
+questions), \textit{exercise 2.jpg}, \textit{exercise 3.jpg}, and the whiteboard photos of 27 and 30 Nov and 21 Dec (\textit{Class\_Photos}, incl.\ the
+MATLAB lab, the lab quiz and the lab revision). Numbers recomputed; where a slide and the board disagree, the verified value is used and the difference noted.}
 
 \tableofcontents
 
@@ -250,9 +250,18 @@ $\sqrt{3x^3+2x^2}$ & \texttt{sqrt(3*(x\^{}3)+2*(x\^{}2))}\\
 $e^{x^3+2x}$ & \texttt{exp(x\^{}3+2*x)}\\
 $\ln(x^3+4x^2)$ & \texttt{log(x\^{}3+4*(x\^{}2))} \ (\texttt{log} is $\ln$)\\
 $\log_{10}(x^3+x)$ & \texttt{log10(x\^{}3+x)}\\
-$\csc(17x^2+4)$ & \texttt{csc(17*(x\^{}2)+4)}
+$\csc(17x^2+4)$ & \texttt{csc(17*(x\^{}2)+4)}\\\hline
+\multicolumn{2}{l}{\footnotesize from the 21 Dec board:}\\
+$9xe^{2x}$ & \texttt{9*x*exp(2*x)}\\
+$6\sqrt{2x+1}$ & \texttt{6*sqrt(2*x+1)}\\
+$\ln(4x^2)$ & \texttt{log(4*(x\^{}2))}\\
+$7\tan(2x+3x^2)$ & \texttt{7*tan(2*x+3*(x\^{}2))}
 \end{tabular}
 \end{center}
+\Needspace{4\baselineskip}
+A whole \texttt{f.m} from the 21 Dec screen:\\
+\hspace*{2em}\texttt{function y=f(x)}\\
+\hspace*{2em}\texttt{y=6*sqrt(2*x+1)-7*tan(2*x+3*(x\^{}2))-9*x*exp(2*x);}\par\smallskip
 \textbf{Step 2:} copy \texttt{numericalDiff(h,x0)} into the command window and change \texttt{h} and \texttt{x0} as the question asks (capital
 \texttt{D}: the name must match the file \texttt{numericalDiff.m}). It then asks for a number:
 \begin{center}\small\renewcommand{\arraystretch}{1.45}
@@ -302,6 +311,21 @@ approximation & value & absolute error\\\hline
 (c) central & 567\,218.5769 & 1.02
 \end{tabular}
 \end{center}
+\end{examplebox}
+
+\begin{examplebox}[{lab revision and ``Quiz II'' board (21 Dec), Lab 7 Q1: $f(x)=x^3+2\cos x+5x^2-3$, $h=0.1$, $x_0=0.5$: forward, backward, central and second derivative}]
+The board's steps: \textbf{1.} put the function in \texttt{f.m}: \ \texttt{y = x\^{}3 + 2*cos(x) + 5*x\^{}2 - 3;} \quad \textbf{2.} paste \texttt{numericalDiff(0.1,0.5)} into the command window; \quad \textbf{3.} type 1, 2, 3 or 4.\\
+Exact: $f'(x)=3x^2-2\sin x+10x$, \ $f'(0.5)=4.791149$; \ $f''(x)=6x-2\cos x+10$, \ $f''(0.5)=11.244835$. \ The three values used: $f(0.4)=-0.293878$, \ $f(0.5)=0.130165$, \ $f(0.6)=0.666671$.
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c|l|r|r|l}
+type & approximation & value & error & MATLAB prints\\\hline
+1 & forward $\frac{f(0.6)-f(0.5)}{0.1}$ & 5.365061 & 0.573912 & \texttt{5.3651}, \ \texttt{0.57391}\\
+2 & backward $\frac{f(0.5)-f(0.4)}{0.1}$ & 4.240431 & 0.550718 & \texttt{4.2404}, \ \texttt{0.55072}\\
+3 & central $\frac{f(0.6)-f(0.4)}{0.2}$ & 4.802746 & 0.011597 & \texttt{4.8027}, \ \texttt{0.011597}\\
+4 & $f''\approx\frac{f(0.6)-2f(0.5)+f(0.4)}{0.01}$ & 11.246297 & 0.001462 & \texttt{11.2463}, \ \texttt{0.0014622}
+\end{tabular}
+\end{center}
+As always, central is far better than forward or backward: its error is $O(h^2)$, theirs $O(h)$.
 \end{examplebox}
 
 \section{Past MATH373 exam questions, solved}
@@ -407,7 +431,7 @@ and the central formula for $f''$ with the best $h$ (26 Apr, three photos). Both
 (pp.\,6--8), Exercises 1--3 (p.\,9), derivatives of interpolating polynomials (pp.\,10--15).
 \item \textit{LMS\_Materials/CHAPTER 6 Numerical Differentiation.pdf}: the same with full steps and five past exam questions.
 \item \textit{LMS\_Materials/exercise 2.jpg}, \textit{exercise 3.jpg}: board solutions of Exercises 2 and 3.
-\item \textit{Class\_Photos/}: 27 Nov (derivations, error analysis, $\sin x$ example), 30 Nov ($e^x$ and $3x^2-2x$ examples, MATLAB lab, quiz).
+\item \textit{Class\_Photos/}: 27 Nov (derivations, error analysis, $\sin x$ example), 30 Nov ($e^x$ and $3x^2-2x$ examples, MATLAB lab, quiz), 21 Dec (lab revision: the Lab 7 question and the ``Quiz II'' board).
 The 14 Dec lab quiz photos are in the Topic 7 folder.
 \end{itemize}
 \end{document}

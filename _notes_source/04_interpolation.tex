@@ -5,7 +5,7 @@
 \maketopic{4}{Interpolation and Polynomial Approximation}
 {Lagrange polynomials \textbullet{} error term and error bounds \textbullet{} Newton polynomials and divided differences \textbullet{} MATLAB lab}
 {\textbf{Built from:} LMS \textit{5-INTERPOLATION AND POLYNOMIAL APPROXIMATION.pdf} (slides with the worked $\sin x$, $x^3-4x$ examples and
-exercises), \textit{CHAPTER4 Interpolation.pdf} (37-page fully solved version), the 9 Nov lecture boards and the 23 Nov lab boards (\textit{Class\_Photos}),
+exercises), \textit{CHAPTER4 Interpolation.pdf} (37-page fully solved version), the 9 Nov lecture boards, the 23 Nov lab boards and the 21 Dec lab revision (\textit{Class\_Photos}),
 and past EMU papers (\textit{00\_Course\_Info}).
 All polynomials and bounds were recomputed.}
 
@@ -383,6 +383,30 @@ For the same data, Lagrange and Newton are the \emph{same} polynomial; quick che
 In \texttt{funcx}: \ \texttt{y = 5*x.\^{}3 - 2*x.\^{}2 + sin(x.\^{}2);}
 \end{examplebox}
 
+\begin{examplebox}[{lab revision (21 Dec), Lab 4 Q2: $f(x)=\cos x+x^2$ with the table below; (a) Lagrange coefficients, (b) Newton coefficients, (c) both polynomials, (d) compare}]
+\texttt{X=[0 0.5 1 1.5 2 2.5 3]; \ Y=[1.0000 1.1276 1.5403 2.3207 3.5839 5.4489 8.0100];} \ and in \texttt{funcx}: \ \texttt{y = cos(x) + x.\^{}2;}\\[2pt]
+\textbf{(a)} \texttt{Lagrange(X,Y)} prints\\
+\hspace*{2em}\texttt{-8.8818e-16 \ -0.0076267 \ 0.0598 \ -0.0216 \ 0.51225 \ -0.0025233 \ 1}\\
+The first number is $0$: it is only round-off (\texttt{e-16} means $\times10^{-16}$). So
+\[
+P(x)=-0.0076267x^5+0.0598x^4-0.0216x^3+0.51225x^2-0.0025233x+1 .
+\]
+It has degree 5, not 6, because the 6th difference of the rounded table happens to be exactly $0$.\\[2pt]
+\textbf{(b)} \texttt{newinterpol(X)} prints the divided-difference table, with $a_0,\dots,a_6$ on its diagonal:\\
+\hspace*{2em}$\mathbf{1,\ \ 0.25517,\ \ 0.57027,\ \ 0.1101,\ \ 0.021592,\ \ -0.007506,\ \ -9.2282\times10^{-5}}$\\[2pt]
+\textbf{(c)} Lagrange: the $P(x)$ of (a). Newton:
+\begin{align*}
+P(x)&=1+0.25517x+0.57027x(x-0.5)+0.1101x(x-0.5)(x-1)\\
+&\quad+0.021592x(x-0.5)(x-1)(x-1.5)-0.007506\,x(x-0.5)\cdots(x-2)\\
+&\quad-0.0000923\,x(x-0.5)\cdots(x-2.5).
+\end{align*}
+\textbf{(d)} They are almost, but not exactly, the same. \texttt{Lagrange} used the table, rounded to 4 decimals; \texttt{newinterpol} used the exact $f$ from \texttt{funcx}.
+Between the nodes they differ by about $3\times10^{-5}$: at $x=1.25$ Lagrange gives $1.877770$ and Newton $1.877804$ (true $f(1.25)=1.877822$).
+With the same $y$-values they would be identical: only one polynomial of degree $\le6$ goes through 7 points.
+\end{examplebox}
+Also on the screen on 21 Dec: \texttt{Y=[1,0.125,0,1.375,5]]} gave ``Invalid expression'', because of one \texttt{]} too many.
+Corrected, \texttt{Lagrange([0 0.5 1 1.5 2],[1 0.125 0 1.375 5])} prints \texttt{-4.4409e-16 \ 1 \ -1.7764e-15 \ -2 \ 1}: that is $x^3-2x+1$.
+
 \section{Past MATH373 exam questions, solved}
 \begin{examplebox}[{Final, Fall 2015--16, Q2: Newton polynomial for $y=\ln x$ from $(2,0.6931),(2.2,0.7885),(2.3,0.8329)$; estimate the error at $x=2.1$}]
 $a_0=0.6931$; \ $f[x_1,x_0]=\frac{0.0954}{0.2}=0.477=a_1$, \ $f[x_2,x_1]=\frac{0.0444}{0.1}=0.444$; \ $a_2=\frac{0.444-0.477}{2.3-2}=-0.11$:
@@ -463,7 +487,7 @@ Divided diff. & $f[x_i,x_{i-1}]=\frac{f(x_i)-f(x_{i-1})}{x_i-x_{i-1}}$, \ $f[x_i
 \item \textit{LMS\_Materials/5-INTERPOLATION AND POLYNOMIAL APPROXIMATION.pdf}: Lagrange (pp.\,2--4), error bounds (p.\,5), $\sin x$ example and
 exercises (pp.\,6--7), Newton (pp.\,8--12), exercises (p.\,13).
 \item \textit{LMS\_Materials/CHAPTER4 Interpolation.pdf}: every slide exercise solved step by step (Lagrange pp.\,2--21, Newton pp.\,22--37).
-\item \textit{Class\_Photos/}: 9 Nov (Lagrange, error bounds, the $\sin x$ and $x^3-2x^2+1$ examples), 23 Nov (MATLAB lab instructions). The 14 Dec lab quiz photos are in the
+\item \textit{Class\_Photos/}: 9 Nov (Lagrange, error bounds, the $\sin x$ and $x^3-2x^2+1$ examples), 23 Nov (MATLAB lab instructions), 21 Dec (lab revision: the $\cos x+x^2$ question, and \texttt{X}, \texttt{Y} typed in MATLAB). The 14 Dec lab quiz photos are in the
 Topic 7 folder.
 \end{itemize}
 \end{document}

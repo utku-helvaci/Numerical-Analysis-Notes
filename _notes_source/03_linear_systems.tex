@@ -5,7 +5,7 @@
 \maketopic{3}{Solving Linear Systems $A\mathbf x=\mathbf b$}
 {Direct: LU (Crout, Doolittle), Cholesky $LL^T$ \textbullet{} Iterative: Jacobi, Gauss--Seidel \textbullet{} diagonal dominance, residual norms}
 {\textbf{Built from:} LMS \textit{4.1-LINEAR SYSTEMS LU METHOD.pdf} and \textit{4.2-LINEAR SYSTEMS ITERATIVE METHODS.pdf} (the lecture slides),
-\textit{CHAPTER 3.pdf} (96-page fully worked version), and the midterm exercise sheet (Jacobi/Gauss--Seidel and LU/$LL^T$ exercises).
+\textit{CHAPTER 3.pdf} (96-page fully worked version), the midterm exercise sheet (Jacobi/Gauss--Seidel and LU/$LL^T$ exercises), and the lab revision of 21 Dec (\textit{Class\_Photos}).
 All factorizations were recomputed in exact fractions and all iterations to 6 decimals.}
 
 \tableofcontents
@@ -320,6 +320,26 @@ They stop when the length of the change $\mathbf x^{\text{new}}-\mathbf x^{\text
 \item \texttt{x = LUSolve(A,b)}: Doolittle ($l_{ii}=1$) without pivoting.
 \end{itemize}
 
+\begin{examplebox}[{lab revision (21 Dec): Jacobi, Gauss--Seidel and LU in MATLAB for $10x_1-4x_2+5x_3=39$, $-3x_1+10x_2-6x_3=-34$, $4x_1-7x_2+12x_3=51$, $\mathbf x^{(0)}=\mathbf 0$, tolerance $10^{-6}$}]
+Enter \ \texttt{A=[10 -4 5; -3 10 -6; 4 -7 12]; \ b=[39; -34; 51]; \ x0=[0; 0; 0];}\\
+\textbf{Diagonally dominant?} Row 1: $10>4+5=9$; \ row 2: $10>3+6=9$; \ row 3: $12>4+7=11$. Yes, so Jacobi and Gauss--Seidel both converge.
+The exact answer is $\mathbf x=(\mathbf 2,\,\mathbf{-1},\,\mathbf 3)$.
+\begin{itemize}
+\item \texttt{x = LUSolve(A,b)} prints \texttt{2 -1 3}. Inside it:
+\[
+L=\begin{bmatrix}1&0&0\\-0.3&1&0\\0.4&-0.613636&1\end{bmatrix},\qquad U=\begin{bmatrix}10&-4&5\\0&8.8&-4.5\\0&0&7.238636\end{bmatrix},
+\]
+and $L\mathbf y=\mathbf b$ gives $\mathbf y=(39,\ -22.3,\ 21.715909)$.
+\item \texttt{seidel(A,b,x0)}: with the file as it is (tolerance $0.001$) it prints 8 rows, then ``converged'' (iteration 9).
+For $10^{-6}$ change the line \texttt{tol=0.001;} to \texttt{tol=1e-6;}: then it prints 13 rows, the last one \texttt{1.999999212 -1.000000061 3.000000227}, then ``converged'' (iteration 14).
+\item \texttt{jacobi(A,b,x0)} prints 20 rows and then ``\textbf{Jacobi method did not converged}''; row 20 is \texttt{1.7185112 -0.7182746242 2.715099551}.
+Nothing is wrong. Each row is only a little better than the one before, and the rows jump up and down around $(2,-1,3)$.
+Jacobi needs \textbf{91} iterations for $0.001$ and \textbf{161} for $10^{-6}$, but the file stops after 20. To see it converge, also change \texttt{max=20;} to \texttt{max=200;}.
+\end{itemize}
+\textbf{Lesson:} a diagonally dominant matrix means that Jacobi \emph{will} converge, not that it is fast. Here every row is only just dominant ($9<10$, $9<10$, $11<12$).
+Gauss--Seidel uses each new value at once and needs about 10 times fewer iterations.
+\end{examplebox}
+
 \section{Past MATH373 exam questions, solved}
 \begin{examplebox}[{Midterm, Fall 2021--22, Q3: Jacobi, two iterations from $\mathbf 0$, and $\norm{R^{(2)}}_\infty$ for $6x_1-2x_2+x_3=11$, \ $x_1+2x_2-5x_3=-1$, \ $-2x_1+7x_2+2x_3=5$}]
 Not dominant as given; interchange equations 2 and 3: \ $x_1=\frac{11+2x_2-x_3}6$, \ $x_2=\frac{5+2x_1-2x_3}7$, \ $x_3=\frac{1+x_1+2x_2}5$.\\
@@ -403,7 +423,7 @@ Errors & $\norm{R}_\infty=\norm{\mathbf b-A\mathbf x}_\infty$, \ $\norm{\mathbf 
 \begin{itemize}
 \item \textit{MATLAB/}: the lab's own M-files (from the Math252 course archive).
 \item \textit{00\_Course\_Info/Past\_Exams/} and \textit{Exercises\_and\_Lab\_Practice/} (in the main folder): the papers behind the past exam section.
-\item \textit{Class\_Photos/}: lab board of 9 Nov. \ \textit{Earlier\_Years/}: the $u_{ii}=2$ example solved on the board, and a typed Jacobi and Gauss--Seidel example.
+\item \textit{Class\_Photos/}: lab board of 9 Nov, and the 21 Dec lab revision sheet (Jacobi, Gauss--Seidel and LU in MATLAB, solved in the MATLAB section). \ \textit{Earlier\_Years/}: the $u_{ii}=2$ example solved on the board, and a typed Jacobi and Gauss--Seidel example.
 \item \textit{00\_Course\_Info/Math252\_Practice/} (in the main folder): the older papers used in the extra practice section.
 \item \textit{LMS\_Materials/4.1-LINEAR SYSTEMS LU METHOD.pdf}: Crout (pp.\,2--4), Cholesky (pp.\,5--6), exercises Q-1--Q-4 (p.\,7).
 \item \textit{LMS\_Materials/4.2-LINEAR SYSTEMS ITERATIVE METHODS.pdf}: convergence (pp.\,1--2), Jacobi (pp.\,3, 5--6), Gauss--Seidel (pp.\,4, 7--8), exercises (p.\,9).

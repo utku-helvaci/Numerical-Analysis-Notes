@@ -315,7 +315,10 @@ E2 = sqrt(mean((C*exp(A*x) - y).^2))
 \texttt{Leastsquare(X,Y)} prints $A$ and $B$ of the line. \texttt{Leastsquarepol(X,Y,M)} prints the least-squares polynomial
 of degree $M$ ($M=2$: parabola).
 \texttt{X} and \texttt{Y} are row vectors. For data linearization, pass the \emph{transformed} data, e.g.\ \texttt{Leastsquare(x,log(y))} for $Ce^{Ax}$, then $C=e^B$.
-Tested on the class data: $A=-1.6071$, $B=8.6429$, and the parabola $0.178462x^2-0.192495x+0.850519$.
+Tested on the class data: $A=-1.6071$, $B=8.6429$, and the parabola $0.178462x^2-0.192495x+0.850519$.\\
+\textbf{Lab revision (21 Dec), Lab 5:} ``determine the coefficients $A,B,C,D,E,F$'' of $y=Ax^5+Bx^4+Cx^3+Dx^2+Ex+F$. Type \texttt{Leastsquarepol(X,Y,5)}:
+it prints the coefficients from $x^5$ down to the constant, so they are $A,\dots,F$ in this order (the heading still says ``parabola''). Degree 5 needs at least 6 data points.
+(The data of this question are not on the class photos.)
 
 \section{Past MATH373 exam questions, solved}
 Every final we have on file from 2015 to 2021 except Fall 2021 has one 25--30 point question of this type, always a \textbf{linearized fit plus $E_2(f)$}.
