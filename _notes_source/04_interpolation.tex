@@ -339,7 +339,10 @@ E.g.\ $y=x^3+4x\ \to$ \texttt{y = x.\^{}3 + 4*x}; \ $f(x)=9x^2\sin(\frac{3x}4)\ 
 \begin{plainbox}[{When does MATLAB need a dot? (\texttt{.\^{}} \ \texttt{.*} \ \texttt{./})}]
 In \texttt{funcx.m}, \texttt{x} is not one number. It is the whole list of nodes, e.g.\ \texttt{x = [0 0.5 1]}, because \texttt{newinterpol} sends all of them at once.
 Without a dot, \texttt{\^{}}, \texttt{*} and \texttt{/} are \emph{matrix} operations (as in Topic 3), and they do not work on a list.
-With a dot, MATLAB does the operation to each number separately: \texttt{[0 0.5 1].\^{}3} gives \texttt{[0 0.125 1]}.
+With a dot, MATLAB does the operation to each number separately: \texttt{[0 0.5 1].\^{}3} gives \texttt{[0 0.125 1]}.\\
+\textbf{The dot belongs to the operator, not to \texttt{x}:} \texttt{.\^{}}, \texttt{.*} and \texttt{./} are operators of their own.
+So \mbox{\texttt{x .\^{} 3}} (with spaces) works, but \mbox{\texttt{x.\ \^{} 3}} is an error, and in \texttt{(x+1).\^{}2} or \texttt{2.\^{}x} the dot is not next to \texttt{x} at all.
+What \texttt{x} decides is whether you \emph{need} the dotted operator: you need it when \texttt{x} is a list.
 \begin{center}\small\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{5.3cm}|>{\raggedright\arraybackslash}p{5.6cm}}
 formula & write & rule\\\hline
