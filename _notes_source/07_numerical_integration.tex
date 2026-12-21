@@ -260,6 +260,8 @@ I = integral(f, a, b)                                  % 8.18347921 (reference)
 \item Copy \texttt{simpson(a,b,M)}, paste it into the command window and change the \texttt{a}, \texttt{b} and \texttt{M} values.
 \item Copy \texttt{trapezoidal(a,b,M)}, paste it into the command window and change the \texttt{a}, \texttt{b} and \texttt{M} values.
 \end{enumerate}
+In \texttt{f.m} \textbf{no dots} are needed (\texttt{x\^{}3} is fine), because \texttt{simpson} and \texttt{trapezoidal} give \texttt{f} one number at a time.
+Only Topic 4's \texttt{funcx.m} needs dots (\texttt{x.\^{}3}); a box there explains where.\\
 The files are in this topic's \textit{MATLAB} folder (names in small letters). \textbf{\texttt{M} means different things in them}, exactly as in the lectures:
 \texttt{trapezoidal} uses $M$ subintervals, $h=\frac{b-a}{M}$; \texttt{simpson} uses $\mathbf{2M}$ subintervals, $h=\frac{b-a}{2M}$. So for ``Simpson with
 $N$ points'' type $M=\frac{N-1}{2}$: the 11 Dec example with 5 points is \texttt{simpson(0,2,2)} $\to10.4167$.
