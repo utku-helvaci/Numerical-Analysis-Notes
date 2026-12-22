@@ -18,17 +18,17 @@ arithmetic slips; the corrected results are given in Sections 6.4 and 6.5.}}
 \section{Curve fitting vs.\ interpolation; measuring the error}
 Interpolation forces the curve \emph{through} every point. Measured data contain errors, so instead we choose a simple model
 (line, parabola, $Ce^{Ax}$, \dots) that passes \emph{near} the points (``regression''). For a candidate $y=f(x)$ the residuals are
-$e_i=f(x_i)-y_i$, $i=1,\dots,N$.
+$e_i=f(x_i)-y_i$, $i=0,1,\dots,n$ (there are $n+1$ points).
 \begin{defbox}[{error measures}]
 \[
-\underbrace{E_\infty(f)=\max_{1\le i\le N}\abs{e_i}}_{\text{maximum error}},\qquad
-\underbrace{E_1(f)=\frac1N\sum_{i=1}^N\abs{e_i}}_{\text{average error}},\qquad
-\underbrace{E_2(f)=\Big(\frac1N\sum_{i=1}^N\abs{e_i}^2\Big)^{1/2}}_{\text{RMS error}}.
+\underbrace{E_\infty(f)=\max_{0\le i\le n}\abs{e_i}}_{\text{maximum error}},\qquad
+\underbrace{E_1(f)=\frac1{n+1}\sum_{i=0}^n\abs{e_i}}_{\text{average error}},\qquad
+\underbrace{E_2(f)=\Big(\frac1{n+1}\sum_{i=0}^n\abs{e_i}^2\Big)^{1/2}}_{\text{RMS error}}.
 \]
 The least-squares fit is the one that minimizes $E_2$ (equivalently $\sum e_i^2$); it is the easiest to compute.
 \end{defbox}
 \begin{examplebox}[{slides/\textit{EXAMPLEcurve fitting.docx}: errors of $f(x)=8.6-1.6x$ for $(-1,10),(0,9),(1,7),(2,5),(3,4),(4,3),(5,0),(6,-1)$}]
-$\abs{e_i}=0.2,\ 0.4,\ 0,\ 0.4,\ 0.2,\ 0.8,\ 0.6,\ 0$ \ ($\sum\abs{e_i}=2.6$, $\sum e_i^2=1.4$, $N=8$):
+$\abs{e_i}=0.2,\ 0.4,\ 0,\ 0.4,\ 0.2,\ 0.8,\ 0.6,\ 0$ \ ($\sum\abs{e_i}=2.6$, $\sum e_i^2=1.4$, $n+1=8$):
 \[
 E_\infty=0.8,\qquad E_1=\tfrac{2.6}{8}=0.325,\qquad E_2=\sqrt{\tfrac{1.4}{8}}=0.41833 .
 \]
@@ -37,15 +37,15 @@ E_\infty=0.8,\qquad E_1=\tfrac{2.6}{8}=0.325,\qquad E_2=\sqrt{\tfrac{1.4}{8}}=0.
 %======================================================================
 \section{The least-squares line $y=Ax+B$}
 \begin{thmbox}[{normal equations}]
-The line minimizing $E(A,B)=\sum_{i=1}^N(Ax_i+B-y_i)^2$ solves
+The line minimizing $E(A,B)=\sum_{i=0}^n(Ax_i+B-y_i)^2$ solves
 \[
 \Big(\sum x_i^2\Big)A+\Big(\sum x_i\Big)B=\sum x_iy_i,\qquad
-\Big(\sum x_i\Big)A+N\,B=\sum y_i .
+\Big(\sum x_i\Big)A+(n+1)B=\sum y_i .
 \]
 \textit{Proof:} set $\frac{\partial E}{\partial A}=2\sum(Ax_i+B-y_i)x_i=0$ and $\frac{\partial E}{\partial B}=2\sum(Ax_i+B-y_i)=0$.
 \end{thmbox}
 \begin{plainbox}
-You only need the two equations. The table gives you five numbers ($\sum x$, $\sum y$, $\sum x^2$, $\sum xy$, $N$). Put them in, solve for $A$ and $B$, done.\\
+You only need the two equations. The table gives you five numbers ($\sum x$, $\sum y$, $\sum x^2$, $\sum xy$, and the number of points $n+1$). Put them in, solve for $A$ and $B$, done.\\
 \textbf{What the proof says:} $E(A,B)$ is the sum of the squared errors. At the smallest point of a valley the ground is flat, so the slope is $0$ in every direction. $\frac{\partial E}{\partial A}$ is the derivative
 by $A$ while $B$ is treated like a fixed number. Both derivatives $=0$ gives the two equations.
 \end{plainbox}
@@ -58,7 +58,7 @@ by $A$ while $B$ is treated like a fixed number. Both derivatives $=0$ gives the
 \end{methodbox}
 
 \begin{examplebox}[{class 16 Nov: (a) least-squares line for $(-1,10),(0,9),(1,7),(2,5),(3,4),(4,3),(5,0),(6,-1)$; (b) estimate $y(7)$; (c) $E_2(f)$}]
-Sums ($N=8$): $\sum x_i=20$, $\sum y_i=37$, $\sum x_i^2=92$, $\sum x_iy_i=25$.
+Sums ($n+1=8$ points): $\sum x_i=20$, $\sum y_i=37$, $\sum x_i^2=92$, $\sum x_iy_i=25$.
 \[
 92A+20B=25,\quad 20A+8B=37\ \Rightarrow\ A=-\tfrac{45}{28}=-1.607143,\quad B=\tfrac{121}{14}=8.642857 .
 \]
@@ -76,7 +76,7 @@ $e_i^2$ & 0.0625 & 0.1276 & 0.0013 & 0.1837 & 0.0319 & 0.6173 & 0.3686 & 0 & $\s
 \end{examplebox}
 
 \begin{examplebox}[{slides/class: line for $(-6,7),(-2,5),(0,3),(2,2),(6,0)$ and $E_2(f)$}]
-$\sum x=0$, $\sum y=17$, $\sum x^2=80$, $\sum xy=-48$, $N=5$: \ $80A=-48$, $5B=17\Rightarrow\mathbf{y=-0.6x+3.4}$.\\
+$\sum x=0$, $\sum y=17$, $\sum x^2=80$, $\sum xy=-48$, $n+1=5$: \ $80A=-48$, $5B=17\Rightarrow\mathbf{y=-0.6x+3.4}$.\\
 $f(x_i)=7,\ 4.6,\ 3.4,\ 2.2,\ -0.2$; \ $\abs{e_i}=0,\ 0.4,\ 0.4,\ 0.2,\ 0.2$; \ $E_2=\sqrt{0.4/5}=\mathbf{0.283}$ \ ($E_\infty=0.4$).
 \end{examplebox}
 
@@ -88,7 +88,7 @@ Minimizing $\sum(Ax_i^2+Bx_i+C-y_i)^2$ gives a $3\times3$ system:
 \begin{aligned}
 \Big(\sum x_i^4\Big)A+\Big(\sum x_i^3\Big)B+\Big(\sum x_i^2\Big)C&=\sum x_i^2y_i,\\
 \Big(\sum x_i^3\Big)A+\Big(\sum x_i^2\Big)B+\Big(\sum x_i\Big)C&=\sum x_iy_i,\\
-\Big(\sum x_i^2\Big)A+\Big(\sum x_i\Big)B+NC&=\sum y_i .
+\Big(\sum x_i^2\Big)A+\Big(\sum x_i\Big)B+(n+1)C&=\sum y_i .
 \end{aligned}
 \]
 \begin{examplebox}[{slides: parabola through $(-3,3),(0,1),(2,1),(4,3)$; estimate $y(1)$ and $E_1(f)$}]
@@ -112,7 +112,7 @@ $\hat y(1)=0.836486$. \ Residuals $\abs{e_i}=0.03417,\ 0.14948,\ 0.17938,\ 0.064
 \begin{thmbox}
 Here the power $M$ is \emph{given} (for example $y=Ax^2$), so there is only one unknown and no system to solve. $E(A)=\sum(Ax_i^M-y_i)^2$ is smallest for
 \[
-A=\frac{\sum_{i=1}^N x_i^My_i}{\sum_{i=1}^N x_i^{2M}} .
+A=\frac{\sum_{i=0}^n x_i^My_i}{\sum_{i=0}^n x_i^{2M}} .
 \]
 \end{thmbox}
 \begin{examplebox}[{class 20 Nov: fit $y=Ax^2$ and $y=Ax^3$ to $x_i=2,2.3,2.6,2.9,3.2$, $y_i=5.1,7.5,10.6,14.4,19$; which is better?}]
@@ -145,7 +145,7 @@ least-squares line is fitted to the transformed data $(X_i,Y_i)$ and the constan
 \item \textbf{Linearize:} rearrange/take logs until the model reads $Y=AX+B$; write down $X$, $Y$ and how $A,B$ relate to the original constants.
 (If a constant is fixed by a condition such as $f(0)=2$, find it first.)
 \item \textbf{Table:} $x_i,\ y_i,\ X_i,\ Y_i,\ X_i^2,\ X_iY_i$ and sums.
-\item \textbf{Normal equations:} $(\sum X_i^2)A+(\sum X_i)B=\sum X_iY_i$, \ $(\sum X_i)A+NB=\sum Y_i$.
+\item \textbf{Normal equations:} $(\sum X_i^2)A+(\sum X_i)B=\sum X_iY_i$, \ $(\sum X_i)A+(n+1)B=\sum Y_i$.
 \item \textbf{Back-transform} (e.g.\ $C=e^B$), write $f(x)$.
 \item \textbf{Errors on the original scale:} $e_i=f(x_i)-y_i$ with the \emph{original} $y_i$.
 \end{enumerate}
@@ -402,9 +402,9 @@ $A=1.488478$, $\ln B=5.006651$, $B=149.404$, so $\mathbf{y=149.404\,x^{-2}e^{1.4
 \section{Formula sheet}
 \begin{formulabox}
 \begin{tabular}{@{}ll@{}}
-Errors & $E_\infty=\max\abs{e_i}$, \ $E_1=\frac1N\sum\abs{e_i}$, \ $E_2=\sqrt{\frac1N\sum e_i^2}$, \ $e_i=f(x_i)-y_i$\\[3pt]
-Line $Ax+B$ & $(\sum x^2)A+(\sum x)B=\sum xy$, \ $(\sum x)A+NB=\sum y$\\[3pt]
-Parabola & $3\times3$: rows $(\sum x^4,\sum x^3,\sum x^2\,|\,\sum x^2y)$, $(\sum x^3,\sum x^2,\sum x\,|\,\sum xy)$, $(\sum x^2,\sum x,N\,|\,\sum y)$\\[3pt]
+Errors & $E_\infty=\max\abs{e_i}$, \ $E_1=\frac1{n+1}\sum\abs{e_i}$, \ $E_2=\sqrt{\frac1{n+1}\sum e_i^2}$, \ $e_i=f(x_i)-y_i$\\[3pt]
+Line $Ax+B$ & $(\sum x^2)A+(\sum x)B=\sum xy$, \ $(\sum x)A+(n+1)B=\sum y$\\[3pt]
+Parabola & rows $(\sum x^4,\sum x^3,\sum x^2\,|\,\sum x^2y)$, $(\sum x^3,\sum x^2,\sum x\,|\,\sum xy)$, $(\sum x^2,\sum x,n+1\,|\,\sum y)$\\[3pt]
 Power $Ax^M$ & $A=\sum x^My\big/\sum x^{2M}$\\[3pt]
 $Ce^{Ax}$ & $Y=\ln y$, $X=x$, $C=e^B$\\[3pt]
 $Cx^A$ & $Y=\ln y$, $X=\ln x$, $C=e^B$\\[3pt]
