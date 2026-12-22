@@ -11,7 +11,7 @@ Example: Final, Spring 2020--21, $y=Cx\mathrm e^{-Dx}$ with $X=x$, $Y=\ln\frac y
 2 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\textstyle\sum Y}$ & \sto{B} & sum of the $Y$ column & $6.672173$\\
 3 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\textstyle\sum X^2}$ & \sto{C} & sum of the $X^2$ column & $0.54$\\
 4 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{\textstyle\sum XY}$ & \sto{D} & sum of the $XY$ column & $2.474318$\\
-5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{N}$ & \sto{E} & how many points & $4$\\
+5 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \qn{n+1}$ & \sto{E} & how many points ($n+1$) & $4$\\
 6 & \rule[-1.3ex]{0pt}{4.0ex}$\displaystyle \mem{C}\,\mem{E}-\mem{A}^{2}$ & \sto{z} & determinant & $0.2$\\
 7 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{D}\,\mem{E}-\mem{A}\,\mem{B}}{\mem{z}}$ & \sto{x} & \textbf{slope} (the course calls it $A$) & $2.781158$\\
 8 & \rule[-2.9ex]{0pt}{7.4ex}$\displaystyle \frac{\mem{B}-\mem{x}\,\mem{A}}{\mem{E}}$ & \sto{y} & \textbf{intercept} (the course calls it $B$) & $0.694638$\\
@@ -41,7 +41,7 @@ $y=\frac Ax+B$ & $1\div x$ & $y$ & $A=\mem{x}$, \ $B=\mem{y}$
 \begin{calcbox}[{$E_2$ in one line}]
 Define $\fkey{f}(x)=$ your \textbf{final} curve (here $2.0030\,x\,\mathrm e^{2.7812x}$), then type
 \[
-\sqrt{\frac{(\fkey{f}(\qn{x_1})-\qn{y_1})^2+(\fkey{f}(\qn{x_2})-\qn{y_2})^2+(\fkey{f}(\qn{x_3})-\qn{y_3})^2+(\fkey{f}(\qn{x_4})-\qn{y_4})^2}{\qn N}}
+\sqrt{\frac{(\fkey{f}(\qn{x_0})-\qn{y_0})^2+(\fkey{f}(\qn{x_1})-\qn{y_1})^2+(\fkey{f}(\qn{x_2})-\qn{y_2})^2+(\fkey{f}(\qn{x_3})-\qn{y_3})^2}{\qn{n+1}}}
 \]
 Use the \emph{original} $x,y$, not $X,Y$. \ Example: $(0.2,0.72),(0.3,1.38),(0.4,2.24),(0.5,4.26)$ gives $\mathbf{0.1544}$.
 \end{calcbox}
