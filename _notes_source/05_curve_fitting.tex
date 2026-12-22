@@ -25,7 +25,10 @@ $e_i=f(x_i)-y_i$, $i=0,1,\dots,n$ (there are $n+1$ points).
 \underbrace{E_1(f)=\frac1{n+1}\sum_{i=0}^n\abs{e_i}}_{\text{average error}},\qquad
 \underbrace{E_2(f)=\Big(\frac1{n+1}\sum_{i=0}^n\abs{e_i}^2\Big)^{1/2}}_{\text{RMS error}}.
 \]
-The least-squares fit is the one that minimizes $E_2$ (equivalently $\sum e_i^2$); it is the easiest to compute.
+The least-squares fit is the one that minimizes $E_2$ (equivalently $\sum e_i^2$); it is the easiest to compute.\\
+\textbf{Why the name $E_\infty$?} $E_1$ uses $\abs{e_i}$ to the power $1$, and $E_2$ to the power $2$. With a bigger and bigger power the biggest error takes over;
+the end of that road is called $E_\infty$, and it is simply the biggest error. It has nothing to do with the number of points.
+For the errors $-0.1667,\ 0.3333,\ -0.1667$: power 1 gives $0.2222$, power 2 gives $0.2357$, power 10 gives $0.2987$, power 50 gives $0.3261$, and $E_\infty=0.3333$.
 \end{defbox}
 \begin{examplebox}[{slides/\textit{EXAMPLEcurve fitting.docx}: errors of $f(x)=8.6-1.6x$ for $(-1,10),(0,9),(1,7),(2,5),(3,4),(4,3),(5,0),(6,-1)$}]
 $\abs{e_i}=0.2,\ 0.4,\ 0,\ 0.4,\ 0.2,\ 0.8,\ 0.6,\ 0$ \ ($\sum\abs{e_i}=2.6$, $\sum e_i^2=1.4$, $n+1=8$):
