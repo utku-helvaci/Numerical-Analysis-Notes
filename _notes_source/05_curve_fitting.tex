@@ -86,7 +86,7 @@ $f(x_i)=7,\ 4.6,\ 3.4,\ 2.2,\ -0.2$; \ $\abs{e_i}=0,\ 0.4,\ 0.4,\ 0.2,\ 0.2$; \ 
 %======================================================================
 \section{Least-squares parabola $y=Ax^2+Bx+C$}
 Use this if the question says ``parabola'' or ``second degree''. It is the same idea with three unknowns, so you need three equations and more columns in the table: $x^2$, $x^3$, $x^4$, $xy$, $x^2y$.
-Minimizing $\sum(Ax_i^2+Bx_i+C-y_i)^2$ gives a $3\times3$ system:
+Minimizing $\sum(Ax_i^2+Bx_i+C-y_i)^2$ gives a $3\times3$ system (the extra section after this one shows how its matrix form is multiplied out):
 \[
 \begin{aligned}
 \Big(\sum x_i^4\Big)A+\Big(\sum x_i^3\Big)B+\Big(\sum x_i^2\Big)C&=\sum x_i^2y_i,\\
@@ -108,6 +108,71 @@ A=\tfrac{2340}{13112}=0.178462,\quad B=\tfrac{-2524}{13112}=-0.192495,\quad C=\t
 \mathbf{y=0.178462x^2-0.192495x+0.850519}.
 \]
 $\hat y(1)=0.836486$. \ Residuals $\abs{e_i}=0.03417,\ 0.14948,\ 0.17938,\ 0.06406$ $\Rightarrow E_1=\frac{0.42709}{4}=\mathbf{0.10677}$.
+\end{examplebox}
+
+%======================================================================
+\section*{Extra: how to multiply a $3\times3$ matrix by a column of 3 numbers}
+\addcontentsline{toc}{section}{\protect\numberline{}Extra: multiplying a $3\times3$ matrix by a column}
+% every letter of the matrix has its own colour, every number of the column its own background
+\definecolor{mxa}{HTML}{D32F2F}\definecolor{mxb}{HTML}{F57C00}\definecolor{mxc}{HTML}{9E9D24}
+\definecolor{mxd}{HTML}{388E3C}\definecolor{mxe}{HTML}{0097A7}\definecolor{mxf}{HTML}{1976D2}
+\definecolor{mxg}{HTML}{5E35B1}\definecolor{mxh}{HTML}{C2185B}\definecolor{mxi}{HTML}{6D4C41}
+\definecolor{mxp}{HTML}{FFF176}\definecolor{mxq}{HTML}{B3E5FC}\definecolor{mxr}{HTML}{F8BBD0}
+\newcommand{\mx}[2]{\textcolor{mx#1}{\boldsymbol{#2}}}
+\newcommand{\mxn}[2]{\mathord{\setlength{\fboxsep}{1.4pt}\colorbox{mx#1}{$\mathbf{#2}$}}}
+The parabola system above can be written as one matrix times one column (as in the Simple formulas box).
+Here is how that multiplication works. A $3\times3$ matrix has 3 rows and 3 columns.
+The column next to it has 3 rows and 1 column; it is called $3\times1$ (a row of 3 numbers would be $1\times3$). The answer is again a column of 3 numbers.
+\begin{methodbox}[{row times column}]
+\textbf{Rule:} the 1st answer comes from the 1st row of the matrix, the 2nd answer from the 2nd row, the 3rd from the 3rd.
+For each row: first entry times first number, plus second entry times second number, plus third entry times third number.
+\[
+\begin{pmatrix}\mx a a&\mx b b&\mx c c\\\mx d d&\mx e e&\mx f f\\\mx g g&\mx h h&\mx i i\end{pmatrix}
+\begin{pmatrix}\mxn p2\\[2pt]\mxn q5\\[2pt]\mxn r7\end{pmatrix}
+=\begin{pmatrix}
+\mx a a\cdot\mxn p2+\mx b b\cdot\mxn q5+\mx c c\cdot\mxn r7\\[2pt]
+\mx d d\cdot\mxn p2+\mx e e\cdot\mxn q5+\mx f f\cdot\mxn r7\\[2pt]
+\mx g g\cdot\mxn p2+\mx h h\cdot\mxn q5+\mx i i\cdot\mxn r7
+\end{pmatrix}
+\]
+Follow the colours: $\mxn p2$ always meets the first column ($\mx a a$, $\mx d d$, $\mx g g$), $\mxn q5$ the second column ($\mx b b$, $\mx e e$, $\mx h h$),
+and $\mxn r7$ the third column ($\mx c c$, $\mx f f$, $\mx i i$). Every letter is used exactly once.
+\end{methodbox}
+\begin{examplebox}[{the same with numbers: $a=1,\ b=2,\ \dots,\ i=9$}]
+\[
+\begin{pmatrix}\mx a1&\mx b2&\mx c3\\\mx d4&\mx e5&\mx f6\\\mx g7&\mx h8&\mx i9\end{pmatrix}
+\begin{pmatrix}\mxn p2\\[2pt]\mxn q5\\[2pt]\mxn r7\end{pmatrix}
+=\begin{pmatrix}
+\mx a1\cdot\mxn p2+\mx b2\cdot\mxn q5+\mx c3\cdot\mxn r7\\[2pt]
+\mx d4\cdot\mxn p2+\mx e5\cdot\mxn q5+\mx f6\cdot\mxn r7\\[2pt]
+\mx g7\cdot\mxn p2+\mx h8\cdot\mxn q5+\mx i9\cdot\mxn r7
+\end{pmatrix}
+=\begin{pmatrix}2+10+21\\8+25+42\\14+40+63\end{pmatrix}
+=\begin{pmatrix}\mathbf{33}\\\mathbf{75}\\\mathbf{117}\end{pmatrix}
+\]
+\end{examplebox}
+\begin{examplebox}[{in this topic: the parabola system, and how to check $A$, $B$, $C$}]
+The matrix holds the sums, and the column is the three unknowns $\mxn pA$, $\mxn qB$, $\mxn rC$. Row times column gives the three normal equations of the parabola:
+\[
+\begin{pmatrix}\mx a{\sum x_i^4}&\mx b{\sum x_i^3}&\mx c{\sum x_i^2}\\\mx d{\sum x_i^3}&\mx e{\sum x_i^2}&\mx f{\sum x_i}\\\mx g{\sum x_i^2}&\mx h{\sum x_i}&\mx i{n+1}\end{pmatrix}
+\begin{pmatrix}\mxn pA\\[2pt]\mxn qB\\[2pt]\mxn rC\end{pmatrix}
+=\begin{pmatrix}\sum x_i^2y_i\\\sum x_iy_i\\\sum y_i\end{pmatrix}
+\]
+Multiplied out, row by row:
+\[
+\begin{aligned}
+\mx a{\textstyle\sum x_i^4}\,\mxn pA+\mx b{\textstyle\sum x_i^3}\,\mxn qB+\mx c{\textstyle\sum x_i^2}\,\mxn rC&=\textstyle\sum x_i^2y_i\\
+\mx d{\textstyle\sum x_i^3}\,\mxn pA+\mx e{\textstyle\sum x_i^2}\,\mxn qB+\mx f{\textstyle\sum x_i}\,\mxn rC&=\textstyle\sum x_iy_i\\
+\mx g{\textstyle\sum x_i^2}\,\mxn pA+\mx h{\textstyle\sum x_i}\,\mxn qB+\mx i{(n+1)}\,\mxn rC&=\textstyle\sum y_i
+\end{aligned}
+\]
+\textbf{Check your answer} by multiplying back. The slides' parabola above has $A=0.178462$, $B=-0.192495$, $C=0.850519$, and its right-hand side is $\sum x^2y=79$, $\sum xy=5$, $\sum y=8$:
+\begin{align*}
+353(0.178462)+45(-0.192495)+29(0.850519)&=78.999862\approx\mathbf{79}\ \checkmark\\
+45(0.178462)+29(-0.192495)+3(0.850519)&=4.999992\approx\mathbf 5\ \checkmark\\
+29(0.178462)+3(-0.192495)+4(0.850519)&=7.999989\approx\mathbf 8\ \checkmark
+\end{align*}
+You get the right-hand side back (up to rounding), so $A$, $B$, $C$ are right.
 \end{examplebox}
 
 %======================================================================
