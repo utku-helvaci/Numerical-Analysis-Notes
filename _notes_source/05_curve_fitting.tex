@@ -113,10 +113,13 @@ $\hat y(1)=0.836486$. \ Residuals $\abs{e_i}=0.03417,\ 0.14948,\ 0.17938,\ 0.064
 %======================================================================
 \section{Power fit $y=Ax^M$ ($M$ known)}
 \begin{thmbox}
-Here the power $M$ is \emph{given} (for example $y=Ax^2$), so there is only one unknown and no system to solve. $E(A)=\sum(Ax_i^M-y_i)^2$ is smallest for
+Here the power $M$ is \emph{given}: the question writes it as a number, so $y=Ax^2$ means $M=2$ and $y=Ax^3$ means $M=3$.
+Then $A$ is the only unknown, and there is no system to solve. $E(A)=\sum(Ax_i^M-y_i)^2$ is smallest for
 \[
 A=\frac{\sum_{i=0}^n x_i^My_i}{\sum_{i=0}^n x_i^{2M}} .
 \]
+If the power is a \emph{letter you have to find}, as in $y=Cx^A$, this formula does not work: take $\ln$ and fit a line (Section~\ref{sec:linearization}).
+This $M$ is only a power. It is not the $M$ of the error formulas in Topics 4, 6 and 7.
 \end{thmbox}
 \begin{examplebox}[{class 20 Nov: fit $y=Ax^2$ and $y=Ax^3$ to $x_i=2,2.3,2.6,2.9,3.2$, $y_i=5.1,7.5,10.6,14.4,19$; which is better?}]
 Sums: $\sum x^4=265.2674$, $\sum x^2y=447.395$, $\sum x^6=2189.516810$, $\sum x^3y=1292.1517$.
@@ -140,7 +143,7 @@ For $(1,2),(2,9),(3,17)$: $A_2=\frac{191}{98}=1.94898$ ($E_2=0.763$) and $A_3=\f
 \end{notebox}
 
 %======================================================================
-\section{Data linearization}
+\section{Data linearization}\label{sec:linearization}
 A nonlinear model with two unknown constants is changed into a straight line $Y=AX+B$ by a change of variables; then the
 least-squares line is fitted to the transformed data $(X_i,Y_i)$ and the constants are transformed back.
 \begin{methodbox}[{data linearization, step by step}]
