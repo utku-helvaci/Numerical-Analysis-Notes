@@ -9,7 +9,9 @@ y=\frac{\squigup[0.3cm][0pt][5cm]{\Big((n+1)\sum x_iy_i-\sum x_i\sum y_i\Big)}{t
 {\squig[0.3cm][0pt][7cm]{(n+1)\sum x_i^2-\Big(\sum x_i\Big)^2}{one bottom for both: work it out once}}
 \]
 \[
-\text{On paper (marks!):}\quad\squig[0.3cm][0pt][9cm]{\Big(\sum x_i^2\Big)A+\Big(\sum x_i\Big)B=\sum x_iy_i,\qquad\Big(\sum x_i\Big)A+(n+1)B=\sum y_i}{the normal equations; the line above is their solution}
+\squig[0.45cm][0pt][5.2cm]{\begin{pmatrix}\mx a{\sum x_i^2}&\mx b{\sum x_i}\\\mx d{\sum x_i}&\mx f{n+1}\end{pmatrix}\begin{pmatrix}\mxn pA\\[2pt]\mxn qB\end{pmatrix}=\begin{pmatrix}\sum x_iy_i\\\sum y_i\end{pmatrix}}{\textbf{on paper (marks!)}: the normal equations, as one matrix}
+\quad\xrightarrow{\ \text{row times column}\ }\quad
+\squig[0.45cm][0pt][5.2cm]{\begin{aligned}\mx a{\textstyle\sum x_i^2}\,\mxn pA+\mx b{\textstyle\sum x_i}\,\mxn qB&=\textstyle\sum x_iy_i\\[2pt]\mx d{\textstyle\sum x_i}\,\mxn pA+\mx f{(n+1)}\,\mxn qB&=\textstyle\sum y_i\end{aligned}}{the same two equations, multiplied out. The line above is their solution}
 \]
 \eg{$(1,2),(2,3),(3,5)$, so $n+1=3$: \ $\sum x_i=6$, $\sum y_i=10$, $\sum x_i^2=14$, $\sum x_iy_i=23$: \ bottom $3\cdot14-6^2=6$: \ $y=\frac{(3\cdot23-6\cdot10)\,x+(14\cdot10-6\cdot23)}{6}=\frac{9x+2}{6}=1.5x+0.3333$.}
 \end{simplebox}
