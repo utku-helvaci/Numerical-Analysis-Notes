@@ -73,9 +73,17 @@
   \end{tcolorbox}
 }
 
+% ---------- page breaks ----------
+% never leave a single line of a paragraph alone at the bottom or the top of a page
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
 % ---------- boxes ----------
+% A box that does not fit on the rest of the page moves whole to the next page.
+% It is split only if at least 40 lines are still free, i.e. only a box that is taller than a page.
+% Each split box writes "M373SPLIT: <title>" to the log; build.sh prints these.
 \tcbset{
-  m373/.style={enhanced,breakable,arc=1.5mm,boxrule=0.6pt,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  m373/.style={enhanced,breakable,lines before break=40,
+    overlay first app={\immediate\write16{M373SPLIT: \detokenize\expandafter{\tcbtitletext}}},
+    arc=1.5mm,boxrule=0.6pt,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
     fonttitle=\bfseries\small\raggedright,attach boxed title to top left={xshift=3mm,yshift=-\tcboxedtitleheight/2,yshifttext=-\tcboxedtitleheight/2+1.2mm},
     boxed title style={arc=1mm,boxrule=0pt},varwidth boxed title*=-8mm,before skip=7pt,after skip=7pt}
 }
