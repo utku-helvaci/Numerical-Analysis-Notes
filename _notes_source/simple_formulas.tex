@@ -4,6 +4,8 @@
 \setcounter{tocdepth}{1}
 % inside this sheet every topic is a numbered section, so the topic files' own heading is dropped
 \renewcommand{\simplesection}{}
+% a topic heading must have room for its key and its first box; otherwise it starts on the next page
+\newcommand{\topic}[1]{\Needspace{24\baselineskip}\section{#1}}
 
 \begin{document}
 \thispagestyle{plain}
@@ -14,20 +16,20 @@
 \end{tcolorbox}
 \tableofcontents
 
-\section{Topic 1: one equation, $f(x)=0$}
+\topic{Topic 1: one equation, $f(x)=0$}
 \input{simple_01}
-\section{Topic 2: two equations}
+\topic{Topic 2: two equations}
 \input{simple_02}
-\section{Topic 3: linear systems}
+\topic{Topic 3: linear systems}
 \input{simple_03}
-\section{Topic 4: interpolation}
+\topic{Topic 4: interpolation}
 \input{simple_04}
-\section{Topic 5: curve fitting}
+\topic{Topic 5: curve fitting}
 \input{simple_05}
-\section{Topic 6: differentiation}
+\topic{Topic 6: differentiation}
 \input{simple_06}
-\section{Topic 7: integration}
+\topic{Topic 7: integration}
 \input{simple_07}
-\section{Topic 8: differential equations}
+\topic{Topic 8: differential equations}
 \input{simple_08}
 \end{document}
