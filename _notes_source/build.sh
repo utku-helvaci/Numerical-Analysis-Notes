@@ -34,6 +34,8 @@ for tex in "${files[@]}"; do
   if [ "$name" = simple_formulas ]; then out="Simple_Formulas.pdf"; fi
   cp "$BUILD/$name.pdf" "../$dest/$out"
   echo "OK  $name -> $dest/$out ($(pdfinfo "$BUILD/$name.pdf" | awk '/^Pages:/{print $2}') pages)"
+  # boxes taller than a page are the only ones that may be split (see math373notes.sty)
+  grep '^M373SPLIT: ' "$BUILD/$name.log" | sed 's/^M373SPLIT: /    note: box split across pages: /' || true
 done
 
 # The website (index.html and notes/) shows the PDFs as pictures: redraw the ones just built.
