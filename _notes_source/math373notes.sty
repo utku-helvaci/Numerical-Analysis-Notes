@@ -176,6 +176,14 @@ The columns on the right are the numbers you should see in the example. Try it o
 \newcommand{\Stop}{\text{\textcolor{c-simple}{\sffamily\bfseries Stop:}}\quad}
 \newcommand{\given}[1]{{\color{c-simple}\sffamily #1}\par}                 % the first line: what n, h, ... are
 \newcommand{\eg}[1]{{\small\color{c-note}e.g.\ #1}\par}                     % one example with its answer
+% matrix times column, colour-coded (Topic 5): every matrix entry has its own colour,
+% every number of the column its own background, and both carry through to the answer
+\definecolor{mxa}{HTML}{D32F2F}\definecolor{mxb}{HTML}{F57C00}\definecolor{mxc}{HTML}{9E9D24}
+\definecolor{mxd}{HTML}{388E3C}\definecolor{mxe}{HTML}{0097A7}\definecolor{mxf}{HTML}{1976D2}
+\definecolor{mxg}{HTML}{5E35B1}\definecolor{mxh}{HTML}{C2185B}\definecolor{mxi}{HTML}{6D4C41}
+\definecolor{mxp}{HTML}{FFF176}\definecolor{mxq}{HTML}{B3E5FC}\definecolor{mxr}{HTML}{F8BBD0}
+\newcommand{\mx}[2]{\textcolor{mx#1}{\boldsymbol{#2}}}                                       % an entry: \mx a{...}
+\newcommand{\mxn}[2]{\mathord{\setlength{\fboxsep}{1.4pt}\colorbox{mx#1}{$\mathbf{#2}$}}}  % a column number: \mxn p{...}
 \newcommand{\simplesection}{\Needspace{24\baselineskip}\phantomsection\section*{Simple formulas}%
   \addcontentsline{toc}{section}{\protect\numberline{}Simple formulas}}
 \newcommand{\simplekey}[1]{%
