@@ -6,8 +6,8 @@
 {Error measures \textbullet{} least-squares line and parabola \textbullet{} power fit \textbullet{} data linearization (all forms used in class and in past exams)}
 {\textbf{Built from:} LMS \textit{6-CURVE FITTING.pdf} (slides), \textit{CHAPTER 5 Curve fitting.pdf} (with past exam questions),
 \textit{DATA LINEARIZATION METHOD.pdf/.docx}, \textit{EXAMPLEcurve fitting.docx}, \textit{Exercise 1 solution.jpg}, and the whiteboard photos of
-16, 20 and 23 Nov (\textit{Class\_Photos}). Every fit was recomputed with unrounded sums. \textbf{Two board/posted solutions contain
-arithmetic slips; the corrected results are given in Sections 6.4 and 6.5.}}
+16, 20 and 23 Nov (\textit{Class\_Photos}). Every fit was recomputed with unrounded sums. \textbf{Three board/posted solutions contain
+arithmetic slips; the corrected results are given in Sections 6.4, 6.5 and 6.7.}}
 
 \tableofcontents
 
@@ -311,14 +311,17 @@ $10.7A+6.4B=-3.668906726$, $6.4A+4B=-2.005567279\Rightarrow A=-0.999998$, $B=1.0
 \mathbf{f(x)=2+2.999978\,x\,e^{-0.999998x}}\ (\approx 2+3xe^{-x}),\qquad E_2\approx1.06\times10^{-6}.
 \]
 
-\subsection{$y=\dfrac ax+bx^2$ (class 23 Nov; past exam) for $(2,0.693),(3,1.099),(4,1.386)$}
+\subsection{$y=\dfrac ax+bx^2$ (class 23 Nov; Fall 2023--24 final) for $(2,0.693),(3,1.099),(4,1.386)$}\label{sec:axbx}
 Multiply by $x$: $xy=a+bx^3$, so $Y=xy$, $X=x^3$, slope $b$, intercept $a$.
 $X_i=8,27,64$; $Y_i=1.386,3.297,5.544$; $\sum X=99$, $\sum Y=10.227$, $\sum X^2=4889$, $\sum XY=454.923$.
 \[
 4889b+99a=454.923,\quad 99b+3a=10.227\ \Rightarrow\ b=\tfrac{117.432}{1622}=0.072399507,\quad a=1.019816276 .
 \]
 $\mathbf{y=\dfrac{1.019816276}{x}+0.072399507x^2}$.\quad (a) $\hat y(2.5)=\frac{1.019816276}{2.5}+0.072399507(2.5)^2=\mathbf{0.860423}$.\\
-(b) $f(x_i)=0.799506,\ 0.991534,\ 1.413346$, $\abs{e_i}=0.106506,\ 0.107466,\ 0.027346$, $E_2=\sqrt{0.023640/3}=\mathbf{0.08877}$.
+(b) $f(x_i)=0.799506,\ 0.991534,\ 1.413346$, $\abs{e_i}=0.106506,\ 0.107466,\ 0.027346$,\\
+$E_2=\sqrt{0.023640/3}=\mathbf{0.08877}$.\\
+\textbf{Final, Fall 2023--24, Q1 (30 points)} was this question with this data. It writes the curve as $y=Ax^2+\frac Bx$, so its $A$ is $b$ and its $B$ is $a$ here.
+The posted solution has the same numbers ($A=0.07239$, $f(x)=0.07239x^2+\frac{1.01982}x$, $E_2=0.0887$); one line prints $B=1.91982$, a typo for $1.01982$.
 
 \subsection{$y=Cxe^{-Dx}$ (class 23 Nov; past exam) \textcolor{c-tip}{-- corrected}}
 $\frac yx=Ce^{-Dx}\Rightarrow\ln\frac yx=\ln C-Dx$: $Y=\ln\frac yx$, $X=x$, $A=-D$, $B=\ln C$.\\
@@ -371,10 +374,14 @@ K=0.657881,\qquad C=e^K=1.930698 .
 $\mathbf{f(x)=1+1.930698\,x\,e^{0.511044x}}$; \ $f(x_i)=-0.158166,\ 4.218532,\ 11.730783$; \ $E_2=\sqrt{10.655821/3}=\mathbf{1.8847}$
 (a poor fit: three points cannot pin down this model well).
 
-\subsection{$y=Ce^{-Ax}$: vibration amplitude (past exam), $x=0,2,4,6$, $y=5,3.7,2.7,2.0$}
+\subsection{$y=Ce^{-Ax}$: vibration amplitude (Final, Spring 2023--24, Q1), $x=0,2,4,6$, $y=5,3.7,2.7,2.0$ \textcolor{c-tip}{-- corrected}}\label{sec:vibration}
 $\ln y=\ln C-Ax$: $Y=\ln y$, $X=x$, slope $M=-A$, $B=\ln C$. Sums: $\sum X=12$, $\sum X^2=56$, $\sum Y=4.604170$, $\sum XY=10.748556$.
 $56M+12B=10.748556$, $12M+4B=4.604170\Rightarrow M=-0.153198$, $B=1.610635$:
-\ $\mathbf{y=5.005991\,e^{-0.153198x}}$, \ $E_2=\mathbf{0.010372}$.
+\ $\mathbf{y=5.005991\,e^{-0.153198x}}$, \ $E_2=\mathbf{0.010372}$.\\
+$f(x_i)=5.0060,\ 3.6849,\ 2.7124,\ 1.9966$; \ $e_i=0.0060,\ -0.0151,\ 0.0124,\ -0.0034$; \ $\sum e_i^2=0.000430$, \ $E_2=\sqrt{0.000430/4}=0.010372$.\\
+\textbf{The posted solution} (Final, Spring 2023--24, Q1, 30 points) uses $X=-x$, so the slope is $A$ itself: $56A-12B=-10.7478$, $-12A+4B=4.604$,
+$A=0.15321$, $B=1.61063$, $C=5.006$. That is the same curve. Its error column has slips: $0.0036^2$ is written as $1.296\times10^{-3}$ (it is $1.296\times10^{-5}$),
+and the error at $x=2$ is $-0.0151$, not $0.0122$. So its $\sum e^2=1.621\times10^{-3}$ and $E_2=0.0201$ are too big; the right $E_2$ is $\mathbf{0.010372}$.
 
 %======================================================================
 \begin{tipbox}
@@ -411,8 +418,10 @@ Tested on the class data: $A=-1.6071$, $B=8.6429$, and the parabola $0.178462x^2
 it prints the coefficients from $x^5$ down to the constant, so they are $A,\dots,F$ in this order (the heading still says ``parabola''). Degree 5 needs at least 6 data points.
 (The data of this question are not on the class photos.)
 
-\section{Past MATH373 exam questions, solved}
-Every final we have on file from 2015 to 2021 except Fall 2021 has one 25--30 point question of this type, always a \textbf{linearized fit plus $E_2(f)$}.
+\section{Past MATH373 exam questions, solved}\label{sec:pastexams}
+Every final we have on file from 2015 to 2024 except Fall 2021 has one 25--30 point question of this type, always a \textbf{linearized fit plus $E_2(f)$}.
+Both 2023--24 finals reused a class question as Q1 (30 points): Fall 2023--24 asked $y=Ax^2+\frac Bx$ (Section~\ref{sec:axbx}), and Spring 2023--24 the vibration amplitude $y=Ce^{-Ax}$
+(Section~\ref{sec:vibration}, where its posted $E_2$ is corrected).
 \begin{examplebox}[{Final, Summer 2020--21, Q1: $y=\dfrac{30}{1+Dx^A}$ for $(2,1),(3,2),(4,3),(5,5),(6,6)$, and $E_2(f)$}]
 $\frac{30}y-1=Dx^A\Rightarrow\ln\big(\frac{30}y-1\big)=A\ln x+\ln D$: \ $X=\ln x$, $Y=\ln\big(\frac{30}y-1\big)$, $B=\ln D$.
 \begin{center}\small
@@ -459,6 +468,26 @@ $E_2=\mathbf{0.0811}$.\\
 $E_2=\mathbf{0.5683}$.\\
 Both linearizations are legitimate, but they give \emph{different} curves, because each one minimises the error of its own $Y$. Here way 1 is much better.
 {\small (The handout adds $\sum XY$ in way 2 as $59.666$ instead of $59.833$, so it gets $B=1.487$, $A=1.9384$, $E_2=0.5101$.)}
+\end{examplebox}
+\begin{examplebox}[{lecturer's question with a board solution (\textit{Earlier\_Years}): $y=Ax^2+\dfrac Bx$ for $(1,-1.51),(2,0.99),(3,3.88),(4,7.66)$, and $E_2(f)$}]
+Multiply by $x$: $xy=Ax^3+B$, so $Y=xy$ and $X=x^3$, as in Section~\ref{sec:axbx}.
+\begin{center}\small
+\begin{tabular}{c|c|c|c|c|c}
+$x_i$ & $y_i$ & $X_i=x_i^3$ & $Y_i=x_iy_i$ & $X_i^2$ & $X_iY_i$\\\hline
+1 & $-1.51$ & 1 & $-1.51$ & 1 & $-1.51$\\
+2 & 0.99 & 8 & 1.98 & 64 & 15.84\\
+3 & 3.88 & 27 & 11.64 & 729 & 314.28\\
+4 & 7.66 & 64 & 30.64 & 4096 & 1960.96\\\hline
+ & & 100 & 42.75 & 4890 & 2289.57
+\end{tabular}
+\end{center}
+$4890A+100B=2289.57$, \ $100A+4B=42.75\ \Rightarrow\ A=0.510803$, $B=-2.082584$:
+\[
+\mathbf{y=0.510803x^2-\frac{2.082584}x}\qquad\text{(the board rounds to $0.51x^2-\tfrac{2.08}x$).}
+\]
+$f(x_i)=-1.571780,\ 1.001922,\ 3.903036,\ 7.652208$\\
+$e_i=-0.061780,\ 0.011922,\ 0.023036,\ -0.007792$\\
+$\sum e_i^2=0.004550$, \ $E_2=\sqrt{0.004550/4}=\mathbf{0.0337}$. The question also asks for $E_2$; the board photo stops before it.
 \end{examplebox}
 \begin{enumerate}
 \item \textbf{Exercises 4, Ex.\,8 (second one):} $y=(Ax+B)^{-2}$ with the 2015--16 data, $Y=\frac1{\sqrt y}$: $\sum Y=4.652745$, $\sum xY=6.113001$, so
@@ -513,7 +542,7 @@ $Cxe^{-Dx}$ & $Y=\ln(y/x)$, $X=x$, $D=-A$, $C=e^B$
 \item \textit{LMS\_Materials/CHAPTER 5 Curve fitting.pdf}: the same with every step, plus six past exam questions (pp.\,14--23).
 \item \textit{LMS\_Materials/DATA LINEARIZATION METHOD.pdf/.docx}, \textit{EXAMPLEcurve fitting.docx}: short worked examples.
 \item \textit{Earlier\_Years/}: board of 22 Apr 2024 with the change-of-variables table (eight of the curves in the table of Section 5, each with its linearized form) and the answer $y=1.5799e^{0.3912023x}$ of the
-$Ce^{Ax}$ example.
+$Ce^{Ax}$ example. Also the lecturer's question $y=Ax^2+\frac Bx$ with a photo of its board solution (a \textit{.docx}), solved in Section~\ref{sec:pastexams}.
 \item \textit{Class\_Photos/}: 16 Nov (line, errors), 20 Nov (power fit, $Ce^{Ax}$, $\frac{20}{1+Cx^A}$, $L+Cxe^{-Dx}$),
 23 Nov ($\frac ax+bx^2$, $Cxe^{-Dx}$).
 \end{itemize}
