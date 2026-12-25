@@ -51,9 +51,13 @@ Solved step by step in the "Past MATH373 exam questions" section of each topic (
 | Spring 2020-21 | y = Cxe^(−Dx) | 3-point backward f′ | Simpson, 1/(5 − x) | Heun | – |
 | Summer 2020-21 | y = 30/(1 + Dx^A) | 4-point backward f″ | Simpson, 1/(1 − 2x) | Heun | – |
 | Fall 2021 | – | 3-point forward f′ | Trapezoidal, 12.5·f·f′ | Heun | Newton polynomial for 2^x |
+| Fall 2023-24 | y = Ax² + B/x | 3-point forward f′ (as Fall 2021) | Trapezoidal, 12.5·f·f′ (as Fall 2021) | RK2 (Ralston) | – |
+| Spring 2023-24 | y = Ce^(−Ax) | 3-point backward f′, 2x² − x | Trapezoidal, 25(x³ + x − 3) | Heun (as Spring 2020-21) | – |
 | Make-up, Fall 2008 | – | 5-point f′ | Simpson + trapezoidal (h given) | RK2 (midpoint) | Newton's method for a root |
 
-This year's Lesson 9 slides (Topic 8 `LMS_Materials/`) end with three exam questions: the Spring 2020-21 Heun question (also asked in Spring 2018-19), the trapezoidal rule for ∫(16x³ + 40x)dx with error ≤ 0.5, and the 3-point backward f′ with the best h for 2x³ − 3x. All three are solved in the notes (Topics 8, 7, 6). RK2 (the 2008 make-up) is excluded this year.
+This year's Lesson 9 slides (Topic 8 `LMS_Materials/`) end with three exam questions: the Spring 2020-21 Heun question (also asked in Spring 2018-19), the trapezoidal rule for ∫(16x³ + 40x)dx with error ≤ 0.5, and the 3-point backward f′ with the best h for 2x³ − 3x. All three are solved in the notes (Topics 8, 7, 6). RK2 (the 2008 make-up and Fall 2023-24) is excluded this year; the notes also solve the Fall 2023-24 RK2 equation with Heun and RK4.
+
+Both 2023-24 finals mostly reuse older questions: seven of their eight questions are a class example, an earlier final or a CHAPTER past-exam question. Only the Fall 2023-24 RK2 equation is new. `Past_Exams/Final 2023-24 Fall (with solutions).pdf` is made from phone photos; a strip with another sheet's handwriting was cropped off pages 1 and 3.
 
 In 2024-25 the announced final topics were curve fitting, differentiation, composite Simpson/trapezoidal and initial value problems only (`Past_Exams/Final exam topics 2024-25.jpg`). Check this year's announcement, because older finals also had interpolation.
 
@@ -70,7 +74,7 @@ The notes use the corrected values and point out each of these where it occurs.
 - **Fixed-point class example (ε = 0.05)**: the successive-error test stops at x₃ = 1.29624, but the residual test needs one more step (|f(x₃)| = 0.063 > 0.05).
 - **Initial value problems, board of 14 Dec and `CHAPTER -8 IVP.pdf` p. 5 (y′ = 4e^(0.8t) − 0.5y)**: y₂ is 11.40216371, not 11.40220371, so the error is 3.44175820, not 3.44171819. The PDF carries the slip on: y₃ = 25.51321155 and y₄ = 56.84931130 (not 25.51323155 and 56.84932130).
 - **Initial value problems, board of 18 Dec (RK4, y′ = y − t² + 1)**: y₂ is 1.21407621. The board has 1.21408765, which is the exact value written in the wrong place. The error on the board, 1.14×10⁻⁵, is right, and `CHAPTER -8 IVP.pdf` (p. 20) has the right y₂.
-- **Past papers and solved sheets**: "Exercises for the midterm" Q2 has a decimal slip in J⁻¹, so its first Newton step is wrong (correct: (1.222818, 1.826573)). "Exercises for the final" Q2, way 2, adds ΣXY wrongly (correct: A = 1.9244, B = 1.4956, E₂ = 0.568). Final Fall 2021 Q4: y₂ = 1.36467, not 1.36446. Final Spring 2020-21 Q2: y₂ = 1.8557, not 1.8559. Make-up 2008 Q3: the "given" y(0.05) = 0.4480 is impossible (it is 1.165).
+- **Past papers and solved sheets**: "Exercises for the midterm" Q2 has a decimal slip in J⁻¹, so its first Newton step is wrong (correct: (1.222818, 1.826573)). "Exercises for the final" Q2, way 2, adds ΣXY wrongly (correct: A = 1.9244, B = 1.4956, E₂ = 0.568). Final Fall 2021 Q4: y₂ = 1.36467, not 1.36446. Final Spring 2020-21 Q2: y₂ = 1.8557, not 1.8559. Final Spring 2023-24 Q1: E₂ = 0.0104, not 0.0201 (0.0036² is written as 1.296×10⁻³, and e at x = 2 is −0.0151, not 0.0122). Final Spring 2023-24 Q4 (the same Heun question): step 2 starts from p₂ instead of y₁, so it gets 1.7838; the right y₂ is 1.8557. Make-up 2008 Q3: the "given" y(0.05) = 0.4480 is impossible (it is 1.165).
 - **Handwritten error analysis 2024-25** (`06/Earlier_Years`): the last example leaves "h = ?". No h satisfies it: the smallest possible error bound is 2.1×10⁻³, above the required 10⁻⁴.
 - **Lab quiz of 14 Dec**: in Q4, √(x−2) is imaginary on [0.2, 0.7], so MATLAB returns a complex number. In Q5, the data points do not lie on the given function (f(1) = 3.8415, the table has 0.2342). The lab's `Lagrange` uses the table and `newinterpol` uses the function, so they print different polynomials.
 - Several slide residuals and iterates differ in the 3rd–4th decimal only because of intermediate rounding (e.g. Jacobi ‖R⁽²⁾‖∞ = 1.642857, not 1.649).

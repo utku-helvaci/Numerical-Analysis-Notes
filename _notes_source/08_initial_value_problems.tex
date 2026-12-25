@@ -272,7 +272,7 @@ With the same $h=1$: Euler's error at $t=3$ is $0.294$, Heun's $0.063$, RK4's $0
 %======================================================================
 \section{Runge--Kutta methods of order 2 (RK2): excluded this year}
 \begin{tipbox}[You can skip this section]
-The LMS slide file for this topic is called ``rk2exclude'', Chapter 8 has no RK2 part, and RK2 is on none of the board photos. The section stays here because RK2 was in last year's handout and in a 2008 exam.\\
+The LMS slide file for this topic is called ``rk2exclude'', Chapter 8 has no RK2 part, and RK2 is on none of the board photos. The section stays here because RK2 was in last year's handout, in a 2008 exam and in the Fall 2023--24 final (Ralston's formula; Section 7 solves it, and the same equation with Heun and RK4).\\
 One formula of this family is still in this year's files: the \textbf{midpoint method}, in an exercise where the formula is given. It is solved in Section 7 (Final, Fall 2015--16).
 \end{tipbox}
 \begin{plainbox}[What is RK2 good for?]
@@ -324,7 +324,7 @@ by hand. It is in neither the course outline nor the LMS files; Euler is the cas
 
 %======================================================================
 \section{Past final exam questions, solved}
-Every final we have contains one 25--30 point question of this type. \textbf{Heun's method was asked in all three finals of 2021}, Euler in 2015--16, RK2 in 2008.
+Every final we have contains one 25--30 point question of this type. \textbf{Heun's method was asked in all three finals of 2021 and in Spring 2023--24}, Euler in 2015--16, RK2 in 2008 and in Fall 2023--24.
 RK4 is not in these finals, but it is in both exercise sheets for the final (Section 8), and Chapter 8 ends with its own ``RK4 Practice Questions''. So practise \textbf{Heun and RK4} most.
 \begin{tipbox}[The lecturer's revision on 21 Dec]
 The revision lecture on 21 Dec did two questions on the board: \textbf{Heun} for $y'=\frac{y^2+y}t$, $y(1)=-2$, $h=0.2$, find $y(1.4)$ (Chapter 8 p.\,16, in the practice list below),
@@ -334,7 +334,7 @@ Both times the board then wrote the exact solution and the error $\abs{y_{\text{
 \begin{tipbox}[Do these three first]
 This year's Lesson 9 slides end with three exam questions, one from each of the last three topics:
 \begin{enumerate}
-\item \textbf{Heun}, $y'=ty^{-3}-\frac{yt^{-1}}2$, $y(1)=2$, $h=0.1$, find $y(1.2)$. The slide calls it ``exam question 2018--2019 spring''. The \emph{same} question came again in Spring 2020--21. It is the first one below.
+\item \textbf{Heun}, $y'=ty^{-3}-\frac{yt^{-1}}2$, $y(1)=2$, $h=0.1$, find $y(1.2)$. The slide calls it ``exam question 2018--2019 spring''. The \emph{same} question came again in Spring 2020--21 and in Spring 2023--24. It is the first one below.
 \item \textbf{Trapezoidal rule}, $\int_0^1(16x^3+40x)\,dx$ with error $\le0.5$: Topic 7 notes, Section 4 ($M=4$, $T=24.25$; the slide has $24.2575$).
 \item \textbf{Derive} $f'(x)\approx\frac{3f_0-4f_{-1}+f_{-2}}{2h}$ and find the best $h$ for $2x^3-3x$ at $x=2$: Topic 6 notes, Sections 2.2 and 4 ($h=0.0368$, $f'(2)\approx20.9946$; the slide has $20.9972$).
 \end{enumerate}
@@ -346,7 +346,9 @@ $f(t,y)=\dfrac{t}{y^3}-\dfrac{y}{2t}$, \ $t_0=1$, $t_1=1.1$, $t_2=1.2$, so two s
 $y_1=2+\frac{0.1}2(-0.875-0.712069)=\mathbf{1.920647}$.\\
 \textbf{Step 2:} $f(1.1,1.920647)=-0.717764$; \ $p_2=1.920647-0.071776=1.848870$; \ $f(1.2,1.848870)=-0.580490$;\\
 $y_2=1.920647+\frac{0.1}2(-0.717764-0.580490)=\mathbf{1.855734}\approx y(1.2)$.\\
-{\small The model solution has $p_2=1.8494$ and $y_2=1.8559$: small rounding slips. The exact solution is $y=\sqrt[4]{t^2+15/t^2}$ (put $z=y^4$), so $y(1.2)=1.855627$.}
+{\small The model solution has $p_2=1.8494$ and $y_2=1.8559$: small rounding slips. The exact solution is $y=\sqrt[4]{t^2+15/t^2}$ (put $z=y^4$), so $y(1.2)=1.855627$.}\\
+{\small \textbf{Spring 2023--24, Q4} was this question again. Its posted solution gets $y_1=1.9206$ and $p_2=1.8488$, then starts step 2 from $p_2$ instead of $y_1$:
+$1.8488+0.05(\dots)=1.7838$. A Heun step always starts from the last $y$, so $y_2=1.855734$.}
 \end{examplebox}
 
 \begin{examplebox}[{Final, Summer 2020--21, Q4: $y'=3y+3t$, $y(0)=1$, Heun on $[0,2]$ with $h=0.2$; find $y(0.4)$ and compare with the exact value}]
@@ -359,6 +361,18 @@ Exact $y(t)=\frac43e^{3t}-t-\frac13$: \ $y(0.4)=3.693489$, \ error $\mathbf{0.20
 \textbf{Step 1:} $p_1=1+0.05(3)=1.15$; \ $y_1=1+0.025\big[3+(0.15+3.45)\big]=\mathbf{1.165}$.\\
 \textbf{Step 2:} $f(0.05,1.165)=3.645$; \ $p_2=1.34725$; \ $f(0.1,1.34725)=4.34175$; \ $y_2=1.165+0.025(7.98675)=\mathbf{1.364669}$.\\
 Exact $y(0.1)=1.366478$, error $0.0018$. (The model solution prints $1.36446$; the same numbers add up to $1.36467$.)
+\end{examplebox}
+
+\begin{examplebox}[{Final, Fall 2023--24, Q2: $y'=1+\frac yt+\big(\frac yt\big)^2$, $y(1)=0$, $h=0.1$; find $y(1.2)$ with RK2 (Ralston), and with this year's Heun and RK4}]
+$f(t,y)=1+\frac yt+\big(\frac yt\big)^2$, two steps. The paper uses Ralston's RK2 (Section 5, excluded this year): $y_{k+1}=y_k+h\big(\frac13k_1+\frac23k_2\big)$,
+$k_1=f(t_k,y_k)$, $k_2=f(t_k+\frac34h,\ y_k+\frac34k_1h)$.\\
+\textbf{Ralston:} $k_1=1$, $k_2=f(1.075,0.075)=1.074635$, $y_1=\mathbf{0.104976}$; \ $k_1=1.104540$, $k_2=f(1.175,0.187816)=1.185393$, $y_2=\mathbf{0.220820}$
+(the posted solution: $0.2208$).\\
+\textbf{Heun:} $k_1=1$, $p_1=0.1$, $f(1.1,0.1)=1.099174$, $y_1=\mathbf{0.104959}$; \ $k_1=1.104521$, $p_2=0.215411$, $f(1.2,0.215411)=1.211732$, $y_2=\mathbf{0.220771}$.\\
+\textbf{RK4:} $k_1=1$, $k_2=1.049887$, $k_3=1.052494$, $k_4=1.104836$, $y_1=\mathbf{0.105160}$; \ $k_1=1.104739$, $k_2=1.158929$, $k_3=1.161948$, $k_4=1.218489$,
+$y_2=\mathbf{0.221243}$.\\
+Exact: put $v=\frac yt$; then $y'=v+tv'$, so $tv'=1+v^2$, $\arctan v=\ln t$ and $y=t\tan(\ln t)$: \ $y(1.2)=0.221243$.
+Errors at $t=1.2$: Ralston $4.2\times10^{-4}$, Heun $4.7\times10^{-4}$, RK4 $2\times10^{-7}$.
 \end{examplebox}
 
 \begin{examplebox}[{Final, Fall 2015--16, Q4: $y'=2ty^2$, $y(0)=1$, Euler on $[0,0.3]$ with $h=0.1$; compare with $y=\frac1{1-t^2}$}]

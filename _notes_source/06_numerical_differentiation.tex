@@ -331,7 +331,9 @@ As always, central is far better than forward or backward: its error is $O(h^2)$
 \end{examplebox}
 
 \section{Past MATH373 exam questions, solved}
-``\textbf{Derive the formula, obtain the error, find $h$}'' was a full question in all three finals of 2021 and in the 2008 make-up.
+``\textbf{Derive the formula, obtain the error, find $h$}'' was a full question in all three finals of 2021, in both finals of 2023--24 and in the 2008 make-up.
+Both 2023--24 questions are old ones. Fall 2023--24, Q3 is Fall 2021, Q2 (below). Spring 2023--24 asked the backward formula with $f(x)=2x^2-x$ at $x=1$
+(Section 4, box ``more past exam questions of the same type'': $h=0.4$, $f'(1)=3$). Both posted solutions agree with these answers.
 \begin{examplebox}[{Final, Summer 2020--21, Q3: derive $f''(x)\approx\dfrac{2f_0-5f_{-1}+4f_{-2}-f_{-3}}{h^2}$ by Taylor series, obtain the error and the optimum $h$}]
 Write the three expansions and multiply by $-5$, $4$, $-1$:
 \begin{align*}
@@ -359,7 +361,8 @@ Marks in the model solution: 15 for the derivation, 5 for $\Psi(h)$, 5 for $h$. 
 \end{examplebox}
 \begin{examplebox}[{Final, Fall 2021, Q2: (a) derive the three-point forward formula; (b) $f(x)=x-4x^2$, $x=1$, $\varepsilon=10^{-4}$, total error $\le10^{-2}$}]
 (a) Section 2.2. \ (b) $f'''=0$, so $\abs{\Etotal}\le\frac{8\varepsilon}{2h}=\frac{4\cdot10^{-4}}h\le10^{-2}\Rightarrow\mathbf{h=0.04}$.\\
-$f'(1)\approx\dfrac{-3f(1)+4f(1.04)-f(1.08)}{0.08}=\dfrac{-3(-3)+4(-3.2864)-(-3.5856)}{0.08}=\mathbf{-7}$; \ exact $f'(x)=1-8x\Rightarrow f'(1)=-7$.
+$f'(1)\approx\dfrac{-3f(1)+4f(1.04)-f(1.08)}{0.08}=\dfrac{-3(-3)+4(-3.2864)-(-3.5856)}{0.08}=\mathbf{-7}$; \ exact $f'(x)=1-8x\Rightarrow f'(1)=-7$.\\
+The same question was Q3 (30 points) of the Fall 2023--24 final; its posted solution also gets $h=0.04$ and $f'(1)=-7$.
 \end{examplebox}
 \begin{examplebox}[{Midterm 2 and final make-up, Fall 2008: derive the five-point formula for $f'$; then $f(x)=3x^2-2x$, $x=1$, $\varepsilon=10^{-4}$, total error $\le10^{-3}$}]
 Derivation in Section 2.3: $\Etrun=\frac{h^4}{30}f^{(5)}(c)=0$ here. \
