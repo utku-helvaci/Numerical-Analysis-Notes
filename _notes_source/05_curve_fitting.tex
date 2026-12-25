@@ -231,6 +231,32 @@ $y=Cxe^{-Dx}$ & $\ln\frac yx=-Dx+\ln C$ & $X=x$, $Y=\ln\frac yx$, $A=-D$, $C=e^B
 $y=\frac{L}{1+Ce^{Ax}}$ ($L$ known) & $\ln\big(\frac Ly-1\big)=Ax+\ln C$ & $X=x$, $Y=\ln(\frac Ly-1)$, $C=e^B$
 \end{tabular}
 \end{formulabox}
+\begin{plainbox}
+\textbf{Which rows change the equation, and which do not?} Look at where the unknown letters are, not at where $x$ is.
+A line needs $(\text{something from }y)=A\cdot(\text{something from }x)+B$: $A$ only multiplies, and $B$ is added alone.
+\begin{itemize}
+\item $y=\frac Ax+B$ and $y=A\ln x+B$ already have that shape. Nothing is done to the equation, so $Y=y$ and only $X$ is new.
+Their ``linearized form'' is the same equation, written to show which part becomes $X$. Nothing cancels: $\frac Ax=A\cdot\frac1x$, and $\frac1x$ gets the new name $X$.
+\item In every other row a letter sits in a power ($\mathrm e^{Ax}$, $x^A$), in a bottom ($\frac1{Ax+B}$), or multiplies everything (the $C$ in $C\mathrm e^{Ax}$).
+Then the equation must change (flip it, take $\ln$), and so does $Y$.
+\end{itemize}
+Every row is worked out step by step in the four ``Curves that are not lines'' boxes of the Simple formulas section.
+\end{plainbox}
+\begin{examplebox}[{fit $y=\frac Ax+B$ to $(1,5),(2,3),(4,2)$: only $X$ changes}]
+Take the reciprocal of every $x$: $X_i=\frac1{x_i}$. The $y$ values stay: $Y_i=y_i$. (So an $x_i=\frac15$ would give $X_i=5$.)
+\begin{center}\small
+\begin{tabular}{c|c|c|c|c}
+$x_i$ & $X_i=\frac1{x_i}$ & $Y_i=y_i$ & $X_i^2$ & $X_iY_i$\\\hline
+1 & 1 & 5 & 1 & 5\\
+2 & 0.5 & 3 & 0.25 & 1.5\\
+4 & 0.25 & 2 & 0.0625 & 0.5\\\hline
+ & $\sum=1.75$ & $\sum=10$ & $\sum=1.3125$ & $\sum=7$
+\end{tabular}
+\end{center}
+$1.3125A+1.75B=7$, \ $1.75A+3B=10\ \Rightarrow\ A=4$, $B=1$: \ $\mathbf{y=\frac4x+1}$. There is nothing to go back to: $A$ and $B$ are already the curve's letters.\\
+Drawn against $x$, the points lie on a curve; drawn against $X$, they lie on the straight line $Y=4X+1$.
+For $E_2$ use the original $x$: $f(x_i)=\frac4{x_i}+1=5,\ 3,\ 2$, so here $E_2=0$.
+\end{examplebox}
 
 \begin{examplebox}[{class 20 Nov: (a) fit $y=Ce^{Ax}$ to $x=0,1,2,3,4$, $y=1.5,2.5,3.5,5,7.5$; (b) $\hat y(5)$; (c) $E_2(f)$}]
 $\ln y=\ln(Ce^{Ax})=\ln C+Ax\Rightarrow Y=AX+B$ with $Y=\ln y$, $X=x$, $B=\ln C$ ($C=e^B$).

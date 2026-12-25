@@ -28,24 +28,81 @@ y=\frac{\squigup[0.3cm][0pt][5cm]{\Big((n+1)\sum x_iy_i-\sum x_i\sum y_i\Big)}{t
 \eg{the line $1.5x+0.3333$ above: errors $-0.1667,\ 0.3333,\ -0.1667$, \ $E_2=\sqrt{0.1667/3}=0.2357$.}
 \end{simplebox}
 
-\begin{simplebox}[Curves that are not lines: make them look like $Y=AX+B$]
-\given{use the line formula above with $X_i$ and $Y_i$ in place of $x_i$ and $y_i$, then go back}
-\begin{center}\small\renewcommand{\arraystretch}{1.45}
-\begin{tabular}{l|l|l|l}
-curve & $Y$ & $X$ & back\\\hline
-$y=C\mathrm e^{Ax}$ & $\ln y$ & $x$ & $C=\mathrm e^B$\\
-$y=Cx^A$ & $\ln y$ & $\ln x$ & $C=\mathrm e^B$\\
-$y=Cx\mathrm e^{-Dx}$ & $\ln\frac yx$ & $x$ & $D=-A$, \ $C=\mathrm e^B$\\
-$y=\frac{L}{1+Dx^A}$ \ ($L$ given) & $\ln\big(\frac Ly-1\big)$ & $\ln x$ & $D=\mathrm e^B$\\
-$y=\frac{L}{1+C\mathrm e^{Ax}}$ \ ($L$ given) & $\ln\big(\frac Ly-1\big)$ & $x$ & $C=\mathrm e^B$\\
-$y=\frac1{Ax+B}$ & $\frac1y$ & $x$ & --\\
-$y=\frac x{Ax+B}$ & $\frac xy$ & $x$ & --\\
-$y=(Ax+B)^{-2}$ & $\frac1{\sqrt y}$ & $x$ & --\\
-$y=\frac Ax+B$ & $y$ & $\frac1x$ & --\\
-$y=\frac ax+bx^2$ & $xy$ & $x^3$ & $b=A$, \ $a=B$
-\end{tabular}
-\end{center}
+% Curves that are not lines: four boxes, easiest first. Each box uses the moves of the boxes before it.
+\begin{simplebox}[Curves that are not lines (1): already a line in $A$ and $B$, only $X$ is new]
+\given{Goal: $(\text{something from }y)=A\cdot(\text{something from }x)+B$. The left side is $Y$, the $x$ part is $X$. Fit the line above to the new points $(X_i,Y_i)$, then go back to the curve's letters.
+Look at where the letters are, not at $x$: here $A$ only multiplies and $B$ is added alone, so nothing is done to the equation and $Y=y$.
+Nothing cancels: $\frac Ax=A\cdot\frac1x$, and $\frac1x$ gets the new name $X$.}
+\[
+y=\frac Ax+B=A\cdot\frac1x+B\ \longrightarrow\ \nm{Y}{y}=A\,\nm{X}{\frac1x}+B
+\]
+\linfacts{$x_i\ne0$}{$(X_i,Y_i)=\big(\frac1{x_i},\ y_i\big)$}{nothing, $A$ and $B$ are the answer}
+\[
+y=A\ln x+B\ \longrightarrow\ \nm{Y}{y}=A\,\nm{X}{\ln x}+B
+\]
+\linfacts{$x_i>0$}{$(X_i,Y_i)=(\ln x_i,\ y_i)$}{nothing}
+\eg{$y=\frac Ax+B$ for $(1,5),(2,3),(4,2)$: \ $X_i=1,\ 0.5,\ 0.25$ (an $x_i=\frac15$ would give $X_i=5$), $Y_i=5,\,3,\,2$: \ $A=4$, $B=1$, so $y=\frac4x+1$.}
+\end{simplebox}
+
+\begin{simplebox}[Curves that are not lines (2): flip, or multiply by $x$ (no $\ln$)]
+\given{flip: $y=\frac{\text{top}}{\text{bottom}}$ becomes $\frac{\text{top}}{y}=\text{bottom}$ (multiply both sides by the bottom, then divide by $y$).}
+\[
+y=\frac1{Ax+B}\ \xrightarrow{\text{ flip }}\ \nm{Y}{\frac1y}=A\,\nm{X}{x}+B
+\]
+\linfacts{$y_i\ne0$}{$(X_i,Y_i)=\big(x_i,\ \frac1{y_i}\big)$}{nothing}
+\[
+y=\frac D{x+C}\ \xrightarrow{\text{ flip }}\ \frac Dy=x+C\ \xrightarrow{\ \div D\ }\ \nm{Y}{\frac1y}=\nm{A}{\frac1D}\,\nm{X}{x}+\nm{B}{\frac CD}
+\]
+\linfacts{$y_i\ne0$}{$(X_i,Y_i)=\big(x_i,\ \frac1{y_i}\big)$}{$D=\frac1A$, \ $C=\frac BA$}
+\[
+y=\frac x{Ax+B}\ \xrightarrow{\text{ flip }}\ \nm{Y}{\frac xy}=A\,\nm{X}{x}+B
+\]
+\linfacts{$y_i\ne0$}{$(X_i,Y_i)=\big(x_i,\ \frac{x_i}{y_i}\big)$}{nothing. \ (The slides divide by $x$ once more: $\frac1y=B\cdot\frac1x+A$, slope $B$. Also allowed, but it gives a different curve.)}
+\[
+y=(Ax+B)^{-2}=\frac1{(Ax+B)^2}\ \xrightarrow{\text{ flip }}\ \frac1y=(Ax+B)^2\ \xrightarrow{\ \sqrt{\ }\ }\ \nm{Y}{\frac1{\sqrt y}}=A\,\nm{X}{x}+B
+\]
+\linfacts{$y_i>0$}{$(X_i,Y_i)=\big(x_i,\ \frac1{\sqrt{y_i}}\big)$}{nothing}
+\[
+y=\frac ax+bx^2\ \xrightarrow{\ \times x\ }\ xy=a+bx^3\ \longrightarrow\ \nm{Y}{xy}=\nm{A}{b}\,\nm{X}{x^3}+\nm{B}{a}
+\]
+\linfacts{$x_i\ne0$}{$(X_i,Y_i)=(x_i^3,\ x_iy_i)$}{$b=A$, \ $a=B$. \ (No letter was alone, so $\times x$ frees one.)}
+\eg{$y=\frac ax+bx^2$ for $(2,0.693),(3,1.099),(4,1.386)$: \ $X_i=8,\,27,\,64$, $Y_i=1.386,\,3.297,\,5.544$: \ $b=A=0.072400$, $a=B=1.019816$.}
+\end{simplebox}
+
+\begin{simplebox}[Curves that are not lines (3): take $\ln$]
+\given{$\ln$ rules: \ $\ln(ab)=\ln a+\ln b$, \ $\ln\frac ab=\ln a-\ln b$, \ $\ln a^n=n\ln a$, \ $\ln\mathrm e^u=u$. \ $\ln$ takes only positive numbers: check ``needs'' first.}
+\[
+y=C\mathrm e^{Ax}\ \xrightarrow{\ \ln\ }\ \ln y=\ln C+\ln\mathrm e^{Ax}=\ln C+Ax\ \longrightarrow\ \nm{Y}{\ln y}=A\,\nm{X}{x}+\nm{B}{\ln C}
+\]
+\linfacts{$y_i>0$}{$(X_i,Y_i)=(x_i,\ \ln y_i)$}{$C=\mathrm e^B$}
+\[
+y=Cx^A\ \xrightarrow{\ \ln\ }\ \ln y=\ln C+\ln x^A=\ln C+A\ln x\ \longrightarrow\ \nm{Y}{\ln y}=A\,\nm{X}{\ln x}+\nm{B}{\ln C}
+\]
+\linfacts{$x_i>0$, $y_i>0$}{$(X_i,Y_i)=(\ln x_i,\ \ln y_i)$}{$C=\mathrm e^B$}
+\[
+y=Cx\mathrm e^{-Dx}\ \xrightarrow{\ \div x\ }\ \frac yx=C\mathrm e^{-Dx}\ \xrightarrow{\ \ln\ }\ \ln\frac yx=\ln C-Dx\ \longrightarrow\ \nm{Y}{\ln\frac yx}=\nm{A}{(-D)}\,\nm{X}{x}+\nm{B}{\ln C}
+\]
+\linfacts{$\frac{y_i}{x_i}>0$}{$(X_i,Y_i)=\big(x_i,\ \ln\frac{y_i}{x_i}\big)$}{$D=-A$, \ $C=\mathrm e^B$}
 \eg{$y=C\mathrm e^{Ax}$ for $x=0,\dots,4$, $y=1.5,\,2.5,\,3.5,\,5,\,7.5$: \ $A=0.391202$, $B=0.457367$, $C=\mathrm e^B=1.5799$.}
+\end{simplebox}
+
+\begin{simplebox}[Curves that are not lines (4): $L$ is given: flip, take away 1, take $\ln$]
+\given{The flip of box (2), then the $\ln$ of box (3). $L$ is a number from the question.}
+\[
+\begin{aligned}
+&y=\frac L{1+Dx^A}\ \xrightarrow{\text{ flip }}\ \frac Ly=1+Dx^A\ \xrightarrow{\ -1\ }\ \frac Ly-1=Dx^A\\
+&\xrightarrow{\ \ln\ }\ \ln\Big(\frac Ly-1\Big)=\ln D+A\ln x\ \longrightarrow\ \nm{Y}{\ln\Big(\frac Ly-1\Big)}=A\,\nm{X}{\ln x}+\nm{B}{\ln D}
+\end{aligned}
+\]
+\linfacts{$0<y_i<L$, $x_i>0$}{$(X_i,Y_i)=\big(\ln x_i,\ \ln(\frac L{y_i}-1)\big)$}{$D=\mathrm e^B$}
+\[
+\begin{aligned}
+&y=\frac L{1+C\mathrm e^{Ax}}\ \xrightarrow{\text{ flip }}\ \frac Ly=1+C\mathrm e^{Ax}\ \xrightarrow{\ -1\ }\ \frac Ly-1=C\mathrm e^{Ax}\\
+&\xrightarrow{\ \ln\ }\ \ln\Big(\frac Ly-1\Big)=\ln C+Ax\ \longrightarrow\ \nm{Y}{\ln\Big(\frac Ly-1\Big)}=A\,\nm{X}{x}+\nm{B}{\ln C}
+\end{aligned}
+\]
+\linfacts{$0<y_i<L$}{$(X_i,Y_i)=\big(x_i,\ \ln(\frac L{y_i}-1)\big)$}{$C=\mathrm e^B$}
+\eg{$y=\frac{20}{1+Cx^A}$ (class 20 Nov; the letter is $C$ there) for $(1,5),(2,4),(3,2)$: \ $Y_i=\ln3,\ \ln4,\ \ln9$, \ $A=0.937010$, $B=1.001078$, $C=\mathrm e^B=2.721214$.}
 \end{simplebox}
 
 \begin{simplebox}[Parabola $y=Ax^2+Bx+C$, and power fit $y=Ax^M$]
@@ -53,7 +110,7 @@ $y=\frac ax+bx^2$ & $xy$ & $x^3$ & $b=A$, \ $a=B$
 \squig[0.45cm][0pt][4cm]{\begin{pmatrix}\sum x_i^4&\sum x_i^3&\sum x_i^2\\\sum x_i^3&\sum x_i^2&\sum x_i\\\sum x_i^2&\sum x_i&n+1\end{pmatrix}}{solve with \textsf{Equation} $\to$ \textsf{3 Unknowns}}
 \begin{pmatrix}A\\B\\C\end{pmatrix}=\begin{pmatrix}\sum x_i^2y_i\\\sum x_iy_i\\\sum y_i\end{pmatrix}
 \qquad\qquad
-y=\squig[0.45cm][0pt][4.6cm]{\frac{\sum x_i^My_i}{\sum x_i^{2M}}}{$A$. $M$ is a number from the question: $y=Ax^2$ means $M=2$. A letter in the power, like $Cx^A$? Take $\ln$: table above.}\,x^M
+y=\squig[0.45cm][0pt][4.6cm]{\frac{\sum x_i^My_i}{\sum x_i^{2M}}}{$A$. $M$ is a number from the question: $y=Ax^2$ means $M=2$. A letter in the power, like $Cx^A$? Take $\ln$: box (3) above.}\,x^M
 \]
 \eg{parabola through $(-3,3),(0,1),(2,1),(4,3)$: $A=0.178462$, $B=-0.192495$, $C=0.850519$. \ $y=Ax^3$ for the class data: $A=0.590154$.}
 \end{simplebox}
