@@ -1,28 +1,74 @@
-\simplesection
-\simplekey{\textbf{How to read.} \ $\sum_{i=0}^{n}a_i=a_0+a_1+\dots+a_n$ (add them all), \quad $\prod_{j=0}^{n}a_j=a_0\cdot a_1\cdots a_n$ (multiply them all), \quad
-$j\ne i$ under the sign: skip $j=i$. \quad $n!=1\cdot2\cdots n$. \quad $\abs{\ }$: drop the minus. \quad A wavy line names the part above it.\\
+\simplesection[47]
+\simplekey{\textbf{How to read.} \ $\sum_{i=0}^{n}a_i=a_0+a_1+\dots+a_n$ (add). \ $\prod_{j=0}^{n}a_j=a_0\cdot a_1\cdots a_n$ (multiply).
+\ $j\ne i$ under the sign: skip $j=i$. \ $n!=1\cdot2\cdots n$. \ $\abs{\ }$: drop the minus. \ A wavy line names the part next to it.\\
 \textbf{Slides and exams} write $N$ for our $n$ and $k$ for our $i$.}
 
+% \nmi{i}{term}: the name i=... above a term, in the colour of the counter i
+\newcommand{\nmi}[2]{\overset{\ti{\scriptstyle i=#1}}{#2}}
 \begin{simplebox}[Lagrange polynomial and its error]
 \given{$n=$ number of points $-1$ \quad (3 points: $n=2$) \qquad points $(x_0,y_0),\dots,(x_n,y_n)$}
+\smallskip
+\compactform{$\ti i$ = which point, $\tj j$ runs over all the \textbf{other} points}
+\closeup[0.5]
 \[
-P_n(x)=\sum_{i=0}^{n}y_i\,\squig[0.45cm][0pt][5cm]{\prod_{\substack{j=0\\j\ne i}}^{n}\frac{x-x_j}{x_i-x_j}}{is $1$ at $x_i$ and $0$ at every other node\\(slides: $L_{n,i}(x)$)}
+P_n(x)=\sum_{\ti i=0}^{n}y_{\ti i}\,\squig[0.45cm][0pt][5cm]{\prod_{\substack{\tj j=0\\\tj j\ne\ti i}}^{n}\frac{x-x_{\tj j}}{x_{\ti i}-x_{\tj j}}}{is $1$ at $x_i$ and $0$ at every other node\\(slides: $L_{n,i}(x)$)}
 \]
+\given{$\ti i$ stays the same inside one piece. \ $j=i$ is left out, because there the bottom would be $x_i-x_i=0$.}
+\expandedform{2 points, 3 points, 4 points. One piece for every point}
+\closeup[1.4]
+\begin{align*}
+P_1(x)&=\nmi0{y_{\ti0}\,\frac{x-x_{\tj1}}{x_{\ti0}-x_{\tj1}}}+\nmi1{y_{\ti1}\,\frac{x-x_{\tj0}}{x_{\ti1}-x_{\tj0}}}\\
+P_2(x)&=\nmi0{y_{\ti0}\,\frac{(x-x_{\tj1})(x-x_{\tj2})}{(x_{\ti0}-x_{\tj1})(x_{\ti0}-x_{\tj2})}}+\nmi1{y_{\ti1}\,\frac{(x-x_{\tj0})(x-x_{\tj2})}{(x_{\ti1}-x_{\tj0})(x_{\ti1}-x_{\tj2})}}+\nmi2{y_{\ti2}\,\frac{(x-x_{\tj0})(x-x_{\tj1})}{(x_{\ti2}-x_{\tj0})(x_{\ti2}-x_{\tj1})}}\\
+P_3(x)&=\nmi0{y_{\ti0}\,\frac{(x-x_{\tj1})(x-x_{\tj2})(x-x_{\tj3})}{(x_{\ti0}-x_{\tj1})(x_{\ti0}-x_{\tj2})(x_{\ti0}-x_{\tj3})}}+\nmi1{y_{\ti1}\,\frac{(x-x_{\tj0})(x-x_{\tj2})(x-x_{\tj3})}{(x_{\ti1}-x_{\tj0})(x_{\ti1}-x_{\tj2})(x_{\ti1}-x_{\tj3})}}\\
+&\quad+\nmi2{y_{\ti2}\,\frac{(x-x_{\tj0})(x-x_{\tj1})(x-x_{\tj3})}{(x_{\ti2}-x_{\tj0})(x_{\ti2}-x_{\tj1})(x_{\ti2}-x_{\tj3})}}+\nmi3{y_{\ti3}\,\frac{(x-x_{\tj0})(x-x_{\tj1})(x-x_{\tj2})}{(x_{\ti3}-x_{\tj0})(x_{\ti3}-x_{\tj1})(x_{\ti3}-x_{\tj2})}}
+\end{align*}
+\eg{$(0,1),(2,6),(3,11)$, $x=1$: \ $\displaystyle P_2(1)=1\cdot\frac{(1-\tj2)(1-\tj3)}{(\ti0-\tj2)(\ti0-\tj3)}+6\cdot\frac{(1-\tj0)(1-\tj3)}{(\ti2-\tj0)(\ti2-\tj3)}+11\cdot\frac{(1-\tj0)(1-\tj2)}{(\ti3-\tj0)(\ti3-\tj2)}$\\[4pt]
+$=0.3333+6-3.6667=2.6667$}
+\closeup
 \[
 \Err\squig[0.45cm][-4mm][2.6cm]{\abs{E_n(x)}\le{}}{true error is at most this}
 \frac{\displaystyle\abs{\prod_{i=0}^{n}(x-x_i)}}{\squig[0.45cm][0pt][2cm]{(n+1)!}{3 points: $3!=6$}}\;
-\squig[0.45cm][7mm][4.6cm]{\max_{t\,\in\,[x_0,\,x_n]}\abs{f^{(n+1)}(t)}}{$M$: biggest size of $f^{(n+1)}$ on $[a,b]=[x_0,x_n]$, first to last node (calculator Table)}
+\squig[0.45cm][16mm][6.9cm]{\max_{t\,\in\,[x_0,\,x_n]}\abs{f^{(n+1)}(t)}}{$M$: biggest size of $f^{(n+1)}$ on $[a,b]=[x_0,x_n]$,\\first to last node (calculator Table)}
 \]
-\eg{$(0,1),(2,6),(3,11)$, $x=1$: \ $P_2(1)=0.3333+6-3.6667=2.6667$. \ $\sin x$ at $0,\frac\pi4,\frac\pi2$, $x=\frac\pi6$, $M=1$: \ $\abs{E_2}\le\frac{0.143548}{6}=0.0239$.}
+\expandedform{2 points, 3 points, 4 points}
+\closeup[1.3]
+\begin{gather*}
+\abs{E_1(x)}\le\frac{\abs{(x-x_0)(x-x_1)}}{2!}\max\abs{f''}\qquad\quad
+\abs{E_2(x)}\le\frac{\abs{(x-x_0)(x-x_1)(x-x_2)}}{3!}\max\abs{f'''}\\
+\abs{E_3(x)}\le\frac{\abs{(x-x_0)(x-x_1)(x-x_2)(x-x_3)}}{4!}\max\abs{f^{(4)}}
+\end{gather*}
+\eg{$\sin x$ at $0,\frac\pi4,\frac\pi2$, $x=\frac\pi6$, $M=1$: \ $\abs{E_2}\le\frac{\abs{(0.523599)(-0.261799)(-1.047198)}}{3!}\cdot1=\frac{0.143548}{6}=0.0239$.}
 \end{simplebox}
 
+% \D ij: an entry of the table. \dd{its name in the drawn table}{\D ij}{written out}{numbers}: the entry with its numbers below
+\newcommand{\D}[2]{D_{\ti{#1},\tj{#2}}}
+\newcommand{\dd}[4]{\begin{tabular}[t]{@{}l@{}}\rule{0pt}{3.9ex}$\displaystyle\cn{#1}=#2=#3$\\[9pt]{\footnotesize\color{c-note}$\displaystyle #4$}\rule[-2.3ex]{0pt}{0pt}\end{tabular}}
+\newcommand{\onedge}{\cellcolor{c-simple!10}}
 \begin{simplebox}[Newton polynomial (divided differences)]
-\given{$D_{i,j}$: the entry in column $j$ that ends at point $i$ (it uses the points $x_{i-j},\dots,x_i$); \ column $0$ holds the $y$-values, $D_{i,0}=y_i$}
+\given{$\D ij$: the entry in row $\ti i$ and column $\tj j$ of the table. It uses the points $x_{i-j},\dots,x_i$. \ Column $0$ holds the $y$-values, $D_{i,0}=y_i$}
+\smallskip
+\compactform{to read it directly}
 \[
-P_n(x)=\sum_{i=0}^{n}\squig[0.45cm][-9mm][2.6cm]{D_{i,i}}{the top edge of the table below ($a_i$)}\ \squig[0.45cm][8mm][2.6cm]{\prod_{j=0}^{i-1}(x-x_j)}{for $i=0$: nothing to multiply, $=1$}
+P_n(x)=\sum_{\ti i=0}^{n}\squigup[0.4cm][0pt][5cm]{D_{\ti i,\ti i}}{the shaded numbers of the table (slides: $a_i$)}\ \squig[0.45cm][0pt][2.8cm]{\prod_{\tj j=0}^{\ti i-1}(x-x_{\tj j})}{for $i=0$: nothing to multiply, $=1$}
 \qquad\qquad
-D_{i,j}=\frac{D_{i,j-1}-D_{i-1,j-1}}{\squig[0.45cm][0pt][3.6cm]{x_i-x_{i-j}}{last $x$ minus first $x$ of the points it uses}}
+\D ij=\frac{D_{\ti i,\tj j-1}-D_{\ti i-1,\tj j-1}}{\squig[0.45cm][0pt][3.6cm]{x_{\ti i}-x_{\ti i-\tj j}}{last $x$ minus first $x$ of the points it uses}}
 \]
+\expandedform{the sum}
+\closeup
+\[
+P_n(x)=\nmi0{D_{0,0}}+\nmi1{D_{1,1}(x-x_0)}+\nmi2{D_{2,2}(x-x_0)(x-x_1)}+\dots+\nmi n{D_{n,n}(x-x_0)(x-x_1)\cdots(x-x_{n-1})}
+\]
+\expandedform{the entries for 4 points ($\cn a,\dots,\cn f$: their names in the next box)}
+\eg{the numbers are for $2^x$ at $0,1,2,3$, so $y=1,2,4,8$:}
+{\centering\small\setlength{\tabcolsep}{6pt}\smallskip
+\begin{tabular}{@{}l|l|l|l|l@{}}
+ & $\tj{j=0}$: 1 point & $\tj{j=1}$: 2 points & $\tj{j=2}$: 3 points & $\tj{j=3}$: 4 points\\\hline
+$\ti{i=0}$ & \onedge$\D00=y_0$ & & & \\
+$\ti{i=1}$ & $\D10=y_1$ & \onedge\dd a{\D11}{\frac{y_1-y_0}{x_1-x_0}}{\frac{2-1}{1-0}=1} & & \\
+$\ti{i=2}$ & $\D20=y_2$ & \dd b{\D21}{\frac{y_2-y_1}{x_2-x_1}}{\frac{4-2}{2-1}=2} & \onedge\dd d{\D22}{\frac{D_{2,1}-D_{1,1}}{x_2-x_0}}{\frac{2-1}{2-0}=0.5} & \\
+$\ti{i=3}$ & $\D30=y_3$ & \dd c{\D31}{\frac{y_3-y_2}{x_3-x_2}}{\frac{8-4}{3-2}=4} & \dd e{\D32}{\frac{D_{3,1}-D_{2,1}}{x_3-x_1}}{\frac{4-2}{3-1}=1} & \onedge\dd f{\D33}{\frac{D_{3,2}-D_{2,2}}{x_3-x_0}}{\frac{1-0.5}{3-0}=0.166667}
+\end{tabular}\par}\medskip
+\given{How to read one entry: the number on its left minus the number above that one, divided by last $x$ minus first $x$. \ Shaded: the numbers $D_{i,i}$ that go into the formula.}
 \[
 \Err\text{the same as Lagrange}
 \]
@@ -70,20 +116,23 @@ divided by the last $x$ minus the first $x$ of the points it uses.}
 \end{center}
 \[
 P_3(x)=\sum_{i=0}^{3}D_{i,i}\prod_{j=0}^{i-1}(x-x_j)
-=\nm{i=0}{y_0}+\nm{i=1}{a(x-x_0)}+\nm{i=2}{d(x-x_0)(x-x_1)}+\nm{i=3}{f(x-x_0)(x-x_1)(x-x_2)}
+=\nmi0{y_0}+\nmi1{a(x-x_0)}+\nmi2{d(x-x_0)(x-x_1)}+\nmi3{f(x-x_0)(x-x_1)(x-x_2)}
 \]
 \eg{$2^x$ at $0,1,2,3$ ($y=1,2,4,8$): \ $a,b,c=1,2,4$; \ $d,e=0.5,1$; \ $f=0.166667$; \ $P_3(2.5)=1+1(2.5)+0.5(2.5)(1.5)+0.166667(2.5)(1.5)(0.5)=1+2.5+1.875+0.3125=5.6875$.}
 \end{simplebox}
 
 \begin{simplebox}[Error for the whole interval (``uniform''), only for equal distances $h$]
+\compactform{the formula from the Lagrange box, with the biggest product on the whole interval}
 \[
-\Err\abs{E_n(x)}\le
-\begin{cases}
-\dfrac{h^2}{8}\,\max\abs{f''} & n=1\ \ (2\text{ points})\\[1.1em]
-\dfrac{h^3}{9\sqrt3}\,\max\abs{f'''} & n=2\ \ (3\text{ points})\\[1.1em]
-\dfrac{h^4}{24}\,\max\abs{f^{(4)}} & n=3\ \ (4\text{ points})
-\end{cases}
-\qquad\squig[0.45cm][0pt][3.6cm]{\max\text{ on }[x_0,x_n]}{the same $M$ as above}
+\Err\abs{E_n(x)}\le\frac{\squigup[0.35cm][0pt][7cm]{\max_{x}\abs{\prod_{i=0}^{n}(x-x_i)}}{for equal distances $h$ this number is known}}{(n+1)!}\;\squig[0.45cm][0pt][3.6cm]{\max\abs{f^{(n+1)}}}{the same $M$ as above, on $[x_0,x_n]$}
 \]
+\expandedform{2 points, 3 points, 4 points}
+{\centering\small\setlength{\tabcolsep}{8pt}\smallskip
+\begin{tabular}{@{}l|l|l|l@{}}
+ & biggest product & divided by $(n+1)!$ & \textbf{the formula to use}\\\hline
+\rule[-3ex]{0pt}{7.3ex}2 points, $n=1$ & $\displaystyle\frac{h^2}{4}$ & $\displaystyle\frac{h^2}{4}\cdot\frac1{2!}=\frac{h^2}{8}$ & $\displaystyle\abs{E_1(x)}\le\frac{h^2}{8}\,\max\abs{f''}$\\
+\rule[-3ex]{0pt}{7.3ex}3 points, $n=2$ & $\displaystyle\frac{2h^3}{3\sqrt3}$ & $\displaystyle\frac{2h^3}{3\sqrt3}\cdot\frac1{3!}=\frac{h^3}{9\sqrt3}$ & $\displaystyle\abs{E_2(x)}\le\frac{h^3}{9\sqrt3}\,\max\abs{f'''}$\\
+\rule[-3ex]{0pt}{7.3ex}4 points, $n=3$ & $h^4$ & $\displaystyle h^4\cdot\frac1{4!}=\frac{h^4}{24}$ & $\displaystyle\abs{E_3(x)}\le\frac{h^4}{24}\,\max\abs{f^{(4)}}$
+\end{tabular}\par}\medskip
 \eg{$\sin x$, $h=\frac\pi4$, 3 points, $M=1$: \ $\frac{(\pi/4)^3}{9\sqrt3}=0.0311$.}
 \end{simplebox}

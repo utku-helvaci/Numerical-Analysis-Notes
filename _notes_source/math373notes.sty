@@ -175,6 +175,8 @@ The columns on the right are the numbers you should see in the example. Try it o
 % both forms of a formula: compact (to read it directly), then expanded (the same, written out)
 \newcommand{\compactform}[1]{\given{\textbf{Compact}, #1:}}
 \newcommand{\expandedform}[1]{\given{\textbf{Expanded}, #1:}}
+% \closeup[lines]: less empty space between such a line and the formula below it
+\newcommand{\closeup}[1][0.9]{\vspace{-#1\baselineskip}}
 % \ti: the counter i (which point, which step). \tj: the counter j (which term). Each in its own colour wherever it sits
 \newcommand{\ti}[1]{\textcolor{c-def}{#1}}
 \newcommand{\tj}[1]{\textcolor{c-simple}{#1}}
@@ -198,7 +200,8 @@ The columns on the right are the numbers you should see in the example. Try it o
 \definecolor{mxp}{HTML}{FFF176}\definecolor{mxq}{HTML}{B3E5FC}\definecolor{mxr}{HTML}{F8BBD0}
 \newcommand{\mx}[2]{\textcolor{mx#1}{\boldsymbol{#2}}}                                       % an entry: \mx a{...}
 \newcommand{\mxn}[2]{\mathord{\setlength{\fboxsep}{1.4pt}\colorbox{mx#1}{$\mathbf{#2}$}}}  % a column number: \mxn p{...}
-\newcommand{\simplesection}{\Needspace{24\baselineskip}\phantomsection\section*{Simple formulas}%
+% \simplesection[lines]: how many lines heading + key + first box need; with less room it starts on the next page
+\newcommand{\simplesection}[1][24]{\Needspace{#1\baselineskip}\phantomsection\section*{Simple formulas}%
   \addcontentsline{toc}{section}{\protect\numberline{}Simple formulas}}
 \newcommand{\simplekey}[1]{%
 \begin{tcolorbox}[enhanced,colback=c-simple!4,colframe=c-simple!35,arc=1.5mm,boxrule=0.5pt,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,fontupper=\small]

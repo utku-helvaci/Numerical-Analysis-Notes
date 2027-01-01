@@ -3,7 +3,7 @@
 \fancyhead[R]{\small\color{c-note} Simple formulas}
 \setcounter{tocdepth}{1}
 % inside this sheet every topic is a numbered section, so the topic files' own heading is dropped
-\renewcommand{\simplesection}{}
+\renewcommand{\simplesection}[1][]{}
 % a topic heading must have room for its key and its first box; otherwise it starts on the next page
 % \topic[lines]{title}: how many lines heading + key + first box need
 \newcommand{\topic}[2][24]{\Needspace{#1\baselineskip}\section{#2}}
@@ -21,9 +21,9 @@
 \input{simple_01}
 \topic{Topic 2: two equations}
 \input{simple_02}
-\topic{Topic 3: linear systems}
+\topic[47]{Topic 3: linear systems}
 \input{simple_03}
-\topic{Topic 4: interpolation}
+\topic[47]{Topic 4: interpolation}
 \input{simple_04}
 \topic{Topic 5: curve fitting}
 \input{simple_05}
