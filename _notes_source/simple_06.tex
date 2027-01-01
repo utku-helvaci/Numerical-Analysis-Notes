@@ -1,15 +1,27 @@
 \simplesection
 \simplekey{\textbf{How to read.} \ $f_i=f(x+ih)$: the value $i$ steps away. $f_1=f(x+h)$, $f_{-2}=f(x-2h)$. \ $\sum_i c_if_i$ means: every point of the formula, with its number in front
-($c_0f_0+c_1f_1+\dots$). \ $j!=1\cdot2\cdots j$. \ A wavy line names the part above it.\\
+($c_0f_0+c_1f_1+\dots$). \ $j!=1\cdot2\cdots j$, and $0!=1$. \ $f^{(j)}$: $f$ differentiated $j$ times, so $f^{(0)}=f$, $f^{(1)}=f'$, $f^{(2)}=f''$. \ A wavy line names the part above it.\\
 \textbf{Slides and exams} write $f_k$, $e_k$ for our $f_i$, $e_i$.}
 
+% \tj: the number j, in colour wherever it sits. \tterm{j}{term}: the name j=... above a term, all names at one height
+% (the invisible rule keeps the name clear of the power below it)
+\newcommand{\tj}[1]{\textcolor{c-simple}{#1}}
+\newcommand{\tterm}[2]{\nm{j=#1}{#2\rule{0pt}{1.9em}}}
 \begin{simplebox}[Taylor: the start of every derivation]
+\given{\textbf{Compact}, to read it directly:}
 \[
-\squig[0.45cm][0pt][2.4cm]{f(x+ih)}{$=f_i$}=f(x)+\squig[0.45cm][0pt][3.4cm]{(ih)}{$i$: which point ($1$, $2$, $-1$, $-2$, \dots)}f'(x)+\frac{(ih)^2}{2!}f''(x)+\frac{(ih)^3}{3!}f'''(x)+\frac{(ih)^4}{4!}f^{(4)}(x)+\dots
+\squig[0.45cm][-5mm][4cm]{f(x+ih)}{\mbox{$=f_i$. \ $i$: which point}\\\mbox{($1$, $2$, $-1$, $-2$, \dots)}}
+\;=\;\squigup[0.3cm][0pt][5.4cm]{\sum_{\tj j=0}^{\infty}}{\mbox{add the terms $j=0$, $1$, $2$, \dots}\\\mbox{($\infty$: there is no last one)}}
+\;\squig[0.45cm][6mm][4.4cm]{\frac{(ih)^{\tj j}}{\tj j!}\,f^{(\tj j)}(x)}{\mbox{one term: the same $j$ is}\\\mbox{the power, the factorial}\\\mbox{and the derivative}}
 \]
-\given{To derive a formula: write this line for each point of the formula, multiply by its number $c_i$, add, so that the columns you do not want become $0$.
+\given{\textbf{Expanded}, the same sum written out:}
+\[
+f(x+ih)=\tterm{0}{f(x)}+\tterm{1}{(ih)f^{\tj\prime}(x)}+\tterm{2}{\frac{(ih)^{\tj2}}{\tj2!}f^{\tj{\prime\prime}}(x)}+\tterm{3}{\frac{(ih)^{\tj3}}{\tj3!}f^{\tj{\prime\prime\prime}}(x)}+\tterm{4}{\frac{(ih)^{\tj4}}{\tj4!}f^{(\tj4)}(x)}+\dots
+\]
+\given{$j=0$: the part in front is $\frac{(ih)^0}{0!}=1$, so only $f(x)$ is left. \ $j=1$: it is $\frac{(ih)^1}{1!}=ih$.\\[3pt]
+To derive a formula: write the expanded line for each point of the formula, multiply by its number $c_i$, add, so that the columns you do not want become $0$ (one $j$ is one column).
 The first column after the wanted one that is not $0$ is the truncation error.}
-\eg{$4f_1-f_2$: the $f''$ column is $4\cdot1-1\cdot4=0$, so $4f_1-f_2=3f_0+2hf'-\frac{4h^3}{6}f'''$, \ that is $f'=\frac{-3f_0+4f_1-f_2}{2h}+\frac{h^2}3f'''$.}
+\eg{$4f_1-f_2$: the $f''$ column ($j=2$) is $4\cdot1^2-1\cdot2^2=0$, so $4f_1-f_2=3f_0+2hf'-\frac{4h^3}{6}f'''$, \ that is $f'=\frac{-3f_0+4f_1-f_2}{2h}+\frac{h^2}3f'''$.}
 \end{simplebox}
 
 \begin{simplebox}[Every difference formula, its total error, and the best $h$]
