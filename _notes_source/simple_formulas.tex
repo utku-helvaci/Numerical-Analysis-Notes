@@ -5,7 +5,8 @@
 % inside this sheet every topic is a numbered section, so the topic files' own heading is dropped
 \renewcommand{\simplesection}{}
 % a topic heading must have room for its key and its first box; otherwise it starts on the next page
-\newcommand{\topic}[1]{\Needspace{24\baselineskip}\section{#1}}
+% \topic[lines]{title}: how many lines heading + key + first box need
+\newcommand{\topic}[2][24]{\Needspace{#1\baselineskip}\section{#2}}
 
 \begin{document}
 \thispagestyle{plain}
@@ -30,6 +31,6 @@
 \input{simple_06}
 \topic{Topic 7: integration}
 \input{simple_07}
-\topic{Topic 8: differential equations}
+\topic[34]{Topic 8: differential equations}
 \input{simple_08}
 \end{document}

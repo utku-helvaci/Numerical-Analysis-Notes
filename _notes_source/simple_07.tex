@@ -1,46 +1,87 @@
 \simplesection
-\simplekey{\textbf{How to read.} \ $\sum_{i=1}^{n-1}f(x_i)=f(x_1)+f(x_2)+\dots+f(x_{n-1})$: all the inside points. \ $\lceil\ \rceil$: round up. \ A wavy line names the part above it.\\
+\simplekey{\textbf{How to read.} \ $f_i=f(x_i)$: the value at point $i$. \ $\sum_{i=1}^{n-1}f(x_i)=f(x_1)+f(x_2)+\dots+f(x_{n-1})$: all the inside points. \ $\lceil\ \rceil$: round up. \ A wavy line names the part above it.\\
 \textbf{Slides and exams} write $k$ for our $i$, and $M$ for the strips: trapezoidal $M=n$, \ Simpson $2M=n$.}
 
+% which sum a term comes from: \inA (the inside points; for Simpson the odd ones), \inB (Simpson: the even ones)
+\newcommand{\inA}[1]{\textcolor{c-simple}{#1}}
+\newcommand{\inB}[1]{\textcolor{c-def}{#1}}
 \begin{simplebox}[Composite trapezoidal rule]
 \given{$n=$ number of strips $=$ points $-1$ \qquad $h=\frac{b-a}{n}$ \qquad $x_i=a+ih$, \ so $x_0=a$, $x_n=b$}
+\smallskip
+\compactform{to read it directly}
 \[
-\int_a^bf(x)\,dx\approx\frac h2\Big[f(x_0)+\squig[0.45cm][0pt][3.4cm]{2\sum_{i=1}^{n-1}f(x_i)}{every inside point counts twice}+f(x_n)\Big]
+\int_a^bf(x)\,dx\approx\frac h2\Big[f(x_0)+\squig[0.45cm][0pt][3.4cm]{\inA{2\sum_{i=1}^{n-1}f(x_i)}}{every inside point counts twice}+f(x_n)\Big]
+\]
+\expandedform{the same sum written out}
+\[
+\int_a^bf(x)\,dx\approx\frac h2\Big[f(x_0)+\inA{2f(x_1)+2f(x_2)+2f(x_3)+\dots+2f(x_{n-1})}+f(x_n)\Big]
 \]
 \[
 \Err\abs{E_T}\le\frac{(b-a)\,h^2}{12}\;\squig[0.45cm][0pt][3.4cm]{\max_{x\in[a,b]}\abs{f''(x)}}{$K$ (or $M_2$)}
 \]
+\eg{$\int_0^2x^2dx$ with 5 points: $n=4$, $h=0.5$. Both forms give $2.75$:\\[2pt]
+compact $\frac{0.5}2\big[0+\inA{2(0.25+1+2.25)}+4\big]$, \qquad expanded $\frac{0.5}2\big[0+\inA{2(0.25)+2(1)+2(2.25)}+4\big]$}
+\smallskip
 \eg{$\int_1^6\big(2+\sin(2\sqrt x)\big)dx$, 11 points: $n=10$, $h=0.5$: \ $0.25(3.926655)+0.5(14.424382)=8.193855$.}
 \end{simplebox}
 
 \begin{simplebox}[Composite Simpson $\frac13$ rule]
 \given{$n$ must be \textbf{even} \qquad $h=\frac{b-a}{n}$ \qquad $x_i=a+ih$}
+\smallskip
+\compactform{to read it directly}
 \[
-\int_a^bf(x)\,dx\approx\frac h3\Big[f(x_0)+\squig[0.45cm][0pt][2.6cm]{4\sum_{\substack{i=1\\i\text{ odd}}}^{n-1}f(x_i)}{$x_1,x_3,x_5,\dots$\\times 4}
-+\squig[0.45cm][3mm][2.6cm]{2\sum_{\substack{i=2\\i\text{ even}}}^{n-2}f(x_i)}{$x_2,x_4,\dots$\\times 2}+f(x_n)\Big]
+\int_a^bf(x)\,dx\approx\frac h3\Big[f(x_0)+\squig[0.45cm][0pt][2.6cm]{\inA{4\sum_{\substack{i=1\\i\text{ odd}}}^{n-1}f(x_i)}}{$x_1,x_3,x_5,\dots$\\times 4}
++\squig[0.45cm][3mm][2.6cm]{\inB{2\sum_{\substack{i=2\\i\text{ even}}}^{n-2}f(x_i)}}{\inB{$x_2,x_4,\dots$}\\\inB{times 2}}+f(x_n)\Big]
+\]
+\expandedform{the two sums written out, in the order of the points}
+\[
+\int_a^bf(x)\,dx\approx\frac h3\Big[f(x_0)+\inA{4f(x_1)}+\inB{2f(x_2)}+\inA{4f(x_3)}+\dots+\inB{2f(x_{n-2})}+\inA{4f(x_{n-1})}+f(x_n)\Big]
 \]
 \[
 \Err\abs{E_S}\le\frac{(b-a)\,h^4}{180}\;\squig[0.45cm][0pt][3.4cm]{\max_{x\in[a,b]}\abs{f^{(4)}(x)}}{$K$ (or $M_4$)}
 \]
-\eg{$\int_0^2(x^4+2x)\,dx$ with 5 points: $n=4$, $h=0.5$: \ $\frac{0.5}3\big[0+4(1.0625+8.0625)+2(3)+20\big]=10.416667$.}
+\eg{$\int_0^2(x^4+2x)\,dx$ with 5 points: $n=4$, $h=0.5$. Both forms give $10.416667$:\\[2pt]
+compact $\frac{0.5}3\big[0+\inA{4(1.0625+8.0625)}+\inB{2(3)}+20\big]$, \quad expanded $\frac{0.5}3\big[0+\inA{4(1.0625)}+\inB{2(3)}+\inA{4(8.0625)}+20\big]$}
 \end{simplebox}
 
+% \striprow{name}{1. error formula <= eps}{2. solved for h}{3. strips}{the example}{its steps 1}{2}{3}{4}
+\newcommand{\striprow}[9]{\rule[-3.2ex]{0pt}{8ex}#1 & $\displaystyle #2$ & $\displaystyle #3$ & #4 & $\displaystyle h=\frac{b-a}n$\\
+\footnotesize\color{c-note}#5 & \footnotesize\color{c-note}$#6$ & \footnotesize\color{c-note}$#7$ & \footnotesize\color{c-note}$#8$ & \footnotesize\color{c-note}$#9$\\}
 \begin{simplebox}[How many strips for a given error $\varepsilon$?]
+\compactform{$n$ in one formula}
 \[
 \text{trapezoidal:}\ \ n=\left\lceil\sqrt{\frac{(b-a)^3\,K}{12\,\varepsilon}}\ \right\rceil
 \qquad
 \text{Simpson:}\ \ n=\squig[0.45cm][0pt][3.4cm]{\left\lceil\left(\frac{(b-a)^5\,K}{180\,\varepsilon}\right)^{1/4}\right\rceil}{round up to the next \textbf{even} number}
 \qquad\text{then}\ \ \squig[0.45cm][0pt][2.8cm]{h=\frac{b-a}{n}}{always this new $h$}
 \]
-\given{This is the error formula above, set $\le\varepsilon$, with $h=\frac{b-a}n$ put in. The exam usually wants that route: first $h\le\dots$, then $n=\frac{b-a}h$ rounded up.}
-\eg{trapezoidal $\int_2^7\frac{dx}x$, $\varepsilon=5\times10^{-9}$, $K=\frac14$: $n=\lceil22821.8\rceil=22822$. \ Simpson $\int_2^3\frac{dx}{5-x}$, $\varepsilon=3\times10^{-6}$, $K=0.75$: $6.10\to n=8$ (slides: $M=4$), $h=0.125$.}
+\expandedform{the same in steps. The exam usually wants this route}
+{\centering\small\setlength{\tabcolsep}{5pt}\smallskip
+\begin{tabular}{@{}l|l|l|l|l@{}}
+ & \textbf{1.} error formula $\le\varepsilon$ & \textbf{2.} solve for $h$ & \textbf{3.} strips: round up & \textbf{4.} new $h$\\\hline
+\striprow{\textbf{trapezoidal}}{\frac{(b-a)\,h^2}{12}\,K\le\varepsilon}{h\le\sqrt{\frac{12\,\varepsilon}{(b-a)\,K}}}{$\displaystyle n\ge\frac{b-a}{h}$}
+{e.g.\ $\int_2^7\frac{dx}x$, $K=\frac14$}{\tfrac{5h^2}{12}\cdot\tfrac14\le5\times10^{-9}}{h\le2.1909\times10^{-4}}{22821.8\to n=22822}{2.19087\times10^{-4}}
+\hline
+\striprow{\textbf{Simpson}}{\frac{(b-a)\,h^4}{180}\,K\le\varepsilon}{h\le\left(\frac{180\,\varepsilon}{(b-a)\,K}\right)^{1/4}}{$\displaystyle n\ge\frac{b-a}{h}$, \textbf{even}}
+{e.g.\ $\int_2^3\frac{dx}{5-x}$, $K=0.75$}{\tfrac{1\cdot h^4}{180}\cdot0.75\le3\times10^{-6}}{h\le0.16381}{6.10\to n=8}{0.125}
+\end{tabular}\par}\medskip
+\given{Put $h=\frac{b-a}n$ into step 1 and solve for $n$: that gives the compact formula. \ The slides count Simpson's strips in pairs: our $n=8$ is their $M=4$.}
 \end{simplebox}
 
+% \ruleform{name}{its numbers}{written out}
+\newcommand{\ruleform}[3]{\namenum{#1}{#2} & \rule[-3.0ex]{0pt}{7.3ex}$\displaystyle #3$\\}
 \begin{simplebox}[One strip, two strips, three strips (the basic rules)]
-\begin{align*}
-\text{trapezoid:}\quad&\int_{x_0}^{x_1}\!f\,dx=\frac h2(f_0+f_1)\ \squig[0.4cm][0pt][3cm]{-\frac{h^3}{12}f''(c)}{the error of one strip}\\
-\text{Simpson }\tfrac13:\quad&\int_{x_0}^{x_2}\!f\,dx=\frac h3(f_0+4f_1+f_2)-\frac{h^5}{90}f^{(4)}(c)\\
-\text{Simpson }\tfrac38:\quad&\int_{x_0}^{x_3}\!f\,dx=\frac{3h}8(f_0+3f_1+3f_2+f_3)-\frac{3h^5}{80}f^{(4)}(c)
-\end{align*}
+\compactform{one formula for all three}
+\[
+\int_{x_0}^{x_n}\!f\,dx=\squig[0.45cm][-3mm][4cm]{A}{\mbox{the front:}\\\mbox{$\frac h2$, $\frac h3$ or $\frac{3h}8$}}\;\squigup[0.3cm][0pt][6cm]{\sum_{\ti i=0}^{n}\cn w_{\ti i}\,\fp i}{\mbox{$w_i$: the number in front of $f_i$ (its weight)}}\;+\;\squig[0.45cm][4mm][4cm]{C\,h^q f^{(m)}(c)}{\mbox{the error of these strips}}
+\]
+\expandedform{every rule written out}
+{\centering\small\smallskip
+\begin{tabular}{@{}l|l@{}}
+\textbf{rule}, and its numbers $\cn w_{\ti i}$ & \textbf{written out}, with its error\\\hline
+\ruleform{\textbf{trapezoid}, 1 strip ($n=1$)}{w_{\ti0}=\cn1,\ w_{\ti1}=\cn1}{\int_{x_0}^{x_1}\!f\,dx=\frac h2\big(\fp0\cnb+{}\fp1\big)-\frac1{12}\,h^3f''(c)}
+\ruleform{\textbf{Simpson} $\frac13$, 2 strips ($n=2$)}{w_{\ti0}=\cn1,\ w_{\ti1}=\cn4,\ w_{\ti2}=\cn1}{\int_{x_0}^{x_2}\!f\,dx=\frac h3\big(\fp0\cnb+4\fp1\cnb+{}\fp2\big)-\frac1{90}\,h^5f^{(4)}(c)}
+\ruleform{\textbf{Simpson} $\frac38$, 3 strips ($n=3$)}{w_{\ti0}=\cn1,\ w_{\ti1}=\cn3,\ w_{\ti2}=\cn3,\ w_{\ti3}=\cn1}{\int_{x_0}^{x_3}\!f\,dx=\frac{3h}8\big(\fp0\cnb+3\fp1\cnb+3\fp2\cnb+{}\fp3\big)-\frac3{80}\,h^5f^{(4)}(c)}
+\end{tabular}\par}\medskip
 \eg{table $f=1,7,4,3$ at $x=0,0.1,0.2,0.3$: Simpson $\frac38$ gives $\frac{0.3}8(1+21+12+3)=1.3875$.}
 \end{simplebox}

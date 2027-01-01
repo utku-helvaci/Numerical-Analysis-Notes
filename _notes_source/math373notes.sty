@@ -172,6 +172,18 @@ The columns on the right are the numbers you should see in the example. Try it o
   \draw[c-simple,{Stealth[length=1.5mm]}-] ([yshift=1.9mm]sq.north)--(lab.south);
   \path (sq.north |- lab.north);}}
 \newcommand{\nm}[2]{\overset{\textcolor{c-simple}{\scriptstyle #1}}{#2}}   % a small name written above a part
+% both forms of a formula: compact (to read it directly), then expanded (the same, written out)
+\newcommand{\compactform}[1]{\given{\textbf{Compact}, #1:}}
+\newcommand{\expandedform}[1]{\given{\textbf{Expanded}, #1:}}
+% \ti: the counter i (which point, which step). \tj: the counter j (which term). Each in its own colour wherever it sits
+\newcommand{\ti}[1]{\textcolor{c-def}{#1}}
+\newcommand{\tj}[1]{\textcolor{c-simple}{#1}}
+% \cn: a number in front. \cnb{sign}{number}: the same after the first term. \fp{i}: f at point i
+\newcommand{\cn}[1]{\textcolor{c-simple}{#1}}
+\newcommand{\cnb}[2]{\mathbin{\textcolor{c-simple}{#1}}\cn{#2}}
+\newcommand{\fp}[1]{f_{\ti{#1}}}
+% table cell with two lines: a name, and its numbers below
+\newcommand{\namenum}[2]{\begin{tabular}[c]{@{}l@{}}#1\\[-1pt]{\footnotesize $#2$}\end{tabular}}
 \newcommand{\Err}{\text{\textcolor{c-simple}{\sffamily\bfseries Err:}}\quad}
 \newcommand{\Stop}{\text{\textcolor{c-simple}{\sffamily\bfseries Stop:}}\quad}
 \newcommand{\given}[1]{{\color{c-simple}\sffamily #1}\par}                 % the first line: what n, h, ... are
