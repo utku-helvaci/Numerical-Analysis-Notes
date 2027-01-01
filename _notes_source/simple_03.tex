@@ -1,52 +1,151 @@
-\simplesection
+\simplesection[47]
 \simplekey{\textbf{How to read.} \ $a_{ij}$ = the number in row $i$, column $j$. \ $\sum_{j=1}^{3}a_{ij}x_j=a_{i1}x_1+a_{i2}x_2+a_{i3}x_3$ (add them all). \ $j\ne i$ under $\sum$: skip $j=i$.
-\ $k$ is a third counter, only where $i$ and $j$ are already taken. \ ``new'' and ``old'': this round and the round before. A wavy line names the part above it.\\
+\ $k$ is a third counter, only where $i$ and $j$ are already taken. \ A $\sum$ that ends before it begins, like $\sum_{k=1}^{0}$, has nothing to add: it is $0$.
+\ ``new'' and ``old'': this round and the round before. \ A wavy line names the part above it.\\
 \textbf{Slides} write $x_i^{(n)}$ for our $x_i^{\text{old}}$ and $x_i^{(n+1)}$ for our $x_i^{\text{new}}$.}
 
+% a table "row times column": the equation of every place, one column for each term; then solved; then numbers
+% \begin{rowcol}{head of column 1}{the counter}{the example}
+%   \rc{place}{term 1}{term 2}{term 3}{right side}{solved}{numbers}      (\rcf: the same, with room for a fraction)
+% \end{rowcol}
+\newenvironment{rowcol}[3]{\par\begingroup\centering\small\setlength{\tabcolsep}{5pt}\smallskip
+  \begin{tabular}{@{}l|l@{\ }l@{\ }l@{\ }l|l|>{\color{c-note}}l@{}}
+  #1 & \multicolumn{1}{c@{\ }}{$#2=1$} & \multicolumn{1}{c@{\ }}{$#2=2$} & \multicolumn{1}{c@{\ }}{$#2=3$} & & \textbf{solved} & e.g.\ #3\\\hline}{\end{tabular}\par\endgroup\medskip}
+\newcommand{\rcline}[8]{\rule#1$\ti{#2}$ & $#3$ & $#4$ & $#5$ & $#6$ & $\displaystyle #7$ & $\displaystyle #8$\\}
+\newcommand{\rc}{\rcline{[-1.2ex]{0pt}{4ex}}}
+\newcommand{\rcf}{\rcline{[-2.3ex]{0pt}{5.7ex}}}
+\newcommand{\uproom}{\rule{0pt}{3.8ex}}      % in the first line under an \hline
 \begin{simplebox}[LU: every version (Crout $u_{ii}=1$, Doolittle $l_{ii}=1$, exam variants like $u_{ii}=2$)]
-\given{one diagonal is given; go along the diagonal: entry $(1,1)$, then column 1 of $L$ and row 1 of $U$, then $(2,2)$, \dots}
+\given{one diagonal is given; begin at $(1,1)$, then column 1 of $L$ and row 1 of $U$, then $(2,2)$, \dots}
+\smallskip
+\compactform{$i$ = row, $j$ = column, $k$ counts the terms of the sum}
+\closeup
 \[
-\squig[0.45cm][0pt][4.4cm]{\sum_{k=1}^{\min(i,j)}l_{ik}\,u_{kj}}{row $i$ of $L$ times column $j$ of $U$; the $\sum$ on the right are the entries you already have}=a_{ij}
+\squig[0.45cm][4mm][4.4cm]{\sum_{k=1}^{\min(i,j)}l_{ik}\,u_{kj}}{row $i$ of $L$ times column $j$ of $U$. After $\min(i,j)$ (the smaller one) there are only zeros}=a_{ij}
 \quad\Longrightarrow\quad
 \begin{cases}
-l_{ij}=\dfrac{a_{ij}-\sum_{k=1}^{j-1}l_{ik}u_{kj}}{u_{jj}} & i>j\ (\text{below})\\[1.6em]
-u_{ij}=\dfrac{a_{ij}-\sum_{k=1}^{i-1}l_{ik}u_{kj}}{l_{ii}} & i<j\ (\text{above})\\[1.6em]
-l_{ii}\,u_{ii}=a_{ii}-\sum_{k=1}^{i-1}l_{ik}u_{ki} & i=j\ (\text{one of the two is given})
+\cn{l_{ij}}=\dfrac{a_{ij}-\sum_{k=1}^{j-1}l_{ik}u_{kj}}{u_{jj}} & i>j\ (\text{below})\\[1.5em]
+\cn{u_{ij}}=\dfrac{a_{ij}-\sum_{k=1}^{i-1}l_{ik}u_{kj}}{l_{ii}} & i<j\ (\text{above})\\[1.3em]
+\cn{l_{ii}\,u_{ii}}=a_{ii}-\sum_{k=1}^{i-1}l_{ik}u_{ki} & i=j\ (\text{one of the two is given})
 \end{cases}
 \]
-\eg{Crout for $\begin{pmatrix}2&-5&1\\-1&3&-1\\3&-4&2\end{pmatrix}$: $l_{11}=2$, $u_{12}=-2.5$, $u_{13}=0.5$, $l_{22}=0.5$, $u_{23}=-1$, $l_{32}=3.5$, $l_{33}=4$.}
+\expandedform{$LU=A$ as matrices, then every place $(i,j)$ in the order of the calculation}
+\smallskip
+{\centering\small\setlength{\arraycolsep}{3pt}%
+$\begin{pmatrix}l_{11}&0&0\\l_{21}&l_{22}&0\\l_{31}&l_{32}&l_{33}\end{pmatrix}
+\begin{pmatrix}u_{11}&u_{12}&u_{13}\\0&u_{22}&u_{23}\\0&0&u_{33}\end{pmatrix}
+=\begin{pmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{pmatrix}$\hfill
+\textcolor{c-note}{e.g.\ $\begin{pmatrix}2&0&0\\-1&0.5&0\\3&3.5&4\end{pmatrix}\begin{pmatrix}1&-2.5&0.5\\0&1&-1\\0&0&1\end{pmatrix}=\begin{pmatrix}2&-5&1\\-1&3&-1\\3&-4&2\end{pmatrix}$}\par}
+\begin{rowcol}{place}{k}{Crout: $u_{11}=u_{22}=u_{33}=1$}
+\rc{(1,1)}{\cn{l_{11}u_{11}}}{}{}{=a_{11}}{\cn{l_{11}u_{11}}=a_{11}}{l_{11}\cdot1=2}
+\rcf{(2,1)}{\cn{l_{21}}u_{11}}{}{}{=a_{21}}{\cn{l_{21}}=\frac{a_{21}}{u_{11}}}{\frac{-1}{1}=-1}
+\rcf{(3,1)}{\cn{l_{31}}u_{11}}{}{}{=a_{31}}{\cn{l_{31}}=\frac{a_{31}}{u_{11}}}{\frac{3}{1}=3}
+\rcf{(1,2)}{l_{11}\cn{u_{12}}}{}{}{=a_{12}}{\cn{u_{12}}=\frac{a_{12}}{l_{11}}}{\frac{-5}{2}=-2.5}
+\rcf{(1,3)}{l_{11}\cn{u_{13}}}{}{}{=a_{13}}{\cn{u_{13}}=\frac{a_{13}}{l_{11}}}{\frac{1}{2}=0.5}
+\hline
+\rc{(2,2)}{l_{21}u_{12}}{{}+\cn{l_{22}u_{22}}}{}{=a_{22}}{\cn{l_{22}u_{22}}=a_{22}-l_{21}u_{12}}{l_{22}\cdot1=3-(-1)(-2.5)=0.5}
+\rcf{(3,2)}{l_{31}u_{12}}{{}+\cn{l_{32}}u_{22}}{}{=a_{32}}{\cn{l_{32}}=\frac{a_{32}-l_{31}u_{12}}{u_{22}}}{\frac{-4-3(-2.5)}{1}=3.5}
+\rcf{(2,3)}{l_{21}u_{13}}{{}+l_{22}\cn{u_{23}}}{}{=a_{23}}{\cn{u_{23}}=\frac{a_{23}-l_{21}u_{13}}{l_{22}}}{\frac{-1-(-1)(0.5)}{0.5}=-1}
+\hline
+\rc{(3,3)}{l_{31}u_{13}}{{}+l_{32}u_{23}}{{}+\cn{l_{33}u_{33}}}{=a_{33}}{\cn{l_{33}u_{33}}=a_{33}-l_{31}u_{13}-l_{32}u_{23}}{l_{33}\cdot1=2-3(0.5)-3.5(-1)=4}
+\end{rowcol}
+\given{In colour: the new number. It is always in the last term, and you already have all the others. On the diagonal, Crout gives you $l_{ii}$ (because $u_{ii}=1$) and Doolittle gives you $u_{ii}$ (because $l_{ii}=1$).}
 \end{simplebox}
 
 \begin{simplebox}[Solve $A\mathbf x=\mathbf b$ with $L$ and $U$]
+\given{first $L\mathbf y=\mathbf b$: it gives $\mathbf y$. \ Then $U\mathbf x=\mathbf y$: it gives $\mathbf x$, the answer.}
+\compactform{$i$ = row, $j$ runs over the numbers that you already have}
+\closeup[0.4]
 \[
-y_i=\frac{b_i-\sum_{j=1}^{i-1}l_{ij}\,y_j}{l_{ii}}\quad\squig[0.4cm][0pt][2.6cm]{(i=1,2,3)}{from the top}
+\cn{y_i}=\frac{b_i-\sum_{j=1}^{i-1}l_{ij}\,y_j}{l_{ii}}\quad\squig[0.3cm][0pt][2.6cm]{(i=1,2,3)}{from the top}
 \qquad\qquad
-x_i=\frac{y_i-\sum_{j=i+1}^{3}u_{ij}\,x_j}{u_{ii}}\quad\squig[0.4cm][0pt][2.6cm]{(i=3,2,1)}{from the bottom}
+\cn{x_i}=\frac{y_i-\sum_{j=i+1}^{3}u_{ij}\,x_j}{u_{ii}}\quad\squig[0.3cm][0pt][2.6cm]{(i=3,2,1)}{from the bottom}
 \]
-\eg{the system with $\mathbf b=(12,-8,16)$ and the $L,U$ above: $\mathbf y=(6,-4,3)$, \ $\mathbf x=(2,-1,3)$.}
+\expandedform{the three rows of $L\mathbf y=\mathbf b$, then the three rows of $U\mathbf x=\mathbf y$, the last one first}
+\begin{rowcol}{row}{j}{$L$, $U$ above, $\mathbf b=(12,-8,16)$}
+\rcf{i=1}{l_{11}\cn{y_1}}{}{}{=b_1}{\cn{y_1}=\frac{b_1}{l_{11}}}{\uproom\frac{12}{2}=6}
+\rcf{i=2}{l_{21}y_1}{{}+l_{22}\cn{y_2}}{}{=b_2}{\cn{y_2}=\frac{b_2-l_{21}y_1}{l_{22}}}{\frac{-8-(-1)(6)}{0.5}=-4}
+\rcf{i=3}{l_{31}y_1}{{}+l_{32}y_2}{{}+l_{33}\cn{y_3}}{=b_3}{\cn{y_3}=\frac{b_3-l_{31}y_1-l_{32}y_2}{l_{33}}}{\frac{16-3(6)-3.5(-4)}{4}=3}
+\hline
+\rcf{i=3}{}{}{\phantom{{}+{}}u_{33}\cn{x_3}}{=y_3}{\cn{x_3}=\frac{y_3}{u_{33}}}{\uproom\frac{3}{1}=3}
+\rcf{i=2}{}{\phantom{{}+{}}u_{22}\cn{x_2}}{{}+u_{23}x_3}{=y_2}{\cn{x_2}=\frac{y_2-u_{23}x_3}{u_{22}}}{\frac{-4-(-1)(3)}{1}=-1}
+\rcf{i=1}{u_{11}\cn{x_1}}{{}+u_{12}x_2}{{}+u_{13}x_3}{=y_1}{\cn{x_1}=\frac{y_1-u_{12}x_2-u_{13}x_3}{u_{11}}}{\frac{6-(-2.5)(-1)-0.5(3)}{1}=2}
+\end{rowcol}
+\eg{$\mathbf y=(6,-4,3)$, \ $\mathbf x=(2,-1,3)$. \ Check in the first equation: $2(2)-5(-1)+1(3)=12$ \checkmark}
 \end{simplebox}
 
 \begin{simplebox}[Cholesky $A=LL^T$]
 \given{only if $A$ is symmetric ($a_{ij}=a_{ji}$) and the three corner determinants are $>0$}
+\compactform{$i$ = row, $j$ = column, $k$ counts the terms of the sum}
+\closeup[0.6]
 \[
-l_{jj}=\sqrt{a_{jj}-\sum_{k=1}^{j-1}l_{jk}^{2}}\qquad\qquad
-l_{ij}=\frac{a_{ij}-\sum_{k=1}^{j-1}l_{ik}\,l_{jk}}{l_{jj}}\quad(i>j)
+\cn{l_{jj}}=\sqrt{a_{jj}-\textstyle\sum_{k=1}^{j-1}l_{jk}^{2}}\qquad\qquad
+\cn{l_{ij}}=\frac{a_{ij}-\sum_{k=1}^{j-1}l_{ik}\,l_{jk}}{l_{jj}}\quad(i>j)
 \]
-\[
-\text{then solve as above with}\ \ \squig[0.45cm][0pt][3.6cm]{u_{ij}=l_{ji}}{$U$ is $L$ mirrored ($L^T$)}
-\]
-\eg{$\begin{pmatrix}4&-1&0\\-1&4&-1\\0&-1&4\end{pmatrix}$: $l_{11}=2$, $l_{21}=-0.5$, $l_{31}=0$, $l_{22}=1.936492$, $l_{32}=-0.516398$, $l_{33}=1.932184$.}
+\expandedform{$LL^T=A$ as matrices ($L^T$ is $L$ mirrored), then place after place}
+\smallskip
+{\centering\small\setlength{\arraycolsep}{3pt}%
+$\begin{pmatrix}l_{11}&0&0\\l_{21}&l_{22}&0\\l_{31}&l_{32}&l_{33}\end{pmatrix}
+\begin{pmatrix}l_{11}&l_{21}&l_{31}\\0&l_{22}&l_{32}\\0&0&l_{33}\end{pmatrix}
+=\begin{pmatrix}a_{11}&a_{21}&a_{31}\\a_{21}&a_{22}&a_{32}\\a_{31}&a_{32}&a_{33}\end{pmatrix}$\qquad
+\textcolor{c-note}{e.g.\ $A=\begin{pmatrix}4&-1&0\\-1&4&-1\\0&-1&4\end{pmatrix}$, \ $\mathbf b=\begin{pmatrix}8\\-3\\4\end{pmatrix}$}\par}
+\begin{rowcol}{place}{k}{this $A$}
+\rc{(1,1)}{\cn{l_{11}^2}}{}{}{=a_{11}}{\cn{l_{11}}=\sqrt{a_{11}}}{\sqrt4=2}
+\rcf{(2,1)}{\cn{l_{21}}l_{11}}{}{}{=a_{21}}{\cn{l_{21}}=\frac{a_{21}}{l_{11}}}{\frac{-1}{2}=-0.5}
+\rcf{(3,1)}{\cn{l_{31}}l_{11}}{}{}{=a_{31}}{\cn{l_{31}}=\frac{a_{31}}{l_{11}}}{\frac{0}{2}=0}
+\hline
+\rc{(2,2)}{l_{21}^2}{{}+\cn{l_{22}^2}}{}{=a_{22}}{\cn{l_{22}}=\sqrt{a_{22}-l_{21}^2}}{\uproom\sqrt{4-(-0.5)^2}=1.936492}
+\rcf{(3,2)}{l_{31}l_{21}}{{}+\cn{l_{32}}l_{22}}{}{=a_{32}}{\cn{l_{32}}=\frac{a_{32}-l_{31}l_{21}}{l_{22}}}{\frac{-1-0(-0.5)}{1.936492}=-0.516398}
+\hline
+\rc{(3,3)}{l_{31}^2}{{}+l_{32}^2}{{}+\cn{l_{33}^2}}{=a_{33}}{\cn{l_{33}}=\sqrt{a_{33}-l_{31}^2-l_{32}^2}}{\uproom\sqrt{4-0^2-(-0.516398)^2}=1.932184}
+\end{rowcol}
+\given{Then solve as in the box above with $u_{ij}=l_{ji}$: \ $u_{12}=l_{21}$, \ $u_{13}=l_{31}$, \ $u_{23}=l_{32}$, \ and $u_{ii}=l_{ii}$.}
+\eg{corner determinants $4$, $15$, $56$; \ $\mathbf y=(4,\,-0.516398,\,1.932184)$, \ $\mathbf x=(2,0,1)$.}
 \end{simplebox}
 
+% \xn{i}, \xnew{number}: this round. \xo{i}, \xold{number}: the round before
+\newcommand{\xnew}[1]{\textcolor{c-simple}{#1}}
+\newcommand{\xold}[1]{\textcolor{c-def}{#1}}
+\newcommand{\xn}[1]{\xnew{x_{#1}^{\text{new}}}}
+\newcommand{\xo}[1]{\xold{x_{#1}^{\text{old}}}}
+% \itrow{i}{Jacobi}{Gauss-Seidel}{the same with numbers: Jacobi}{Gauss-Seidel}
+\newcommand{\itrow}[5]{\rule[-2.4ex]{0pt}{6.8ex}$\ti{i=#1}$ & $\displaystyle #2$ & $\displaystyle #3$\\
+\rule[-3.2ex]{0pt}{6.6ex} & \footnotesize\color{c-note}$\displaystyle #4$ & \footnotesize\color{c-note}$\displaystyle #5$\\}
 \begin{simplebox}[Jacobi and Gauss--Seidel]
-\given{first check every row: $\abs{a_{ii}}>\sum_{j\ne i}\abs{a_{ij}}$; if a row fails, swap equations. Start with all $x_j=0$.}
+\given{first check every row: $\abs{a_{ii}}>\sum_{j\ne i}\abs{a_{ij}}$, \ written out: $\abs{a_{11}}>\abs{a_{12}}+\abs{a_{13}}$, \ $\abs{a_{22}}>\abs{a_{21}}+\abs{a_{23}}$, \ $\abs{a_{33}}>\abs{a_{31}}+\abs{a_{32}}$. If a row fails, swap equations. Start with all $x_j=0$.}
+\smallskip
+\compactform{$i$ = row, it gives $x_i$; \ $j$ runs over the other two}
+\closeup
 \[
-\text{Jacobi:}\quad x_i^{\text{new}}=\frac{b_i-\squigup[0.4cm][0pt][3.2cm]{\sum_{j\ne i}a_{ij}\,x_j^{\text{old}}}{all the others, old values}}{a_{ii}}
+\text{Jacobi:}\quad \xn i=\frac{b_i-\squigup[0.4cm][0pt][3.2cm]{\sum_{j\ne i}a_{ij}\,\xo j}{\xold{all the others,}\\\xold{old numbers}}}{a_{ii}}
 \qquad
-\text{Gauss--Seidel:}\quad x_i^{\text{new}}=\frac{b_i-\squigup[0.4cm][0pt][2.6cm]{\sum_{j<i}a_{ij}\,x_j^{\text{new}}}{rows above: already new}-\sum_{j>i}a_{ij}\,x_j^{\text{old}}}{a_{ii}}
+\text{Gauss--Seidel:}\quad \xn i=\frac{b_i-\squigup[0.4cm][0pt][2.4cm]{\sum_{j<i}a_{ij}\,\xn j}{rows above:\\already new}-\squigup[0.4cm][0pt][2.4cm]{\sum_{j>i}a_{ij}\,\xo j}{\xold{rows below:}\\\xold{still old}}}{a_{ii}}
 \]
+\expandedform{the three rows}
+\eg{Midterm 2021--22, round 2: \ $6x_1-2x_2+x_3=11$, \ $-2x_1+7x_2+2x_3=5$, \ $x_1+2x_2-5x_3=-1$. \ Equations 2 and 3 are already swapped; the check is now $6>2+1$, \ $7>2+2$, \ $5>1+2$.}
+{\centering\small\setlength{\tabcolsep}{7pt}\smallskip
+\begin{tabular}{@{}l|l|l@{}}
+row & \textbf{Jacobi}: all \xold{old} & \textbf{Gauss--Seidel}: \xnew{new}, as soon as you have it\\
+\rule[-1.4ex]{0pt}{3.4ex} & \footnotesize\color{c-note}old = round 1 = $(\xold{1.833333},\,\xold{0.714286},\,\xold{0.2})$ & \footnotesize\color{c-note}old = round 1 = $(\xold{1.833333},\,\xold{1.238095},\,\xold{1.061905})$\\\hline
+\itrow1{\xn1=\frac{b_1-a_{12}\xo2-a_{13}\xo3}{a_{11}}}{\xn1=\frac{b_1-a_{12}\xo2-a_{13}\xo3}{a_{11}}}
+{\frac{11-(-2)(\xold{0.714286})-1(\xold{0.2})}{6}=\xnew{2.038095}}{\frac{11-(-2)(\xold{1.238095})-1(\xold{1.061905})}{6}=\xnew{2.069048}}
+\hline
+\itrow2{\xn2=\frac{b_2-a_{21}\xo1-a_{23}\xo3}{a_{22}}}{\xn2=\frac{b_2-a_{21}\xn1-a_{23}\xo3}{a_{22}}}
+{\frac{5-(-2)(\xold{1.833333})-2(\xold{0.2})}{7}=\xnew{1.180952}}{\frac{5-(-2)(\xnew{2.069048})-2(\xold{1.061905})}{7}=\xnew{1.002041}}
+\hline
+\itrow3{\xn3=\frac{b_3-a_{31}\xo1-a_{32}\xo2}{a_{33}}}{\xn3=\frac{b_3-a_{31}\xn1-a_{32}\xn2}{a_{33}}}
+{\frac{-1-1(\xold{1.833333})-2(\xold{0.714286})}{-5}=\xnew{0.852381}}{\frac{-1-1(\xnew{2.069048})-2(\xnew{1.002041})}{-5}=\xnew{1.014626}}
+\end{tabular}\par}\medskip
 \[
 \Err\max_{i}\ \squig[0.45cm][0pt][4.2cm]{\Big|b_i-\sum_{j=1}^{3}a_{ij}\,x_j\Big|}{residual of row $i$; the biggest one is $\norm{R}_\infty$}
 \]
-\eg{Midterm 2021--22 (Jacobi, two rounds from $\mathbf 0$): $\mathbf x^{(2)}=(2.038095,\,1.180952,\,0.852381)$, $\norm{R}_\infty=1.1381$.}
+\expandedform{the three residuals, with your newest $x_1,x_2,x_3$}
+{\centering\small\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{5pt}\smallskip
+\begin{tabular}{@{}l|l|>{\color{c-note}}l@{}}
+row & \textbf{right side minus left side} & e.g.\ the Jacobi numbers of round 2\\\hline
+$\ti{i=1}$ & $R_1=b_1-a_{11}x_1-a_{12}x_2-a_{13}x_3$ & $11-6(2.038095)-(-2)(1.180952)-1(0.852381)=0.2810$\\
+$\ti{i=2}$ & $R_2=b_2-a_{21}x_1-a_{22}x_2-a_{23}x_3$ & $5-(-2)(2.038095)-7(1.180952)-2(0.852381)=-0.8952$\\
+$\ti{i=3}$ & $R_3=b_3-a_{31}x_1-a_{32}x_2-a_{33}x_3$ & $-1-1(2.038095)-2(1.180952)-(-5)(0.852381)=-1.1381$\\\hline
+ & $\norm{R}_\infty=\max\{\abs{R_1},\abs{R_2},\abs{R_3}\}$ & $1.1381$ \ (the true answer is $\mathbf x=(2,1,1)$)
+\end{tabular}\par}\medskip
 \end{simplebox}
