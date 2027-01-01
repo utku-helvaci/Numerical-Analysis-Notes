@@ -3,14 +3,11 @@
 ($c_0f_0+c_1f_1+\dots$). \ $j!=1\cdot2\cdots j$, and $0!=1$. \ $f^{(j)}$: $f$ differentiated $j$ times, so $f^{(0)}=f$, $f^{(1)}=f'$, $f^{(2)}=f''$. \ A wavy line names the part above it.\\
 \textbf{Slides and exams} write $f_k$, $e_k$ for our $f_i$, $e_i$.}
 
-% \ti, \tj: the two counters, i (which point) and j (which term), each in its own colour wherever it sits
-\newcommand{\ti}[1]{\textcolor{c-def}{#1}}
-\newcommand{\tj}[1]{\textcolor{c-simple}{#1}}
 % \tterm{j}{term}: the name j=... above a term, all names at one height
 % (the invisible rule keeps the name clear of the power below it)
 \newcommand{\tterm}[2]{\nm{j=#1}{#2\rule{0pt}{1.9em}}}
 \begin{simplebox}[Taylor: the start of every derivation]
-\given{\textbf{Compact}, to read it directly:}
+\compactform{to read it directly}
 \[
 \squig[0.45cm][-5mm][4cm]{f(x+\ti ih)}{\mbox{$=f_{\ti i}$: the value}\\\mbox{$\ti i$ steps from $x$}}
 \;=\;\squigup[0.3cm][0pt][5.4cm]{\sum_{\tj j=0}^{\infty}}{\mbox{add the terms $j=0$, $1$, $2$, \dots}\\\mbox{($\infty$: there is no last one)}}
@@ -28,11 +25,14 @@
   \node[above=1.5pt] at (\i,0) {$\where\vphantom{h}$}; \node[below=1.5pt,text=c-def] at (\i,0) {$i=\i$};}
 \end{tikzpicture}
 \end{minipage}\par\medskip
-\given{\textbf{Expanded}, the same sum written out:}
+\given{\textbf{Three rules for the term $\tj{j=0}$:} \quad $0!=1$, \quad $f^{(0)}(x)=f(x)$, \quad and $0^0$ is treated as $1$.\\
+The last one is a rule for Taylor (power) series. You need it at the point $\ti{i=0}$: the first term is $\frac{(0h)^0}{0!}f(x)=f(x)$, all others are $0$, so $f(x+0h)=f(x)$.}
+\medskip
+\expandedform{the same sum written out}
 \[
 f(x+\ti ih)=\tterm{0}{f(x)}+\tterm{1}{(\ti ih)f^{\tj\prime}(x)}+\tterm{2}{\frac{(\ti ih)^{\tj2}}{\tj2!}f^{\tj{\prime\prime}}(x)}+\tterm{3}{\frac{(\ti ih)^{\tj3}}{\tj3!}f^{\tj{\prime\prime\prime}}(x)}+\tterm{4}{\frac{(\ti ih)^{\tj4}}{\tj4!}f^{(\tj4)}(x)}+\dots
 \]
-\given{$j=0$: the part in front is $\frac{(ih)^0}{0!}=1$, so only $f(x)$ is left. \ $j=1$: it is $\frac{(ih)^1}{1!}=ih$.}
+\given{$j=0$: the part in front is $\frac{(ih)^0}{0!}=\frac11=1$, so only $f(x)$ is left. \ $j=1$: it is $\frac{(ih)^1}{1!}=ih$.}
 \smallskip
 \eg{$f(x)=x^2$, $x=3$, $h=0.1$, so $f(3)=9$, $f'(3)=6$, $f''(3)=2$. \ Point $\ti{i=2}$ is $3+\ti2\cdot0.1=3.2$:\\[2pt]
 $f(3.2)=9+(\ti2\cdot0.1)\cdot6+\frac{(\ti2\cdot0.1)^{\tj2}}{\tj2!}\cdot2=9+1.2+0.04=10.24$, \ and really $3.2^2=10.24$.}
@@ -42,14 +42,10 @@ The first column after the wanted one that is not $0$ is the truncation error.}
 \eg{$4f_1-f_2$: the $f''$ column ($\tj{j=2}$) is $4\cdot\ti1^{\tj2}-1\cdot\ti2^{\tj2}=0$, so $4f_1-f_2=3f_0+2hf'-\frac{4h^3}{6}f'''$, \ that is $f'=\frac{-3f_0+4f_1-f_2}{2h}+\frac{h^2}3f'''$.}
 \end{simplebox}
 
-% \cn: a number in front (c_i). \cnb{sign}{number}: the same after the first term. \fp{i}: f at point i.
 % \dform{name}{d}{the numbers c_i}{written out}{best h}: one row of the table
-\newcommand{\cn}[1]{\textcolor{c-simple}{#1}}
-\newcommand{\cnb}[2]{\mathbin{\textcolor{c-simple}{#1}}\cn{#2}}
-\newcommand{\fp}[1]{f_{\ti{#1}}}
-\newcommand{\dform}[5]{\begin{tabular}[c]{@{}l@{}}#1, \ $d=#2$\\[-1pt]{\footnotesize $#3$}\end{tabular} & \rule[-3.0ex]{0pt}{7.3ex}$\displaystyle #4$ & $#5$\\}
+\newcommand{\dform}[5]{\namenum{#1, \ $d=#2$}{#3} & \rule[-3.0ex]{0pt}{7.3ex}$\displaystyle #4$ & $#5$\\}
 \begin{simplebox}[Every difference formula, its total error, and the best $h$]
-\given{\textbf{Compact}, to read it directly:}
+\compactform{to read it directly}
 \[
 f^{(p)}(x)=\frac{\squigup[0.3cm][0pt][6cm]{\textstyle\sum_{\ti i}\cn c_{\ti i}\,\fp i}{\mbox{here $\ti i$ runs: over the points of the formula}}}{\squig[0.4cm][-4mm][2cm]{d\,h^p}{the bottom}}+\squig[0.45cm][8mm][3.4cm]{C\,h^q\,f^{(m)}(c)}{truncation error $E_{\mathrm{trun}}$}
 \qquad p=1:\ f',\quad p=2:\ f''
@@ -61,7 +57,7 @@ f^{(p)}(x)=\frac{\squigup[0.3cm][0pt][6cm]{\textstyle\sum_{\ti i}\cn c_{\ti i}\,
 \qquad
 \squig[0.45cm][0pt][3.4cm]{h_{\text{best}}=\left(\frac{p\,\sum_i\abs{c_i}\;\varepsilon}{q\,d\,\abs{C}\,\max\abs{f^{(m)}}}\right)^{\frac1{p+q}}}{from $\Psi'(h)=0$}
 \]
-\given{\textbf{Expanded}, every formula written out:}
+\expandedform{every formula written out}
 {\centering\small\setlength{\tabcolsep}{4pt}\smallskip
 \begin{tabular}{@{}l|l|l@{}}
 \textbf{formula}, its $d$ and its numbers $\cn c_{\ti i}$ & \textbf{written out}, with its truncation error & $h_{\text{best}}$\\\hline
