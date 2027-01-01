@@ -1,11 +1,18 @@
 \simplesection
-\simplekey{\textbf{How to read.} \ We count the points from $0$, as in Topic 4: $(x_0,y_0),\dots,(x_n,y_n)$. So there are $n+1$ points, and $i=0,1,\dots,n$. \ Every $\sum$ here runs over all points: $\sum x_iy_i=x_0y_0+x_1y_1+\dots+x_ny_n$.
-\ $\sum x_i^2$: square first, then add. \ $\left(\sum x_i\right)^2$: add first, then square. \ A wavy line names the part above it.\\
+\simplekey{\textbf{How to read.} \ We count the points from $0$, as in Topic 4: $(x_0,y_0),\dots,(x_n,y_n)$. So there are $n+1$ points: $i=0,1,\dots,n$. \ Every $\sum$ here runs over all points: $\sum x_iy_i=x_0y_0+x_1y_1+\dots+x_ny_n$.
+\ $\sum x_i^2$: square first, then add. \ $\left(\sum x_i\right)^2$: add first, then square. \ $\abs{\ }$: drop the minus. \ A wavy line names the part above it.\\
 \textbf{Slides and exams} count from $1$: they write $x_k$, $y_k$, $e_k$ with $k=1,\dots,N$. Their $N$ (the number of points) is our $n+1$.}
 
+% every sum written out: \begin{sumtable}{the example} \sumrow{behind the sum sign}{written out}{numbers} ... \end{sumtable}
+\newenvironment{sumtable}[1]{\par\begingroup\centering\small\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{7pt}\smallskip
+  \begin{tabular}{@{}l|l|>{\color{c-note}}l@{}}
+  sum & \textbf{written out} & e.g.\ #1\\\hline}{\end{tabular}\par\endgroup\medskip}
+\newcommand{\sumrow}[3]{$\sum #1$ & $#2$ & $#3$\\}
 \begin{simplebox}[Least-squares line $y=Ax+B$]
+\compactform{the line in one formula}
+\closeup
 \[
-y=\frac{\squigup[0.3cm][0pt][5cm]{\Big((n+1)\sum x_iy_i-\sum x_i\sum y_i\Big)}{this $\div$ the bottom $=A$, the slope}\;x\;+\;\squigup[0.3cm][0pt][5.4cm]{\Big(\sum x_i^2\sum y_i-\sum x_i\sum x_iy_i\Big)}{this $\div$ the bottom $=B$, the height at $x=0$}}
+y=\frac{\squigup[0.3cm][0pt][5cm]{\Big((n+1)\sum x_iy_i-\sum x_i\sum y_i\Big)}{this $\div$ the bottom \mbox{$=A$}, the slope}\;x\;+\;\squigup[0.3cm][0pt][5.4cm]{\Big(\sum x_i^2\sum y_i-\sum x_i\sum x_iy_i\Big)}{this $\div$ the bottom \mbox{$=B$}, the height at \mbox{$x=0$}}}
 {\squig[0.3cm][0pt][7cm]{(n+1)\sum x_i^2-\Big(\sum x_i\Big)^2}{one bottom for both: work it out once}}
 \]
 \[
@@ -13,19 +20,97 @@ y=\frac{\squigup[0.3cm][0pt][5cm]{\Big((n+1)\sum x_iy_i-\sum x_i\sum y_i\Big)}{t
 \quad\xrightarrow{\ \text{row times column}\ }\quad
 \squig[0.45cm][0pt][5.2cm]{\begin{aligned}\mx a{\textstyle\sum x_i^2}\,\mxn pA+\mx b{\textstyle\sum x_i}\,\mxn qB&=\textstyle\sum x_iy_i\\[2pt]\mx d{\textstyle\sum x_i}\,\mxn pA+\mx f{(n+1)}\,\mxn qB&=\textstyle\sum y_i\end{aligned}}{the same two equations, multiplied out. The line above is their solution}
 \]
-\eg{$(1,2),(2,3),(3,5)$, so $n+1=3$: \ $\sum x_i=6$, $\sum y_i=10$, $\sum x_i^2=14$, $\sum x_iy_i=23$: \ bottom $3\cdot14-6^2=6$: \ $y=\frac{(3\cdot23-6\cdot10)\,x+(14\cdot10-6\cdot23)}{6}=\frac{9x+2}{6}=1.5x+0.3333$.}
+\expandedform{the four sums. Every point gives one piece}
+\begin{sumtable}{$(1,2),(2,3),(3,5)$, so $n+1=3$}
+\sumrow{x_i}{x_{\ti0}+x_{\ti1}+\dots+x_{\ti n}}{1+2+3=6}
+\sumrow{y_i}{y_{\ti0}+y_{\ti1}+\dots+y_{\ti n}}{2+3+5=10}
+\sumrow{x_i^2}{x_{\ti0}^2+x_{\ti1}^2+\dots+x_{\ti n}^2}{1^2+2^2+3^2=14}
+\sumrow{x_iy_i}{x_{\ti0}y_{\ti0}+x_{\ti1}y_{\ti1}+\dots+x_{\ti n}y_{\ti n}}{1\cdot2+2\cdot3+3\cdot5=23}
+\end{sumtable}
+\eg{bottom $3\cdot14-6^2=6$: \ $y=\frac{(3\cdot23-6\cdot10)\,x+(14\cdot10-6\cdot23)}{6}=\frac{9x+2}{6}=1.5x+0.3333$.}
 \end{simplebox}
 
+% \errrow{room for the formula}{room for the numbers}{name}{written out}{numbers}: the numbers stand below the formula
+\newcommand{\errrow}[5]{\rule#1$#3=$ & $\displaystyle #4$\\
+\rule#2 & \footnotesize\color{c-note}$\displaystyle #5$\\}
 \begin{simplebox}[The errors of a fitted curve $f$]
+\compactform{$\ti i$ = which point}
+\closeup
 \[
-\Err E_2(f)=\squig[0.45cm][0pt][6cm]{\sqrt{\frac1{n+1}\sum_{i=0}^{n}\big(f(x_i)-y_i\big)^2}}{$f(x_i)-y_i$: your final curve minus the data, with the \textbf{original} $x$ and $y$}
+\Err E_2(f)=\squig[0.45cm][0pt][6cm]{\sqrt{\frac1{n+1}\sum_{\ti i=0}^{n}\big(f(x_{\ti i})-y_{\ti i}\big)^2}}{\mbox{$f(x_i)-y_i$}: your final curve minus the data, with the \textbf{original} $x$ and $y$}
 \]
 \[
-\squig[0.45cm][0pt][3.4cm]{E_1(f)=\frac1{n+1}\sum_{i=0}^{n}\abs{f(x_i)-y_i}}{the average size of the errors}
+\squig[0.45cm][0pt][3.4cm]{E_1(f)=\frac1{n+1}\sum_{\ti i=0}^{n}\abs{f(x_{\ti i})-y_{\ti i}}}{the average size of the errors}
 \qquad\qquad
-\squig[0.45cm][0pt][4.6cm]{E_\infty(f)=\max_{0\le i\le n}\abs{f(x_i)-y_i}}{the biggest error. $\infty$ is only a name: it works for any number of points}
+\squig[0.45cm][0pt][4.6cm]{E_\infty(f)=\max_{0\le\ti i\le n}\abs{f(x_{\ti i})-y_{\ti i}}}{the biggest error. $\infty$ is only a name: it works for any number of points}
 \]
-\eg{the line $1.5x+0.3333$ above: errors $-0.1667,\ 0.3333,\ -0.1667$, \ $E_2=\sqrt{0.1667/3}=0.2357$.}
+\expandedform{one piece for every point}
+\eg{the line $f(x)=1.5x+0.3333$ above: \ $f(1)-2=-0.1667$, \ $f(2)-3=0.3333$, \ $f(3)-5=-0.1667$.}
+{\centering\small\setlength{\tabcolsep}{7pt}\smallskip
+\begin{tabular}{@{}l|l@{}}
+\errrow{[-3ex]{0pt}{7.8ex}}{[-2.8ex]{0pt}{6.2ex}}{E_2(f)}{\sqrt{\frac{\big(f(x_{\ti0})-y_{\ti0}\big)^2+\big(f(x_{\ti1})-y_{\ti1}\big)^2+\dots+\big(f(x_{\ti n})-y_{\ti n}\big)^2}{n+1}}}{\sqrt{\frac{(-0.1667)^2+(0.3333)^2+(-0.1667)^2}{3}}=\sqrt{\frac{0.1667}{3}}=0.2357}
+\hline
+\errrow{[-2.6ex]{0pt}{7ex}}{[-2.6ex]{0pt}{5.6ex}}{E_1(f)}{\frac{\abs{f(x_{\ti0})-y_{\ti0}}+\abs{f(x_{\ti1})-y_{\ti1}}+\dots+\abs{f(x_{\ti n})-y_{\ti n}}}{n+1}}{\frac{0.1667+0.3333+0.1667}{3}=0.2222}
+\hline
+\errrow{[-1.8ex]{0pt}{5.2ex}}{[-1ex]{0pt}{3.2ex}}{E_\infty(f)}{\max\big\{\abs{f(x_{\ti0})-y_{\ti0}},\ \abs{f(x_{\ti1})-y_{\ti1}},\ \dots,\ \abs{f(x_{\ti n})-y_{\ti n}}\big\}}{\max\{0.1667,\ 0.3333,\ 0.1667\}=0.3333}
+\end{tabular}\par}\medskip
+\end{simplebox}
+
+\begin{simplebox}[Parabola $y=Ax^2+Bx+C$]
+\compactform{three equations in one matrix}
+\closeup
+\[
+\squig[0.45cm][0pt][9cm]{\begin{pmatrix}\mx a{\sum x_i^4}&\mx b{\sum x_i^3}&\mx c{\sum x_i^2}\\\mx d{\sum x_i^3}&\mx e{\sum x_i^2}&\mx f{\sum x_i}\\\mx g{\sum x_i^2}&\mx h{\sum x_i}&\mx i{n+1}\end{pmatrix}
+\begin{pmatrix}\mxn pA\\[2pt]\mxn qB\\[2pt]\mxn rC\end{pmatrix}
+=\begin{pmatrix}\sum x_i^2y_i\\\sum x_iy_i\\\sum y_i\end{pmatrix}}{\textbf{on paper (marks!)}: the normal equations, as one matrix}
+\]
+\given{Each step right or down lowers the power by 1. The corner is $\sum x_i^0=1+\dots+1=n+1$ ($0^0=1$).}
+\smallskip
+\expandedform{the seven sums. Every point gives one piece}
+\begin{sumtable}{$(-3,3),(0,1),(2,1),(4,3)$, so $n+1=4$}
+\sumrow{x_i}{x_{\ti0}+x_{\ti1}+\dots+x_{\ti n}}{-3+0+2+4=3}
+\sumrow{x_i^2}{x_{\ti0}^2+x_{\ti1}^2+\dots+x_{\ti n}^2}{(-3)^2+0^2+2^2+4^2=9+0+4+16=29}
+\sumrow{x_i^3}{x_{\ti0}^3+x_{\ti1}^3+\dots+x_{\ti n}^3}{(-3)^3+0^3+2^3+4^3=-27+0+8+64=45}
+\sumrow{x_i^4}{x_{\ti0}^4+x_{\ti1}^4+\dots+x_{\ti n}^4}{(-3)^4+0^4+2^4+4^4=81+0+16+256=353}
+\hline
+\sumrow{y_i}{y_{\ti0}+y_{\ti1}+\dots+y_{\ti n}}{3+1+1+3=8}
+\sumrow{x_iy_i}{x_{\ti0}y_{\ti0}+x_{\ti1}y_{\ti1}+\dots+x_{\ti n}y_{\ti n}}{(-3)\cdot3+0\cdot1+2\cdot1+4\cdot3=-9+0+2+12=5}
+\sumrow{x_i^2y_i}{x_{\ti0}^2y_{\ti0}+x_{\ti1}^2y_{\ti1}+\dots+x_{\ti n}^2y_{\ti n}}{(-3)^2\cdot3+0^2\cdot1+2^2\cdot1+4^2\cdot3=27+0+4+48=79}
+\end{sumtable}
+\expandedform{the three equations (row times column)}
+\closeup[0.4]
+\[
+\begin{aligned}
+\mx a{\textstyle\sum x_i^4}\,\mxn pA+\mx b{\textstyle\sum x_i^3}\,\mxn qB+\mx c{\textstyle\sum x_i^2}\,\mxn rC&=\textstyle\sum x_i^2y_i\\[2pt]
+\mx d{\textstyle\sum x_i^3}\,\mxn pA+\mx e{\textstyle\sum x_i^2}\,\mxn qB+\mx f{\textstyle\sum x_i}\,\mxn rC&=\textstyle\sum x_iy_i\\[2pt]
+\mx g{\textstyle\sum x_i^2}\,\mxn pA+\mx h{\textstyle\sum x_i}\,\mxn qB+\mx i{(n+1)}\,\mxn rC&=\textstyle\sum y_i
+\end{aligned}
+\qquad\textcolor{c-note}{\text{\small e.g.}}\quad
+\begin{aligned}
+\mx a{353}\,\mxn pA+\mx b{45}\,\mxn qB+\mx c{29}\,\mxn rC&=79\\[2pt]
+\mx d{45}\,\mxn pA+\mx e{29}\,\mxn qB+\mx f{3}\,\mxn rC&=5\\[2pt]
+\mx g{29}\,\mxn pA+\mx h{3}\,\mxn qB+\mx i{4}\,\mxn rC&=8
+\end{aligned}
+\]
+\eg{\textsf{Equation} $\to$ \textsf{3 Unknowns} gives $A=0.178462$, \ $B=-0.192495$, \ $C=0.850519$.}
+\end{simplebox}
+
+\begin{simplebox}[Power fit $y=Ax^M$]
+\given{$M$ is given in the question ($y=Ax^2$: $M=2$). \ A letter in the power ($Cx^A$)? Use box (3) below.}
+\smallskip
+\compactform{the curve in one formula. Only $A$ is unknown}
+\closeup
+\[
+y=\squig[0.45cm][0pt][4.6cm]{\frac{\sum x_i^My_i}{\sum x_i^{2M}}}{this fraction is $A$}\,x^M
+\]
+\expandedform{both sums. $x^{2M}$ is $x^M$ squared}
+{\centering\small\setlength{\tabcolsep}{6pt}\smallskip
+\begin{tabular}{@{}l|l|>{\color{c-note}}l@{}}
+ & \textbf{written out} & e.g.\ $(1,2),(2,9),(3,17)$\\\hline
+\rule[-2.7ex]{0pt}{6.9ex}every $M$ & $\displaystyle A=\frac{x_{\ti0}^My_{\ti0}+x_{\ti1}^My_{\ti1}+\dots+x_{\ti n}^My_{\ti n}}{x_{\ti0}^{2M}+x_{\ti1}^{2M}+\dots+x_{\ti n}^{2M}}$ & \\
+\rule[-2.7ex]{0pt}{6.9ex}$y=Ax^2$ & $\displaystyle A=\frac{x_{\ti0}^2y_{\ti0}+x_{\ti1}^2y_{\ti1}+\dots+x_{\ti n}^2y_{\ti n}}{x_{\ti0}^4+x_{\ti1}^4+\dots+x_{\ti n}^4}$ & $\displaystyle\frac{1^2\cdot2+2^2\cdot9+3^2\cdot17}{1^4+2^4+3^4}=\frac{191}{98}=1.9490$\\
+\rule[-2.7ex]{0pt}{6.9ex}$y=Ax^3$ & $\displaystyle A=\frac{x_{\ti0}^3y_{\ti0}+x_{\ti1}^3y_{\ti1}+\dots+x_{\ti n}^3y_{\ti n}}{x_{\ti0}^6+x_{\ti1}^6+\dots+x_{\ti n}^6}$ & $\displaystyle\frac{1^3\cdot2+2^3\cdot9+3^3\cdot17}{1^6+2^6+3^6}=\frac{533}{794}=0.6713$
+\end{tabular}\par}\medskip
 \end{simplebox}
 
 % Curves that are not lines: four boxes, easiest first. Each box uses the moves of the boxes before it.
@@ -103,14 +188,4 @@ y=Cx\mathrm e^{-Dx}\ \xrightarrow{\ \div x\ }\ \frac yx=C\mathrm e^{-Dx}\ \xrigh
 \]
 \linfacts{$0<y_i<L$}{$(X_i,Y_i)=\big(x_i,\ \ln(\frac L{y_i}-1)\big)$}{$C=\mathrm e^B$}
 \eg{$y=\frac{20}{1+Cx^A}$ (class 20 Nov; the letter is $C$ there) for $(1,5),(2,4),(3,2)$: \ $Y_i=\ln3,\ \ln4,\ \ln9$, \ $A=0.937010$, $B=1.001078$, $C=\mathrm e^B=2.721214$.}
-\end{simplebox}
-
-\begin{simplebox}[Parabola $y=Ax^2+Bx+C$, and power fit $y=Ax^M$]
-\[
-\squig[0.45cm][0pt][4cm]{\begin{pmatrix}\sum x_i^4&\sum x_i^3&\sum x_i^2\\\sum x_i^3&\sum x_i^2&\sum x_i\\\sum x_i^2&\sum x_i&n+1\end{pmatrix}}{solve with \textsf{Equation} $\to$ \textsf{3 Unknowns}}
-\begin{pmatrix}A\\B\\C\end{pmatrix}=\begin{pmatrix}\sum x_i^2y_i\\\sum x_iy_i\\\sum y_i\end{pmatrix}
-\qquad\qquad
-y=\squig[0.45cm][0pt][4.6cm]{\frac{\sum x_i^My_i}{\sum x_i^{2M}}}{$A$. $M$ is a number from the question: $y=Ax^2$ means $M=2$. A letter in the power, like $Cx^A$? Take $\ln$: box (3) above.}\,x^M
-\]
-\eg{parabola through $(-3,3),(0,1),(2,1),(4,3)$: $A=0.178462$, $B=-0.192495$, $C=0.850519$. \ $y=Ax^3$ for the class data: $A=0.590154$.}
 \end{simplebox}
