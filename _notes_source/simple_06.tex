@@ -3,30 +3,55 @@
 ($c_0f_0+c_1f_1+\dots$). \ $j!=1\cdot2\cdots j$, and $0!=1$. \ $f^{(j)}$: $f$ differentiated $j$ times, so $f^{(0)}=f$, $f^{(1)}=f'$, $f^{(2)}=f''$. \ A wavy line names the part above it.\\
 \textbf{Slides and exams} write $f_k$, $e_k$ for our $f_i$, $e_i$.}
 
-% \tj: the number j, in colour wherever it sits. \tterm{j}{term}: the name j=... above a term, all names at one height
-% (the invisible rule keeps the name clear of the power below it)
+% \ti, \tj: the two counters, i (which point) and j (which term), each in its own colour wherever it sits
+\newcommand{\ti}[1]{\textcolor{c-def}{#1}}
 \newcommand{\tj}[1]{\textcolor{c-simple}{#1}}
+% \tterm{j}{term}: the name j=... above a term, all names at one height
+% (the invisible rule keeps the name clear of the power below it)
 \newcommand{\tterm}[2]{\nm{j=#1}{#2\rule{0pt}{1.9em}}}
 \begin{simplebox}[Taylor: the start of every derivation]
 \given{\textbf{Compact}, to read it directly:}
 \[
-\squig[0.45cm][-5mm][4cm]{f(x+ih)}{\mbox{$=f_i$. \ $i$: which point}\\\mbox{($1$, $2$, $-1$, $-2$, \dots)}}
+\squig[0.45cm][-5mm][4cm]{f(x+\ti ih)}{\mbox{$=f_{\ti i}$: the value}\\\mbox{$\ti i$ steps from $x$}}
 \;=\;\squigup[0.3cm][0pt][5.4cm]{\sum_{\tj j=0}^{\infty}}{\mbox{add the terms $j=0$, $1$, $2$, \dots}\\\mbox{($\infty$: there is no last one)}}
-\;\squig[0.45cm][6mm][4.4cm]{\frac{(ih)^{\tj j}}{\tj j!}\,f^{(\tj j)}(x)}{\mbox{one term: the same $j$ is}\\\mbox{the power, the factorial}\\\mbox{and the derivative}}
+\;\squig[0.45cm][6mm][4.4cm]{\frac{(\ti ih)^{\tj j}}{\tj j!}\,f^{(\tj j)}(x)}{\mbox{one term: the same $j$ is}\\\mbox{the power, the factorial}\\\mbox{and the derivative}}
 \]
+\begin{minipage}[c]{8.6cm}\raggedright
+\given{\textbf{$\ti i$ and $\tj j$ are two separate counters.}}
+\given{$\ti i$: which \textbf{point}, counted in steps of $h$ from $x$. It stays the same in the whole sum.}
+\given{$\tj j$: which \textbf{term}. It runs $0$, $1$, $2$, \dots\ inside the sum.}
+\end{minipage}\hfill
+\begin{minipage}[c]{7.4cm}\centering
+\begin{tikzpicture}[x=1.45cm,font=\footnotesize]
+\draw[c-note,-{Stealth[length=1.5mm]}] (-2.45,0)--(2.55,0);
+\foreach \i/\where in {-2/x-2h,-1/x-h,0/x,1/x+h,2/x+2h}{\fill (\i,0) circle (1.7pt);
+  \node[above=1.5pt] at (\i,0) {$\where\vphantom{h}$}; \node[below=1.5pt,text=c-def] at (\i,0) {$i=\i$};}
+\end{tikzpicture}
+\end{minipage}\par\medskip
 \given{\textbf{Expanded}, the same sum written out:}
 \[
-f(x+ih)=\tterm{0}{f(x)}+\tterm{1}{(ih)f^{\tj\prime}(x)}+\tterm{2}{\frac{(ih)^{\tj2}}{\tj2!}f^{\tj{\prime\prime}}(x)}+\tterm{3}{\frac{(ih)^{\tj3}}{\tj3!}f^{\tj{\prime\prime\prime}}(x)}+\tterm{4}{\frac{(ih)^{\tj4}}{\tj4!}f^{(\tj4)}(x)}+\dots
+f(x+\ti ih)=\tterm{0}{f(x)}+\tterm{1}{(\ti ih)f^{\tj\prime}(x)}+\tterm{2}{\frac{(\ti ih)^{\tj2}}{\tj2!}f^{\tj{\prime\prime}}(x)}+\tterm{3}{\frac{(\ti ih)^{\tj3}}{\tj3!}f^{\tj{\prime\prime\prime}}(x)}+\tterm{4}{\frac{(\ti ih)^{\tj4}}{\tj4!}f^{(\tj4)}(x)}+\dots
 \]
-\given{$j=0$: the part in front is $\frac{(ih)^0}{0!}=1$, so only $f(x)$ is left. \ $j=1$: it is $\frac{(ih)^1}{1!}=ih$.\\[3pt]
-To derive a formula: write the expanded line for each point of the formula, multiply by its number $c_i$, add, so that the columns you do not want become $0$ (one $j$ is one column).
+\given{$j=0$: the part in front is $\frac{(ih)^0}{0!}=1$, so only $f(x)$ is left. \ $j=1$: it is $\frac{(ih)^1}{1!}=ih$.}
+\smallskip
+\eg{$f(x)=x^2$, $x=3$, $h=0.1$, so $f(3)=9$, $f'(3)=6$, $f''(3)=2$. \ Point $\ti{i=2}$ is $3+\ti2\cdot0.1=3.2$:\\[2pt]
+$f(3.2)=9+(\ti2\cdot0.1)\cdot6+\frac{(\ti2\cdot0.1)^{\tj2}}{\tj2!}\cdot2=9+1.2+0.04=10.24$, \ and really $3.2^2=10.24$.}
+\medskip
+\given{To derive a formula: write the expanded line for each point of the formula (one line for each $i$), multiply it by its number $c_i$, add, so that the columns you do not want become $0$ (one column for each $j$).
 The first column after the wanted one that is not $0$ is the truncation error.}
-\eg{$4f_1-f_2$: the $f''$ column ($j=2$) is $4\cdot1^2-1\cdot2^2=0$, so $4f_1-f_2=3f_0+2hf'-\frac{4h^3}{6}f'''$, \ that is $f'=\frac{-3f_0+4f_1-f_2}{2h}+\frac{h^2}3f'''$.}
+\eg{$4f_1-f_2$: the $f''$ column ($\tj{j=2}$) is $4\cdot\ti1^{\tj2}-1\cdot\ti2^{\tj2}=0$, so $4f_1-f_2=3f_0+2hf'-\frac{4h^3}{6}f'''$, \ that is $f'=\frac{-3f_0+4f_1-f_2}{2h}+\frac{h^2}3f'''$.}
 \end{simplebox}
 
+% \cn: a number in front (c_i). \cnb{sign}{number}: the same after the first term. \fp{i}: f at point i.
+% \dform{name}{d}{the numbers c_i}{written out}{best h}: one row of the table
+\newcommand{\cn}[1]{\textcolor{c-simple}{#1}}
+\newcommand{\cnb}[2]{\mathbin{\textcolor{c-simple}{#1}}\cn{#2}}
+\newcommand{\fp}[1]{f_{\ti{#1}}}
+\newcommand{\dform}[5]{\begin{tabular}[c]{@{}l@{}}#1, \ $d=#2$\\[-1pt]{\footnotesize $#3$}\end{tabular} & \rule[-3.0ex]{0pt}{7.3ex}$\displaystyle #4$ & $#5$\\}
 \begin{simplebox}[Every difference formula, its total error, and the best $h$]
+\given{\textbf{Compact}, to read it directly:}
 \[
-f^{(p)}(x)=\frac{\sum_i c_i\,f_i}{\squig[0.4cm][-4mm][2cm]{d\,h^p}{the bottom}}+\squig[0.45cm][8mm][3.4cm]{C\,h^q\,f^{(m)}(c)}{truncation error $E_{\mathrm{trun}}$}
+f^{(p)}(x)=\frac{\squigup[0.3cm][0pt][6cm]{\textstyle\sum_{\ti i}\cn c_{\ti i}\,\fp i}{\mbox{here $\ti i$ runs: over the points of the formula}}}{\squig[0.4cm][-4mm][2cm]{d\,h^p}{the bottom}}+\squig[0.45cm][8mm][3.4cm]{C\,h^q\,f^{(m)}(c)}{truncation error $E_{\mathrm{trun}}$}
 \qquad p=1:\ f',\quad p=2:\ f''
 \]
 \[
@@ -36,20 +61,22 @@ f^{(p)}(x)=\frac{\sum_i c_i\,f_i}{\squig[0.4cm][-4mm][2cm]{d\,h^p}{the bottom}}+
 \qquad
 \squig[0.45cm][0pt][3.4cm]{h_{\text{best}}=\left(\frac{p\,\sum_i\abs{c_i}\;\varepsilon}{q\,d\,\abs{C}\,\max\abs{f^{(m)}}}\right)^{\frac1{p+q}}}{from $\Psi'(h)=0$}
 \]
-\begin{center}\small\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{l|l|c|c|c|r}
-formula & numbers in front $c_i$ & $d$ & $p$ & $C\,h^q\,f^{(m)}$ & $h_{\text{best}}$\\\hline
-forward $f'$ & $c_0=-1,\ c_1=1$ & 1 & 1 & $-\frac12h\,f''$ & $\big(\frac{4\varepsilon}{M}\big)^{1/2}$\\
-backward $f'$ & $c_{-1}=-1,\ c_0=1$ & 1 & 1 & $+\frac12h\,f''$ & $\big(\frac{4\varepsilon}{M}\big)^{1/2}$\\
-central $f'$ & $c_{-1}=-1,\ c_1=1$ & 2 & 1 & $-\frac16h^2f'''$ & $\big(\frac{3\varepsilon}{M}\big)^{1/3}$\\
-3-point forward $f'$ & $c_0=-3,\ c_1=4,\ c_2=-1$ & 2 & 1 & $+\frac13h^2f'''$ & $\big(\frac{6\varepsilon}{M}\big)^{1/3}$\\
-3-point backward $f'$ & $c_0=3,\ c_{-1}=-4,\ c_{-2}=1$ & 2 & 1 & $+\frac13h^2f'''$ & $\big(\frac{6\varepsilon}{M}\big)^{1/3}$\\
-5-point $f'$ & $c_{-2}=1,\ c_{-1}=-8,\ c_1=8,\ c_2=-1$ & 12 & 1 & $+\frac1{30}h^4f^{(5)}$ & $\big(\frac{45\varepsilon}{4M}\big)^{1/5}$\\
-central $f''$ & $c_{-1}=1,\ c_0=-2,\ c_1=1$ & 1 & 2 & $-\frac1{12}h^2f^{(4)}$ & $\big(\frac{48\varepsilon}{M}\big)^{1/4}$\\
-4-point backward $f''$ & $c_0=2,\ c_{-1}=-5,\ c_{-2}=4,\ c_{-3}=-1$ & 1 & 2 & $+\frac{11}{12}h^2f^{(4)}$ & $\big(\frac{144\varepsilon}{11M}\big)^{1/4}$\\
-5-point $f''$ & $c_{\pm2}=-1,\ c_{\pm1}=16,\ c_0=-30$ & 12 & 2 & $+\frac1{90}h^4f^{(6)}$ & $\big(\frac{240\varepsilon}{M}\big)^{1/6}$
-\end{tabular}
-\end{center}
+\given{\textbf{Expanded}, every formula written out:}
+{\centering\small\setlength{\tabcolsep}{4pt}\smallskip
+\begin{tabular}{@{}l|l|l@{}}
+\textbf{formula}, its $d$ and its numbers $\cn c_{\ti i}$ & \textbf{written out}, with its truncation error & $h_{\text{best}}$\\\hline
+\dform{\textbf{forward} $f'$}{1}{c_{\ti{1}}=\cn{1},\ c_{\ti{0}}=\cn{-1}}{f'(x)=\frac{\fp1\cnb-{}\fp0}{h}-\frac12\,h\,f''(c)}{\big(\frac{4\varepsilon}{M}\big)^{1/2}}
+\dform{\textbf{backward} $f'$}{1}{c_{\ti{0}}=\cn{1},\ c_{\ti{-1}}=\cn{-1}}{f'(x)=\frac{\fp0\cnb-{}\fp{-1}}{h}+\frac12\,h\,f''(c)}{\big(\frac{4\varepsilon}{M}\big)^{1/2}}
+\dform{\textbf{central} $f'$}{2}{c_{\ti{1}}=\cn{1},\ c_{\ti{-1}}=\cn{-1}}{f'(x)=\frac{\fp1\cnb-{}\fp{-1}}{2h}-\frac16\,h^2f'''(c)}{\big(\frac{3\varepsilon}{M}\big)^{1/3}}
+\dform{\textbf{3-point forward} $f'$}{2}{c_{\ti{0}}=\cn{-3},\ c_{\ti{1}}=\cn{4},\ c_{\ti{2}}=\cn{-1}}{f'(x)=\frac{\cn{-3}\fp0\cnb+4\fp1\cnb-{}\fp2}{2h}+\frac13\,h^2f'''(c)}{\big(\frac{6\varepsilon}{M}\big)^{1/3}}
+\dform{\textbf{3-point backward} $f'$}{2}{c_{\ti{0}}=\cn{3},\ c_{\ti{-1}}=\cn{-4},\ c_{\ti{-2}}=\cn{1}}{f'(x)=\frac{\cn3\fp0\cnb-4\fp{-1}\cnb+{}\fp{-2}}{2h}+\frac13\,h^2f'''(c)}{\big(\frac{6\varepsilon}{M}\big)^{1/3}}
+\dform{\textbf{5-point} $f'$}{12}{c_{\ti{2}}=\cn{-1},\ c_{\ti{1}}=\cn{8},\ c_{\ti{-1}}=\cn{-8},\ c_{\ti{-2}}=\cn{1}}{f'(x)=\frac{\cn-\fp2\cnb+8\fp1\cnb-8\fp{-1}\cnb+{}\fp{-2}}{12h}+\frac1{30}\,h^4f^{(5)}(c)}{\big(\frac{45\varepsilon}{4M}\big)^{1/5}}
+\hline
+\dform{\textbf{central} $f''$}{1}{c_{\ti{1}}=\cn{1},\ c_{\ti{0}}=\cn{-2},\ c_{\ti{-1}}=\cn{1}}{f''(x)=\frac{\fp1\cnb-2\fp0\cnb+{}\fp{-1}}{h^2}-\frac1{12}\,h^2f^{(4)}(c)}{\big(\frac{48\varepsilon}{M}\big)^{1/4}}
+\dform{\textbf{4-point backward} $f''$}{1}{c_{\ti{0}}=\cn{2},\ c_{\ti{-1}}=\cn{-5},\ c_{\ti{-2}}=\cn{4},\ c_{\ti{-3}}=\cn{-1}}{f''(x)=\frac{\cn2\fp0\cnb-5\fp{-1}\cnb+4\fp{-2}\cnb-{}\fp{-3}}{h^2}+\frac{11}{12}\,h^2f^{(4)}(c)}{\big(\frac{144\varepsilon}{11M}\big)^{1/4}}
+\dform{\textbf{5-point} $f''$}{12}{c_{\ti{\pm2}}=\cn{-1},\ c_{\ti{\pm1}}=\cn{16},\ c_{\ti0}=\cn{-30}}{f''(x)=\frac{\cn-\fp2\cnb+{16}\fp1\cnb-{30}\fp0\cnb+{16}\fp{-1}\cnb-{}\fp{-2}}{12h^2}+\frac1{90}\,h^4f^{(6)}(c)}{\big(\frac{240\varepsilon}{M}\big)^{1/6}}
+\end{tabular}\par}\medskip
+\given{No number in front of an $f$ means $1$; only a minus means $-1$. \ $f''(c)$: the value at some unknown place $c$ near $x$. You never calculate it, you use $M$.}
 \given{$M=\max\abs{f^{(m)}}$. \ If the question gives a total error $T$ instead: solve $\Psi(h)\le T$. \ If $M=0$ (low polynomial) and $p=1$: $h=\frac{\sum_i\abs{c_i}\,\varepsilon}{d\,T}$.}
 \eg{3-point forward, $\sin x$, $\varepsilon=8\times10^{-6}$, $M=1$: \ $h=\big(\frac{1\cdot8\cdot\varepsilon}{2\cdot2\cdot\frac13\cdot1}\big)^{1/3}=(6\varepsilon)^{1/3}=0.03634$.}
 \end{simplebox}
